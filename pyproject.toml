@@ -1,0 +1,83 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "point-patterns"
+version = "0.1.0"
+description = "Analisis de patrones de puntos y procesos marcados para sistemas convectivos ATRACKCS ampliado (Parte 1)."
+readme = "README.md"
+requires-python = ">=3.12"
+authors = [
+  { name = "Eliel Segura Perez" }
+]
+# Core Part 1 runtime dependencies; every package maps to an explicit Requirement (R2-R8)
+# and methodological entry in references/matriz_metodologica.csv.
+dependencies = [
+  # Numerical computing & RNG: vectorized arrays, linear algebra, deterministic SeedSequence streams (R3-R7; M_B05-M_D06)
+  "numpy>=2.1,<3.0",
+  # Tabular data engineering: QC flags, deterministic P1-P4 track grouping, UTC/local stratification (R2-R3, R6; M_B01, M_B05, M_D01, M_D05)
+  "pandas>=2.3",
+  # Columnar I/O & R ABI: lossless Parquet reads/writes for 108,484 rows and zero-drift interchange with r-arrow=25.0.* (R2, R5, R7; M_B01, M_C16)
+  "pyarrow>=25.0,<26.0",
+  # Vector geospatial tables: projected GeoDataFrames, GeoPackage window W serialization, polygon sjoin (R3-R4, R7; M_B03, M_B04, M_C01, M_E01)
+  "geopandas>=1.1",
+  # Exact planar geometry: non-convex window W, partial-cell clipping A_k=|Q_k cap W|, minimum_rotated_rectangle replacing OpenCV2/descartes (R3-R4; M_B04, M_C05, M_C07)
+  "shapely>=2.1",
+  # Geodesy & CRS: metric projections and linear/areal distortion diagnostics replacing EPSG:3857 (R3; M_B03)
+  "pyproj>=3.7",
+  # Scalable spatial indexing & statistics: cKDTree k-NN avoiding ~94 GB N x N matrices on P4, marginal mark correlations (R4, R6; M_C11, M_D01)
+  "scipy>=1.14",
+  # PySAL planar point patterns: centrography (mean/euclidean/manhattan/weighted), hulls, QStatistic, knn/g_test/f_test baselines (R1, R4; M_C02-M_C06, M_C11, M_C12)
+  "pointpats>=2.6",
+  # PySAL geometry utility: cg.alpha_shape_auto descriptive boundary matching Aristizabal notebooks (R1, R4; M_C05)
+  "libpysal>=4.15",
+  # Density clustering & stability: metric DBSCAN, NearestNeighbors k-dist elbow, ARI/silhouette stability metrics (R6; M_D04, M_D04b)
+  "scikit-learn>=1.6",
+  # Static scientific visualization: publication-grade Spanish figures at >=300 dpi PNG and vector SVG/PDF (R7; M_C04, M_C06, M_E01)
+  "matplotlib>=3.10",
+  # Exploratory statistical graphics: jointplots, mark distributions, and baseline kdeplot(..., fill=True) visual comparison (R4, R7; M_C08)
+  "seaborn>=0.13",
+  # Offline cartographic layers: vector projections, graticules, and coastlines replacing defunct Stamen.Toner tiles (R7; M_E01)
+  "cartopy>=0.25",
+  # GeoTIFF I/O for bounded KDE/NW surfaces (R4, R7; M_C09, M_C10)
+  "rasterio>=1.4",
+  # Configuration schema: reproducible relative-path and parameter loading from config/analysis.yaml (R7; M_B01, M_F01)
+  "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  # Automated unit, analytical-case, R-bridge, and full-run verification suite (R5, R7; M_F01)
+  "pytest>=8.0",
+  "pypdf>=5.0",
+]
+book = [
+  # Reproducible Spanish IMRD compilation to static HTML and XeLaTeX PDF (R8; M_A02, M_E02b)
+  "jupyter-book>=2.0",
+  "mystmd>=1.13",
+  "jupyter>=1.1",
+  "ipykernel>=6.29",
+  "nbformat>=5.10",
+]
+future-parts = [
+  # PySAL Exploratory Spatial Data Analysis (Moran's I, Geary's C, LISA, Getis-Ord G_i*):
+  # NOT used in Part 1 core modules (point patterns use pointpats + R/spatstat/GET).
+  # Retained in environment.yml and declared here as an optional extra for PySAL course parity
+  # (Aristizabal 06_spatial_autocorrelation) and future Parts 2-3 areal autocorrelation without env rebuilds (R7).
+  "esda>=2.10",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["point_patterns*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests/test_point_patterns"]
+pythonpath = ["src"]
+addopts = "-ra --strict-markers"
+markers = [
+  "unit: fast synthetic unit tests",
+  "integration: tests accessing raw parquet or Rscript bridge",
+  "slow: Monte Carlo or full-dataset tests",
+]

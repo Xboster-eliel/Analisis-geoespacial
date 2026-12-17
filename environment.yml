@@ -1,0 +1,81 @@
+# Reproducible conda-forge environment for ATRACKCS Part 1 (Python + R/spatstat + GET + Jupyter Book 2 / MyST)
+#
+# Note on CRAN package GET:
+#   `r-get` is NOT available on conda-forge (no conda-forge/r-get feedstock exists).
+#   Because GET is a pure-R package (NeedsCompilation: no; verified version GET 1.0-9),
+#   all of its compiled/CRAN dependencies are pinned from conda-forge (`r45` ABI) in this
+#   file, and GET itself is installed into the environment's R library via the reproducible
+#   `Rscript --vanilla` CRAN command in Step 3 below.
+#
+# Provisioning sequence (Windows-64 / PowerShell):
+#   1. Create conda environment (if shard fetching stalls, set $env:CONDA_PLUGINS_USE_SHARDED_REPODATA="false";
+#      if a user .condarc defaults channel triggers CondaToSNonInteractiveError, override channels explicitly):
+#        conda env create -f environment.yml --yes
+#   2. Install local package in editable mode WITHOUT overwriting conda pyarrow/libarrow ABI:
+#        conda run -n analisis-geoespacial python -m pip install --no-deps --no-build-isolation -e .
+#   3. Install pure-R CRAN package GET (NeedsCompilation: no) into the conda env's own R library
+#      using the prebuilt conda-forge r45 Imports listed below:
+#        conda run -n analisis-geoespacial Rscript --vanilla -e "options(repos = c(CRAN = 'https://cloud.r-project.org')); lib_dir <- R.home('library'); if (!requireNamespace('GET', lib.loc = lib_dir, quietly = TRUE)) { install.packages('GET', lib = lib_dir, dependencies = c('Depends', 'Imports')) }; library(spatstat); library(GET, lib.loc = lib_dir); library(arrow); library(jsonlite); cat('R_OK', as.character(packageVersion('spatstat')), as.character(packageVersion('GET')), '\n')"
+
+name: analisis-geoespacial
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  # Python runtime & packaging
+  - python>=3.12,<3.13
+  - pip
+  - setuptools>=68.0
+  - wheel
+  - pyyaml>=6.0
+  - pytest>=8.0
+
+  # Core scientific & tabular stack (libarrow pinned to match r-arrow 25.0.*)
+  - numpy>=2.1,<3.0
+  - scipy>=1.14
+  - pandas>=2.3
+  - pyarrow=25.0.*
+  - scikit-learn>=1.6
+
+  # Geospatial & point pattern Python stack
+  - geopandas>=1.1
+  - shapely>=2.1
+  - pyproj>=3.7
+  - pointpats>=2.6
+  - libpysal>=4.15
+  - rasterio>=1.4
+  # PySAL optional [future-parts] extension (NOT imported by Part 1 core modules;
+  # kept in conda env for PySAL course parity and Parts 2-3 areal autocorrelation without rebuild)
+  - esda>=2.10
+
+  # Visualization & Jupyter runtime
+  - matplotlib>=3.10
+  - seaborn>=0.13
+  - cartopy>=0.25
+  - pypdf>=5.0
+  - jupyter>=1.1
+  - nbformat>=5.10
+  - ipykernel>=6.29
+
+  # Jupyter Book 2 / MyST publication stack
+  - jupyter-book>=2.0
+  - mystmd>=1.13
+  - nodejs>=22
+
+  # R runtime & spatstat/arrow/jsonlite ecosystem (pinned to r45 ABI; r-sf omitted on Win64 due to KernSmooth MinGW-w64 ASLR bug — owin built from JSON/WKT rings)
+  - r-base=4.5.*
+  - r-spatstat>=3.6
+  - r-arrow=25.0.*
+  - r-jsonlite>=2.0
+
+  # Prebuilt conda-forge r45 Imports for CRAN GET (1.0-9, NeedsCompilation: no).
+  # `r-get` is absent from conda-forge, so GET itself is installed via Step 3 above
+  # (`Rscript --vanilla`) on top of r-spatstat and these prebuilt r45 Imports:
+  - r-cluster
+  - r-ggplot2
+  - r-gridextra
+  - r-rlang
+  - r-viridislite
+  - r-viridis
+  - r-doparallel
+  - r-foreach

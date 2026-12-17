@@ -1,0 +1,190 @@
+project:
+  name: "analisis_patrones_puntos_mcs_parte_01"
+  part: "part_01"
+  language: "es"
+  timezone_source: "UTC"
+  timezone_local: "America/Bogota"
+  utc_offset_hours: -5
+
+paths:
+  raw_parquet: "data/climatologia_mcs_2001_2020.parquet"
+  interim_dir: "data/interim"
+  processed_dir: "data/processed"
+  outputs_dir: "outputs/part_01"
+  figures_dir: "outputs/part_01/figures"
+  tables_dir: "outputs/part_01/tables"
+  geospatial_dir: "outputs/part_01/geospatial"
+  diagnostics_dir: "outputs/part_01/diagnostics"
+  reports_dir: "outputs/part_01/reports"
+  r_scripts_dir: "r_scripts"
+  references_dir: "references"
+  docs_dir: "docs"
+  book_dir: "book"
+
+data_integrity:
+  raw_parquet_sha256: "d51a7085b2741e04177f54d30b858132881a3130383add2e7804a2146dff828e"
+  raw_parquet_size_bytes: 42116969
+  expected_rows: 108484
+  expected_cols: 25
+  expected_tracks: 11531
+  allow_raw_mutation: false
+
+crs:
+  source_crs: "EPSG:4326"
+  # Primary metric CRS verified in M2 distortion audit:
+  # EPSG:9377 (Colombia Origen-Nacional) has area_err [-0.158%, +0.502%] on NW Colombia;
+  # EPSG:32618 (UTM 18N, lon_0=-75) reduces area_err to [-0.080%, +0.135%];
+  # custom_laea achieves 0.000% equal-area distortion. M2 selects & documents final choice.
+  metric_crs: "EPSG:9377"
+  candidates:
+    epsg_9377: "EPSG:9377"
+    epsg_32618: "EPSG:32618"
+    epsg_3116: "EPSG:3116"
+    custom_laea: "+proj=laea +lat_0=6.7 +lon_0=-75.45 +datum=WGS84 +units=m +no_defs"
+    custom_albers: "+proj=aea +lat_0=6.7 +lon_0=-75.45 +lat_1=4.8 +lat_2=8.6 +datum=WGS84 +units=m +no_defs"
+  units: "km"
+  meters_per_unit: 1000.0
+  domain_bounds_deg:
+    lon_min: -77.65
+    lon_max: -73.25
+    lat_min: 3.95
+    lat_max: 9.45
+    grid_resolution_deg: 0.1
+
+window:
+  method: "effective_coverage_boundary"
+  allow_auto_convex_hull: false
+  domain_bounds_deg:
+    lon_min: -77.65
+    lon_max: -73.25
+    lat_min: 3.95
+    lat_max: 9.45
+  grid_resolution_deg: 0.1
+  buffer_km: 0.0
+  min_area_km2: 1.0
+
+patterns:
+  process_notation: "X = {(s_i, t_i, m_i, id_i)}"
+  P1_initiation:
+    selection: "first_step_per_track"
+    unique_per_track: true
+    sort_order:
+      - ["time", "asc"]
+      - ["polygon_id", "asc"]
+    censoring_flags: ["censoring_init", "border_truncated", "batch_censored", "single_step_flag"]
+  P2_dissipation:
+    selection: "last_step_per_track"
+    unique_per_track: true
+    sort_order:
+      - ["time", "asc"]
+      - ["polygon_id", "asc"]
+    censoring_flags: ["censoring_diss", "border_truncated", "batch_censored", "single_step_flag"]
+  P3_max_attr:
+    selection: "max_physical_attr_per_track"
+    unique_per_track: true
+    primary_attr: "max_pp"
+    tie_breaker:
+      - ["max_pp", "desc"]
+      - ["time", "asc"]
+      - ["area_tb", "desc"]
+      - ["polygon_id", "asc"]
+  P4_occupation:
+    selection: "all_valid_steps"
+    unique_per_track: false
+    retain_track_id: true
+    track_id_col: "track_id"
+    pseudoreplication_guard: "cluster_by_track_id"
+  P5_subsets:
+    base_patterns: ["P1", "P2", "P3"]
+    physical_flags: ["tb_overshoot", "hvy_prec_frac"]
+    quantile_marks: ["max_pp", "area_tb", "volumen_max_pp"]
+    quantiles: [0.25, 0.50, 0.75, 0.90]
+    min_sample_size: 30
+    control_exposure: true
+
+mc_sims: 999
+
+seeds:
+  master_seed: 20261118
+  streams:
+    quadrats_mc: 101
+    second_order_mc: 201
+    inhom_mc: 202
+    p4_trajectory_mc: 203
+    marked_rlabel: 301
+    marked_track_perm: 302
+    dbscan_stability: 401
+    sensitivity_suite: 501
+    r_bridge_default: 901
+
+random:
+  master_seed: 20261118
+  mc_nsim: 999
+  alpha: 0.05
+  streams:
+    quadrats_mc: 101
+    second_order_mc: 201
+    inhom_mc: 202
+    p4_trajectory_mc: 203
+    marked_rlabel: 301
+    marked_track_perm: 302
+    dbscan_stability: 401
+    sensitivity_suite: 501
+    r_bridge_default: 901
+
+qc:
+  min_area_tb_km2: 0.0
+  min_precip_mm_h: 0.0
+  max_hvy_prec_frac: 1.0
+  pp_10rate_threshold_mm_h: 10.0
+  vol_rel_tol: 1.0e-4
+  expected_cadence_hours: 1.0
+  domain_edge_tol_deg: 1.0e-4
+  p3_primary_attr: "max_pp"
+  p3_tie_break:
+    - ["max_pp", "desc"]
+    - ["time", "asc"]
+    - ["area_tb", "desc"]
+    - ["polygon_id", "asc"]
+
+quadrats:
+  square_sizes_km: [25.0, 50.0, 100.0]
+  hex_spacings_km: [25.0, 50.0, 100.0]
+  min_cell_area_fraction: 1.0e-6
+  mc_fallback_expected_threshold: 5.0
+  mc_fallback_pct_cells: 0.20
+
+kde_bandwidths_km: [15.0, 25.0, 40.0, 60.0]
+
+kde:
+  grid_resolution_km: 5.0
+  bandwidths_km: [15.0, 25.0, 40.0, 60.0]
+  bg_inhom_bandwidth_km: 130.0
+  nw_tau_min_quantile: 0.01
+  edge_correction: "diggle"
+
+r_grid_km:
+  min_km: 0.0
+  max_km: 120.0
+  step_km: 2.0
+  n_steps: 61
+
+second_order:
+  r_min_km: 0.0
+  r_max_km: 120.0
+  r_step_km: 2.0
+  edge_corrections_gfj: ["km", "han", "rs"]
+  edge_corrections_kl: ["isotropic", "translate", "border"]
+  global_tests: ["mad", "dclf", "get_rank"]
+
+dbscan_grid:
+  eps_km: [15.0, 25.0, 35.0, 50.0, 75.0, 100.0]
+  min_samples: [4, 5, 8, 10, 15]
+  metric: "euclidean"
+  perturbation_frac: 0.15
+
+dbscan:
+  eps_km_grid: [15.0, 25.0, 35.0, 50.0, 75.0, 100.0]
+  min_samples_grid: [4, 5, 8, 10, 15]
+  metric: "euclidean"
+  perturbation_frac: 0.15
