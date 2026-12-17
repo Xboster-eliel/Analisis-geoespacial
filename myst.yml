@@ -1,0 +1,59 @@
+version: 1
+project:
+  id: mcs-combined-spatial-colombia-book
+  title: "Sistemas convectivos de mesoescala en Colombia (2001–2020): Análisis espacial combinado por soportes espaciales"
+  subtitle: "Análisis interpretativo del curso de Análisis Geoespacial (#/10–#/24): Soporte I (Puntos), Soporte II (Áreas) y Soporte III (Superficies)"
+  description: "Libro reproducible de investigación en cuatro capítulos metodológicos y un programa editorial sobre la climatología satelital ATRACKCS (11,531 trayectorias; 108,484 pasos horarios) en MAGNA-SIRGAS Origen Nacional (EPSG:9377)."
+  thumbnail: book/assets/portada_mcs_colombia.jpg
+  numbering:
+    equation:
+      continue: true
+  authors:
+    - name: Equipo de Investigación Geoespacial
+  bibliography:
+    - book/references_book.bib
+  toc:
+    - file: book/index.md
+    - file: book/cap01/index.md
+      children:
+        - file: book/cap01/01_contexto_y_soporte.md
+        - file: book/cap01/02_catalogo_y_ciclo_vida.ipynb
+        - file: book/cap01/03_marco_metodologico.md
+    - file: book/cap02/index.md
+      children:
+        - file: book/cap02/01_visualizacion_y_centrografia.ipynb
+        - file: book/cap02/02_csr_cuadrantes_kde_ppm.ipynb
+        - file: book/cap02/03_distancias_ripley_gf.ipynb
+        - file: book/cap02/04_densidad_dbscan_y_hdbscan.ipynb
+        - file: book/cap02/05_marcados_y_regionalizacion.ipynb
+        - file: book/cap02/06_marcas_y_dinamica_temporal.ipynb
+        - file: book/cap02/07_glm_gaussiano_y_logistico_puntual.ipynb
+        - file: book/cap02/08_glm_poisson_nb_zi_puntual.ipynb
+    - file: book/cap03/index.md
+      children:
+        - file: book/cap03/01_coropletas_y_ciclo_normalizado.ipynb
+        - file: book/cap03/02_glm_areales_gaussiano_logistico.ipynb
+        - file: book/cap03/03_glm_areales_conteo_y_cambio_soporte.ipynb
+        - file: book/cap03/04_pesos_w_y_gisa.ipynb
+        - file: book/cap03/05_lisa_y_clusteres_locales.ipynb
+        - file: book/cap03/06_regresion_ols_regimenes_multinivel.ipynb
+        - file: book/cap03/07_heterogeneidad_gwr_mgwr.ipynb
+        - file: book/cap03/08_dependencia_sar_sdm_car_bym.ipynb
+    - file: book/cap04/index.md
+      children:
+        - file: book/cap04/01_interpolacion_deterministica_y_pmax.ipynb
+        - file: book/cap04/02_variografia_estacionariedad_y_anisotropia.ipynb
+        - file: book/cap04/03_kriging_y_validacion_cruzada.ipynb
+        - file: book/cap04/04_procesos_gaussianos_fundamentos_y_kernels.ipynb
+        - file: book/cap04/05_gp_equivalencia_kriging_gpc_lgcp.ipynb
+    - file: book/programa_editorial/index.md
+      children:
+        - file: book/programa_editorial/01_articulo_base_actual.md
+        - file: book/programa_editorial/02_articulos_derivados_q1_q2.md
+    - file: book/cierre_y_referencias.md
+site:
+  template: book-theme
+  options:
+    numbered_references: true
+    lang: es
+    style: book/assets/custom.css
