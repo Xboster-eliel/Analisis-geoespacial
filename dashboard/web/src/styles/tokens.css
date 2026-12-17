@@ -1,0 +1,89 @@
+/* Editorial paper & ink design tokens with WCAG 2.1 AA contrast and light-dark() support */
+
+:root {
+  color-scheme: light dark;
+
+  --bg-light: #fafaf8;
+  --bg-dark: #0f141b;
+  --surface-light: #ffffff;
+  --surface-dark: #161d27;
+  --surface-alt-light: #f3f4f6;
+  --surface-alt-dark: #1d2633;
+
+  --ink-light: #152232;
+  --ink-dark: #eaf0f6;
+  --muted-light: #475569;
+  --muted-dark: #9fb0c4;
+  --border-light: #dde3ea;
+  --border-dark: #2a3647;
+
+  --accent-light: #163a5f;
+  --accent-dark: #7db4e8;
+  --accent-subtle-light: #eaf1f8;
+  --accent-subtle-dark: #1b2d42;
+
+  /* Okabe-Ito colorblind-safe series tokens */
+  --oi-blue: #0072b2;
+  --oi-vermilion: #d55e00;
+  --oi-teal: #009e73;
+  --oi-amber: #e69f00;
+  --oi-purple: #cc79a7;
+  --oi-sky: #56b4e9;
+
+  --bg: var(--bg-light);
+  --surface: var(--surface-light);
+  --surface-alt: var(--surface-alt-light);
+  --ink: var(--ink-light);
+  --muted: var(--muted-light);
+  --border: var(--border-light);
+  --accent: var(--accent-light);
+  --accent-subtle: var(--accent-subtle-light);
+
+  --scrollbar-track: #eceef2;
+  --scrollbar-thumb: #94a3b8;
+
+  --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --max-width: 1240px;
+
+  @media (prefers-color-scheme: dark) {
+    --bg: var(--bg-dark);
+    --surface: var(--surface-dark);
+    --surface-alt: var(--surface-alt-dark);
+    --ink: var(--ink-dark);
+    --muted: var(--muted-dark);
+    --border: var(--border-dark);
+    --accent: var(--accent-dark);
+    --accent-subtle: var(--accent-subtle-dark);
+    --scrollbar-track: #1b222c;
+    --scrollbar-thumb: #64748b;
+  }
+
+  @supports (color: light-dark(white, black)) {
+    --bg: light-dark(var(--bg-light), var(--bg-dark));
+    --surface: light-dark(var(--surface-light), var(--surface-dark));
+    --surface-alt: light-dark(var(--surface-alt-light), var(--surface-alt-dark));
+    --ink: light-dark(var(--ink-light), var(--ink-dark));
+    --muted: light-dark(var(--muted-light), var(--muted-dark));
+    --border: light-dark(var(--border-light), var(--border-dark));
+    --accent: light-dark(var(--accent-light), var(--accent-dark));
+    --accent-subtle: light-dark(var(--accent-subtle-light), var(--accent-subtle-dark));
+    --scrollbar-track: light-dark(#eceef2, #1b222c);
+    --scrollbar-thumb: light-dark(#94a3b8, #64748b);
+  }
+
+  accent-color: var(--accent);
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}

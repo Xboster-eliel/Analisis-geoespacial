@@ -1,0 +1,153 @@
+{
+  "status": "PASS",
+  "n_checks": 12,
+  "n_passed": 12,
+  "checks": [
+    {
+      "id": "CHECK_1_DEPARTMENTS_REAL",
+      "passed": true,
+      "details": {
+        "n_polygons": 24,
+        "total_area_km2": 296018.08,
+        "area_diff_pct": 0.001,
+        "max_single_area_km2": 62960.95,
+        "missing_required_departments": [],
+        "subregion_leaks": [],
+        "dataset_coverage_gaps": []
+      }
+    },
+    {
+      "id": "CHECK_2_CHAPTER_ORDER_1_TO_1",
+      "passed": true,
+      "details": {
+        "observed_nav_order": [
+          "inicio",
+          "cap1",
+          "cap2",
+          "cap3",
+          "cap4",
+          "cap5",
+          "cap6",
+          "cap7",
+          "cap8",
+          "cap9",
+          "cap10",
+          "cap11",
+          "cap20_gauss",
+          "cap20_logit",
+          "cap20_pois",
+          "cap20_nb",
+          "cap20_zi",
+          "cap12",
+          "cap13",
+          "cap14",
+          "cap15",
+          "cap16",
+          "cap17",
+          "cap18"
+        ],
+        "expected_nav_order": [
+          "inicio",
+          "cap1",
+          "cap2",
+          "cap3",
+          "cap4",
+          "cap5",
+          "cap6",
+          "cap7",
+          "cap8",
+          "cap9",
+          "cap10",
+          "cap11",
+          "cap20_gauss",
+          "cap20_logit",
+          "cap20_pois",
+          "cap20_nb",
+          "cap20_zi",
+          "cap12",
+          "cap13",
+          "cap14",
+          "cap15",
+          "cap16",
+          "cap17",
+          "cap18"
+        ]
+      }
+    },
+    {
+      "id": "CHECK_3_BLOCK_SEQUENCE",
+      "passed": true,
+      "details": {
+        "missing_blocks": [],
+        "out_of_order_blocks": [],
+        "missing_extensions": [],
+        "nn_bell_chart_wired": true,
+        "cap20_areal_glm_wired": true
+      }
+    },
+    {
+      "id": "CHECK_4_ZERO_OUT_OF_SCOPE",
+      "passed": true,
+      "details": {
+        "hits": []
+      }
+    },
+    {
+      "id": "CHECK_5_SENSITIVITY_COVERAGE",
+      "passed": true,
+      "details": {
+        "sensitivity_gaps": [],
+        "non_finite_errors": []
+      }
+    },
+    {
+      "id": "CHECK_6_EDITORIAL_HYGIENE",
+      "passed": true,
+      "details": {
+        "hits": []
+      }
+    },
+    {
+      "id": "CHECK_7_PEDAGOGY_AND_EXAMPLES",
+      "passed": true,
+      "details": {
+        "gaps": []
+      }
+    },
+    {
+      "id": "CHECK_8_TEMA2_PURE_POLYGON",
+      "passed": true,
+      "details": {
+        "leaks": []
+      }
+    },
+    {
+      "id": "CHECK_9_MATH_INVARIANTS",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "id": "CHECK_10_TABLE_INTERPRETATIONS",
+      "passed": true,
+      "details": {
+        "gaps": []
+      }
+    },
+    {
+      "id": "CHECK_11_LEGEND_COLORBAR_COVERAGE",
+      "passed": true,
+      "details": {
+        "gaps": []
+      }
+    },
+    {
+      "id": "CHECK_12_CONTENT_HYGIENE",
+      "passed": true,
+      "details": {
+        "hits": []
+      }
+    }
+  ]
+}
