@@ -1,0 +1,9 @@
+﻿Grupo,Columna,Unidad,Uso
+Identificación,track_id / step_idx / time_utc,ID / UTC,"Trayectoria única (11,531) y paso horario (108,484)"
+Geometría,centroids / geometry,WKT (° -> km),Soporte I (puntos) y Soporte II (envolvente convexa Tb<=225K)
+Extensión,area_tb / eccentricity,km² / adim.,Tamaño del escudo nuboso frío y forma
+Precipitación,max_pp / mean_pp / hvy_prec_frac,mm/h / frac.,"Intensidad convectiva máxima, media y fracción severa"
+Soporte III,id_xmax / n_xmax_pixels,"lon,lat / conteo",Píxel IMERG exacto de lluvia máxima y empates A2.2
+Volumen,volumen_max_pp / volumen_mean_pp,m³/h,Métricas volumétricas extensivas integradas
+Cinemática,velocity_kmh / u / v / dir,km/h / grados,Propagación lagrangiana de trayectorias
+Calidad,qc_touches_border / qc_batch_edge,booleano,Auditoría no destructiva de truncamiento y censura

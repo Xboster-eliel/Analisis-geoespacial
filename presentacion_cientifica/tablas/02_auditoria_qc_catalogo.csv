@@ -1,0 +1,12 @@
+﻿Indicador QC,Conteo,Porcentaje (%),Tratamiento
+Registros totales válidos,108484,100.0,Aceptados nivel primario (0 duplicados/inválidos)
+Contacto con borde ∂W (total),71437,65.85,Bandera qc_touches_border (sin eliminar en mapa global)
+Contacto borde Occidental (Pacífico),42747,39.4,Sesgo de truncamiento documentado
+Desfase centroide vs geometry (>1e-4°),107648,99.23,Soporte I usa centroids; Soporte II usa geometry real
+Brechas temporales ≥ 5 días,117,,"Corregido en exposición válida: 80,193 h"
+Censura borde de archivo (258 lotes),538,0.496,Bandera qc_batch_edge evaluada en Eje 7
+Empates id_xmax (n_xmax > 1),630,0.581,522 con lluvia > 0 retenidos sin prorrateo en A2.2
+Discrepancia volumen_max_pp (>1e-4),397,0.366,Documentado en qc_vol_mismatch
+Cinemática NaN no inicial,174,0.16,Excluido de velocidades lagrangianas
+Pasos secos P_max ≤ 0 mm/h,108,0.1,Excluidos en transformaciones log y Tema 3 A2.2
+Exclusión hvy_prec_frac > 1.0,10,0.009,Excluidos de estratos de fracción en P5

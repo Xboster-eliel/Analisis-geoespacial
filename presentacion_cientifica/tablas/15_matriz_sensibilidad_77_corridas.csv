@@ -1,0 +1,78 @@
+﻿axis_name,variant_id,pattern,n_points,metric_name,metric_value,baseline_value,delta_vs_baseline,delta_pct,stability,note
+eje1_window_w,full_W_baseline,P1,11531,clark_evans_R,0.640260126196,0.640260126196,0.0,0.0,baseline,"Ventana completa W = [-77.65, -73.25] x [3.95, 9.45]"
+eje1_window_w,interior_core_25km,P1,9893,clark_evans_R,0.6978942010483626,0.640260126196,0.057634074852362605,9.001665494115018,estable,Recorte interior de 25 km para aislar efecto borde
+eje1_window_w,sin_contacto_borde_p1,P1,6666,clark_evans_R,0.6906396064783803,0.640260126196,0.05037948028238026,7.86859562560949,estable,Exclusión de sistemas cuya máscara toca bordes de W
+eje2_quadrat_maup,sq_25km,P1,11531,quadrat_vmr,13.604442255424038,35.01492706885853,-21.410484813434493,-61.146735423237494,sensible,"grid=square, size=25.0km, shift=(0.0, 0.0), rot=0.0deg"
+eje2_quadrat_maup,sq_50km_baseline,P1,11531,quadrat_vmr,35.01492706885853,35.01492706885853,0.0,0.0,baseline,"grid=square, size=50.0km, shift=(0.0, 0.0), rot=0.0deg"
+eje2_quadrat_maup,sq_50km_shift_half,P1,11531,quadrat_vmr,46.25923749940454,35.01492706885853,11.244310430546008,32.11290547152514,sensible,"grid=square, size=50.0km, shift=(0.5, 0.5), rot=0.0deg"
+eje2_quadrat_maup,sq_50km_rot_15deg,P1,11531,quadrat_vmr,51.11524146345231,35.01492706885853,16.100314394593774,45.98128781742636,sensible,"grid=square, size=50.0km, shift=(0.0, 0.0), rot=15.0deg"
+eje2_quadrat_maup,sq_100km,P1,11531,quadrat_vmr,131.07843307299504,35.01492706885853,96.06350600413651,274.35015305107737,sensible,"grid=square, size=100.0km, shift=(0.0, 0.0), rot=0.0deg"
+eje2_quadrat_maup,hex_50km,P1,11531,quadrat_vmr,34.26211586718551,35.01492706885853,-0.7528112016730262,-2.1499722109732997,estable,"grid=hex, size=50.0km, shift=(0.0, 0.0), rot=0.0deg"
+eje2_quadrat_maup,hex_50km_shift,P1,11531,quadrat_vmr,43.34153379502872,35.01492706885853,8.326606726170183,23.780162985333405,sensible,"grid=hex, size=50.0km, shift=(0.5, 0.25), rot=0.0deg"
+eje3_kde_bandwidth,bw_25km_baseline,P1,11531,kde_peak_eventos_km2,0.1153155421803353,0.1153155421803353,0.0,0.0,baseline,Ancho de banda primario 25 km
+eje3_kde_bandwidth,sensitivity_p1_bw_15km,P1,11531,kde_peak_eventos_km2,0.13795302715933905,0.1153155421803353,0.022637484979003752,19.630905384464395,sensible,Sensibilidad KDE bandwidth=15.0 km
+eje3_kde_bandwidth,sensitivity_p1_bw_25km,P1,11531,kde_peak_eventos_km2,0.1153155421803353,0.1153155421803353,0.0,0.0,estable,Sensibilidad KDE bandwidth=25.0 km
+eje3_kde_bandwidth,sensitivity_p1_bw_40km,P1,11531,kde_peak_eventos_km2,0.09778398402388593,0.1153155421803353,-0.01753155815644937,-15.203118179015958,sensible,Sensibilidad KDE bandwidth=40.0 km
+eje3_kde_bandwidth,sensitivity_p1_bw_60km,P1,11531,kde_peak_eventos_km2,0.08575738743625633,0.1153155421803353,-0.029558154744078968,-25.632411889331173,sensible,Sensibilidad KDE bandwidth=60.0 km
+eje4_dbscan_params,eps_1.0km_ms_4,P1,11531,dbscan_noise_pct,84.41592229641834,0.28618506634290175,84.12973723007545,29396.969696969692,sensible,"clusters=374, ARI=0.015, warn=high_noise_gt_80pct"
+eje4_dbscan_params,eps_1.0km_ms_5,P1,11531,dbscan_noise_pct,91.77868354869483,0.28618506634290175,91.49249848235193,31969.69696969697,sensible,"clusters=162, ARI=0.019, warn=high_noise_gt_80pct"
+eje4_dbscan_params,eps_1.0km_ms_8,P1,11531,dbscan_noise_pct,98.84658745989073,0.28618506634290175,98.56040239354783,34439.393939393936,sensible,"clusters=13, ARI=0.019, warn=high_noise_gt_80pct"
+eje4_dbscan_params,eps_1.0km_ms_10,P1,11531,dbscan_noise_pct,99.4276298673142,0.28618506634290175,99.1414448009713,34642.42424242424,sensible,"clusters=5, ARI=-0.009, warn=high_noise_gt_80pct"
+eje4_dbscan_params,eps_1.0km_ms_15,P1,11531,dbscan_noise_pct,99.73983175787009,0.28618506634290175,99.4536466915272,34751.51515151515,sensible,"clusters=2, ARI=-0.005, warn=high_noise_gt_80pct"
+eje4_dbscan_params,eps_15.0km_ms_4,P1,11531,dbscan_noise_pct,0.026016824212991067,0.28618506634290175,-0.2601682421299107,-90.9090909090909,sensible,"clusters=1, ARI=0.016, warn=single_giant_cluster_warning"
+eje4_dbscan_params,eps_15.0km_ms_5,P1,11531,dbscan_noise_pct,0.026016824212991067,0.28618506634290175,-0.2601682421299107,-90.9090909090909,sensible,"clusters=1, ARI=0.016, warn=single_giant_cluster_warning"
+eje4_dbscan_params,eps_15.0km_ms_8,P1,11531,dbscan_noise_pct,0.28618506634290175,0.28618506634290175,0.0,0.0,baseline,"clusters=2, ARI=1.000, warn=none"
+eje4_dbscan_params,eps_15.0km_ms_10,P1,11531,dbscan_noise_pct,0.502991934784494,0.28618506634290175,0.21680686844159225,75.75757575757576,sensible,"clusters=3, ARI=0.966, warn=none"
+eje4_dbscan_params,eps_15.0km_ms_15,P1,11531,dbscan_noise_pct,2.1854132338912495,0.28618506634290175,1.8992281675483478,663.6363636363635,sensible,"clusters=4, ARI=0.622, warn=none"
+eje4_dbscan_params,eps_25.0km_ms_4,P1,11531,dbscan_noise_pct,0.0,0.28618506634290175,-0.28618506634290175,-100.0,sensible,"clusters=1, ARI=0.000, warn=single_giant_cluster_warning"
+eje4_dbscan_params,eps_25.0km_ms_5,P1,11531,dbscan_noise_pct,0.0,0.28618506634290175,-0.28618506634290175,-100.0,sensible,"clusters=1, ARI=0.000, warn=single_giant_cluster_warning"
+eje4_dbscan_params,eps_25.0km_ms_8,P1,11531,dbscan_noise_pct,0.0,0.28618506634290175,-0.28618506634290175,-100.0,sensible,"clusters=1, ARI=0.000, warn=single_giant_cluster_warning"
+eje4_dbscan_params,eps_25.0km_ms_10,P1,11531,dbscan_noise_pct,0.0,0.28618506634290175,-0.28618506634290175,-100.0,sensible,"clusters=1, ARI=0.000, warn=single_giant_cluster_warning"
+eje4_dbscan_params,eps_25.0km_ms_15,P1,11531,dbscan_noise_pct,0.026016824212991067,0.28618506634290175,-0.2601682421299107,-90.9090909090909,sensible,"clusters=1, ARI=0.016, warn=single_giant_cluster_warning"
+eje4_dbscan_params,eps_35.0km_ms_4,P1,11531,dbscan_noise_pct,0.0,0.28618506634290175,-0.28618506634290175,-100.0,sensible,"clusters=1, ARI=0.000, warn=single_giant_cluster_warning"
+eje4_dbscan_params,eps_35.0km_ms_5,P1,11531,dbscan_noise_pct,0.0,0.28618506634290175,-0.28618506634290175,-100.0,sensible,"clusters=1, ARI=0.000, warn=single_giant_cluster_warning"
+eje4_dbscan_params,eps_35.0km_ms_8,P1,11531,dbscan_noise_pct,0.0,0.28618506634290175,-0.28618506634290175,-100.0,sensible,"clusters=1, ARI=0.000, warn=single_giant_cluster_warning"
+eje4_dbscan_params,eps_35.0km_ms_10,P1,11531,dbscan_noise_pct,0.0,0.28618506634290175,-0.28618506634290175,-100.0,sensible,"clusters=1, ARI=0.000, warn=single_giant_cluster_warning"
+eje4_dbscan_params,eps_35.0km_ms_15,P1,11531,dbscan_noise_pct,0.0,0.28618506634290175,-0.28618506634290175,-100.0,sensible,"clusters=1, ARI=0.000, warn=single_giant_cluster_warning"
+eje4_dbscan_params,eps_50.0km_ms_4,P1,11531,dbscan_noise_pct,0.0,0.28618506634290175,-0.28618506634290175,-100.0,sensible,"clusters=1, ARI=0.000, warn=single_giant_cluster_warning"
+eje4_dbscan_params,eps_50.0km_ms_5,P1,11531,dbscan_noise_pct,0.0,0.28618506634290175,-0.28618506634290175,-100.0,sensible,"clusters=1, ARI=0.000, warn=single_giant_cluster_warning"
+eje4_dbscan_params,eps_50.0km_ms_8,P1,11531,dbscan_noise_pct,0.0,0.28618506634290175,-0.28618506634290175,-100.0,sensible,"clusters=1, ARI=0.000, warn=single_giant_cluster_warning"
+eje4_dbscan_params,eps_50.0km_ms_10,P1,11531,dbscan_noise_pct,0.0,0.28618506634290175,-0.28618506634290175,-100.0,sensible,"clusters=1, ARI=0.000, warn=single_giant_cluster_warning"
+eje4_dbscan_params,eps_50.0km_ms_15,P1,11531,dbscan_noise_pct,0.0,0.28618506634290175,-0.28618506634290175,-100.0,sensible,"clusters=1, ARI=0.000, warn=single_giant_cluster_warning"
+eje4_dbscan_params,eps_75.0km_ms_4,P1,11531,dbscan_noise_pct,0.0,0.28618506634290175,-0.28618506634290175,-100.0,sensible,"clusters=1, ARI=0.000, warn=single_giant_cluster_warning"
+eje4_dbscan_params,eps_75.0km_ms_5,P1,11531,dbscan_noise_pct,0.0,0.28618506634290175,-0.28618506634290175,-100.0,sensible,"clusters=1, ARI=0.000, warn=single_giant_cluster_warning"
+eje4_dbscan_params,eps_75.0km_ms_8,P1,11531,dbscan_noise_pct,0.0,0.28618506634290175,-0.28618506634290175,-100.0,sensible,"clusters=1, ARI=0.000, warn=single_giant_cluster_warning"
+eje4_dbscan_params,eps_75.0km_ms_10,P1,11531,dbscan_noise_pct,0.0,0.28618506634290175,-0.28618506634290175,-100.0,sensible,"clusters=1, ARI=0.000, warn=single_giant_cluster_warning"
+eje4_dbscan_params,eps_75.0km_ms_15,P1,11531,dbscan_noise_pct,0.0,0.28618506634290175,-0.28618506634290175,-100.0,sensible,"clusters=1, ARI=0.000, warn=single_giant_cluster_warning"
+eje4_dbscan_params,eps_100.0km_ms_4,P1,11531,dbscan_noise_pct,0.0,0.28618506634290175,-0.28618506634290175,-100.0,sensible,"clusters=1, ARI=0.000, warn=single_giant_cluster_warning"
+eje4_dbscan_params,eps_100.0km_ms_5,P1,11531,dbscan_noise_pct,0.0,0.28618506634290175,-0.28618506634290175,-100.0,sensible,"clusters=1, ARI=0.000, warn=single_giant_cluster_warning"
+eje4_dbscan_params,eps_100.0km_ms_8,P1,11531,dbscan_noise_pct,0.0,0.28618506634290175,-0.28618506634290175,-100.0,sensible,"clusters=1, ARI=0.000, warn=single_giant_cluster_warning"
+eje4_dbscan_params,eps_100.0km_ms_10,P1,11531,dbscan_noise_pct,0.0,0.28618506634290175,-0.28618506634290175,-100.0,sensible,"clusters=1, ARI=0.000, warn=single_giant_cluster_warning"
+eje4_dbscan_params,eps_100.0km_ms_15,P1,11531,dbscan_noise_pct,0.0,0.28618506634290175,-0.28618506634290175,-100.0,sensible,"clusters=1, ARI=0.000, warn=single_giant_cluster_warning"
+eje5_temporal_exposure,full_2001_2020_baseline,P1,11531,p1_rate_per_km2_per_h,4.857444172650416e-07,4.857444172650416e-07,0.0,0.0,baseline,Tasa normalizada por exposición completa 2001-2020
+eje5_temporal_exposure,decadal_2001_2010,P1,5699,p1_rate_per_km2_per_h,4.895490233313972e-07,4.857444172650416e-07,3.804606066355555e-09,0.783252659449426,estable,valid_timesteps=39326h
+eje5_temporal_exposure,decadal_2011_2020,P1,5832,p1_rate_per_km2_per_h,4.820832740892396e-07,4.857444172650416e-07,-3.6611431758020436e-09,-0.7537180141803621,estable,valid_timesteps=40867h
+eje5_temporal_exposure,diurnal_Dia_06_17_HL,P1,3775,p1_rate_per_km2_per_h,4.0281977967439656e-07,4.857444172650416e-07,-8.292463759064506e-08,-17.0716604541845,sensible,Estrato diurno UTC-5 (valid_timesteps=31658h)
+eje5_temporal_exposure,diurnal_Noche_18_05_HL,P1,7756,p1_rate_per_km2_per_h,5.398337997074984e-07,4.857444172650416e-07,5.4089382442456724e-08,11.13535853834495,estable,Estrato diurno UTC-5 (valid_timesteps=48535h)
+eje6_trajectory_dependence_p4,pattern_P1,P1,11531,clark_evans_R,0.640260126196,0.640260126196,0.0,0.0,baseline,mode=unique_systems; median_d1=0.552km
+eje6_trajectory_dependence_p4,pattern_P2,P2,11531,clark_evans_R,0.6527039710952882,0.640260126196,0.012443844899288181,1.943560810700681,estable,mode=unique_systems; median_d1=0.694km
+eje6_trajectory_dependence_p4,pattern_P3,P3,11531,clark_evans_R,0.6701161434343367,0.640260126196,0.02985601723833664,4.663107386636935,estable,mode=unique_systems; median_d1=0.972km
+eje6_trajectory_dependence_p4,pattern_P4,P4,108484,clark_evans_R,0.20086025806376442,0.640260126196,-0.43939986813223564,-68.62833560210245,sensible,mode=inter_system_vs_intra; median_d1=0.000km
+eje7_censoring_truncation,all_tracks_baseline,P1,11531,clark_evans_R,0.640260126196,0.640260126196,0.0,0.0,baseline,Incluye trayectorias con borde o censura de lote
+eje7_censoring_truncation,excl_batch_censored,P1,11254,clark_evans_R,0.6438146477647845,0.640260126196,0.003554521568784441,0.5551683485121969,estable,Excluye 538 filas en fronteras de lotes/serie
+eje7_censoring_truncation,excl_censoring_init,P1,6504,clark_evans_R,0.6936348779975886,0.640260126196,0.05337475180158857,8.336416655946678,estable,Excluye sistemas censurados en iniciación (lote o borde W)
+eje8_qc_anomalies,all_primary_accepted_baseline,P3,11531,mean_max_pp_mm_h,29.782419564651804,29.782419564651804,0.0,0.0,baseline,Incluye registros con banderas QC no destructivas
+eje8_qc_anomalies,excl_zero_precip,P3,11531,mean_max_pp_mm_h,29.782419564651804,29.782419564651804,0.0,0.0,estable,Excluye filas con max_pp == 0
+eje8_qc_anomalies,excl_kinematic_nan,P3,11511,mean_max_pp_mm_h,29.782803405438273,29.782419564651804,0.0003838407864691362,0.0012888166645960144,estable,Excluye 26 trayectorias con cinemática NaN
+eje8_qc_anomalies,strict_all_qc_clean,P3,11460,mean_max_pp_mm_h,29.72670506108203,29.782419564651804,-0.055714503569774365,-0.1870717839053643,estable,"Excluye simultáneamente qc_zero_precip, qc_hvy_frac_gt1 y qc_vol_max_mismatch"
+eje9_null_model_hom_vs_inhom,P1_MAD_CSR_homogeneo,P1,11531,global_T_obs,5.3655,5.3655,0.0,0.0,baseline,"p=0.0010, decision=se rechaza H0"
+eje9_null_model_hom_vs_inhom,P1_MAD_IPP_inhomogeneo,P1,11531,global_T_obs,10.6793,5.3655,5.3138,99.03643649240519,sensible,"p=0.0010, decision=se rechaza H0"
+eje9_null_model_hom_vs_inhom,P1_MAD_random_labeling,P1,11531,global_T_obs,0.1613,5.3655,-5.2042,-96.99375640667228,sensible,"p=0.0010, decision=se rechaza H0"
+eje9_null_model_hom_vs_inhom,P1_MAD_random_labeling,P1,11531,global_T_obs,7.1493,5.3655,1.7838000000000003,33.24573665082472,sensible,"p=0.0010, decision=se rechaza H0"
+eje9_null_model_hom_vs_inhom,P4_P4_trajectory_block_shift_50km,P4,108484,p_empirical,0.001,5.3655,-5.3645,-99.98136240797687,sensible,"null=trajectory_block_shift, unit=track_id_trajectory, decision=se rechaza H0"
+eje9_null_model_hom_vs_inhom,P4_P4_track_restricted_mark_perm_max_pp,P4,108484,p_empirical,0.001,5.3655,-5.3645,-99.98136240797687,sensible,"null=track_restricted_rlabel, unit=track_id_trajectory, decision=se rechaza H0"
+eje10_distance_edge_correction,L_r120km_isotropic,P1,11531,L_at_rmax_km,125.578781994132,116.912964206302,8.665817787830008,7.412195770298408,estable,Comparación corrección de borde (isotropic) en función L(r=120 km)
+eje10_distance_edge_correction,L_r120km_translate,P1,11531,L_at_rmax_km,123.776294992171,116.912964206302,6.86333078586901,5.870461699831791,estable,Comparación corrección de borde (translate) en función L(r=120 km)
+eje10_distance_edge_correction,L_r120km_border,P1,11531,L_at_rmax_km,116.912964206302,116.912964206302,0.0,0.0,baseline,Comparación corrección de borde (border) en función L(r=120 km)
+eje11_tie_break_censoring,p3_tie_break_canonical_time_asc,P3,11531,mean_x_km,4696.059466532645,4696.059466532645,0.0,0.0,baseline,"Regla canónica P3 (max_pp desc, time asc, area_tb desc)"
+eje11_tie_break_censoring,p3_tie_break_alt_time_desc,P3,11531,mean_x_km,4696.07591588275,4696.059466532645,0.016449350105176563,0.0003502798510624911,estable,Desempate alternativo (time desc) ante empates de max_pp

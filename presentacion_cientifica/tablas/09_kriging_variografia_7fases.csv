@@ -1,0 +1,8 @@
+﻿dataset,n_pixels,coverage_pct,exploded_steps,tied_steps,zero_steps,median_active_years,mean_mmh,median_mmh,sd_mmh,max_mmh,best_vario_model,best_ok_cv_model,nugget,sill,range_km,nugget_ratio,anisotropy_ratio,idw_best_p,idw_best_k,rmse_idw,rmse_ok,r2_ok,msdr_ok,best_loocv_method,best_loocv_rmse,best_block5_method,best_block5_rmse
+P1,2289,90.8,11568,54,18,4.0,12.112,10.793,7.096,86.425,gaussian,exponential,38.7531,44.999,250.0,0.8612,4.756,0.5,24,6.5733,6.5389,0.1504,1.1078,UK_linear,6.5187,UK_phys,6.7325
+P2,2272,90.2,11593,114,59,4.0,8.548,7.142,6.266,79.845,spherical,gaussian,30.9913,36.8084,122.94,0.842,2.408,0.5,24,5.9803,5.9454,0.0992,1.0601,UK_quad,5.9308,UK_quad,6.117
+P3,2466,97.9,108917,522,108,16.0,15.559,15.201,4.623,40.054,exponential,exponential,8.3478,17.7649,175.68,0.4699,2.904,2.0,24,3.2475,3.235,0.51,0.9809,UK_quad,3.2337,UK_quad,4.0028
+P4,2254,89.4,11565,32,0,4.0,29.286,27.44,12.05,135.825,exponential,exponential,91.2374,133.003,207.49,0.686,2.18,1.0,24,10.5673,10.552,0.2328,1.0758,OK,10.552,UK_linear,11.1584
+P5,2269,90.0,11575,42,0,4.0,18.931,17.57,8.985,90.295,spherical,spherical,61.3364,76.8359,228.05,0.7983,1.429,0.5,24,8.2343,8.2312,0.1605,1.0339,UK_quad,8.214,UK_linear,8.5128
+P6_1,2402,95.3,32841,121,5,8.0,18.561,17.837,7.183,99.13,exponential,exponential,33.7709,48.8104,244.88,0.6919,1.32,1.0,24,6.258,6.2287,0.2478,1.0306,UK_quad,6.2284,UK_linear,6.7929
+P6_2,2283,90.6,21648,105,24,5.0,19.273,18.476,8.582,87.075,matern,exponential,51.0338,69.4265,216.67,0.7351,1.259,1.0,24,7.6192,7.5948,0.2165,1.1089,UK_quad,7.5722,UK_quad,8.0171

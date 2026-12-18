@@ -1,0 +1,13 @@
+﻿id,passed,details
+CHECK_1_DEPARTMENTS_REAL,True,"{'n_polygons': 24, 'total_area_km2': 296018.08, 'area_diff_pct': 0.001, 'max_single_area_km2': 62960.95, 'missing_required_departments': [], 'subregion_leaks': [], 'dataset_coverage_gaps': []}"
+CHECK_2_CHAPTER_ORDER_1_TO_1,True,"{'observed_nav_order': ['inicio', 'cap1', 'cap2', 'cap3', 'cap4', 'cap5', 'cap6', 'cap7', 'cap8', 'cap9', 'cap10', 'cap11', 'cap20_gauss', 'cap20_logit', 'cap20_pois', 'cap20_nb', 'cap20_zi', 'cap12', 'cap13', 'cap14', 'cap15', 'cap16', 'cap17', 'cap18'], 'expected_nav_order': ['inicio', 'cap1', 'cap2', 'cap3', 'cap4', 'cap5', 'cap6', 'cap7', 'cap8', 'cap9', 'cap10', 'cap11', 'cap20_gauss', 'cap20_logit', 'cap20_pois', 'cap20_nb', 'cap20_zi', 'cap12', 'cap13', 'cap14', 'cap15', 'cap16', 'cap17', 'cap18']}"
+CHECK_3_BLOCK_SEQUENCE,True,"{'missing_blocks': [], 'out_of_order_blocks': [], 'missing_extensions': [], 'nn_bell_chart_wired': True, 'cap20_areal_glm_wired': True}"
+CHECK_4_ZERO_OUT_OF_SCOPE,True,{'hits': []}
+CHECK_5_SENSITIVITY_COVERAGE,True,"{'sensitivity_gaps': [], 'non_finite_errors': []}"
+CHECK_6_EDITORIAL_HYGIENE,True,{'hits': []}
+CHECK_7_PEDAGOGY_AND_EXAMPLES,True,{'gaps': []}
+CHECK_8_TEMA2_PURE_POLYGON,True,{'leaks': []}
+CHECK_9_MATH_INVARIANTS,True,{'errors': []}
+CHECK_10_TABLE_INTERPRETATIONS,True,{'gaps': []}
+CHECK_11_LEGEND_COLORBAR_COVERAGE,True,{'gaps': []}
+CHECK_12_CONTENT_HYGIENE,True,{'hits': []}

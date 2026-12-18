@@ -1,0 +1,8 @@
+﻿dataset,n_pixels,best_lml_kernel,best_lml_val,best_loocv_kernel,best_loocv_gp_rmse,matern15_rmse,matern15_msdr,matern15_nlpd,equiv_ok_max_diff,tournament_win_loocv,tournament_win_loocv_rmse,tournament_win_block5,tournament_win_block5_rmse,gpc_auc,lgcp_disp_ppm,lgcp_disp_gp,lgcp_moran_ppm,lgcp_moran_gp
+P1,2289,rbf_linear,-7563.34,matern15_ard,6.5206,6.5624,1.0019,3.2999,9.7e-08,UK_linear,6.5187,UK_phys,6.7325,0.7342,7.21,1.238,0.4669,-0.1902
+P2,2272,matern05,-7268.83,matern05,5.8991,5.9014,1.0059,3.1943,8.53e-08,GP_matern05,5.8991,GP_phys_ard,6.0679,0.6927,6.474,1.206,0.4404,-0.1969
+P3,2466,matern15_ard,-6492.81,matern15_ard,3.2313,3.2357,0.9986,2.5938,1.12e-07,GP_ard,3.2313,UK_linear,4.0606,0.8578,60.937,1.927,0.709,-0.0791
+P4,2254,matern15_phys_ard,-8543.15,matern05,10.5403,10.5653,1.0033,3.7757,1.56e-07,GP_matern05,10.5403,UK_linear,11.1584,0.7487,7.81,1.098,0.6475,-0.1695
+P5,2269,rq,-8033.19,rq,8.2346,8.2736,1.0026,3.5316,1.55e-07,UK_linear,8.217,UK_linear,8.5128,0.6997,9.849,0.957,0.6734,-0.1661
+P6_1,2402,matern05,-7848.34,matern05,6.2278,6.2403,0.9985,3.25,1.3e-07,GP_matern05,6.2278,UK_linear,6.7929,0.768,26.507,1.124,0.736,-0.1481
+P6_2,2283,rbf_linear,-7907.74,matern15_phys_ard,7.5809,7.5923,1.0051,3.4443,1.06e-07,UK_phys,7.5754,UK_linear,8.0461,0.7611,16.463,1.121,0.721,-0.1856

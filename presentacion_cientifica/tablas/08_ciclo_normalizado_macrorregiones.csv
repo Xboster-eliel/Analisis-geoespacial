@@ -1,0 +1,6 @@
+﻿macroregion,n_cells,s2_ann_per_cell,s2_ann_initial_per_cell,s2_ann_mature_per_cell,s2_ann_final_per_cell,s2_p_bar,s1_ann_per_cell,s1_p_bar,s1_empty_cells,s2_empty_cells
+Pacífico–Chocó,147,761.75,236.7,301.1,223.94,0.4914,10.47,0.4965,0,0
+Caribe–Bajo Magdalena,168,743.29,210.99,304.96,227.34,0.5062,7.08,0.5104,15,0
+Andes Occidentales,191,763.38,246.43,315.53,201.41,0.4782,7.42,0.4692,0,0
+Andes Orientales,196,340.91,111.42,137.62,91.87,0.4775,3.16,0.4503,29,0
+Sector Marítimo,73,695.93,166.23,263.82,265.88,0.5502,9.04,0.6024,12,0

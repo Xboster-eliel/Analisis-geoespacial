@@ -1,0 +1,18 @@
+﻿Grupo,Spec,RMSE,MAE,MSDR,Cob95
+OK_Model,Esférico k=8,6.6475,4.4728,1.0378,95.33
+OK_Model,Esférico k=12,6.6448,4.4474,1.0747,95.19
+OK_Model,Esférico k=16,6.6135,4.4094,1.0837,95.37
+OK_Model,Esférico k=24,6.5744,4.3793,1.0895,95.5
+OK_Model,Esférico k=32,6.5461,4.3492,1.0885,95.72
+OK_Model,Exponencial k=8,6.6487,4.472,1.069,95.24
+OK_Model,Exponencial k=12,6.6409,4.4416,1.1023,95.19
+OK_Model,Exponencial k=16,6.6074,4.4029,1.1088,95.28
+UK_Drift,linear spherical k=16,6.5502,4.3653,1.0636,95.89
+UK_Drift,linear exponential k=16,6.5469,4.3604,1.0766,95.72
+UK_Drift,linear gaussian k=8,6.5187,4.3642,1.0208,96.24
+UK_Drift,linear gaussian k=12,6.5475,4.3792,1.0425,96.16
+UK_Drift,linear gaussian k=16,6.5544,4.3706,1.0533,95.98
+UK_Drift,linear gaussian k=24,6.5522,4.3694,1.0635,95.85
+UK_Drift,linear gaussian k=32,6.5426,4.3525,1.0668,95.89
+UK_Drift,linear cubic k=16,6.5528,4.3704,1.0641,95.94
+UK_Drift,linear matern k=16,6.5517,4.3667,1.0653,95.89

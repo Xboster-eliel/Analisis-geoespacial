@@ -1,0 +1,15 @@
+﻿Tipo,Metodo,Param_o_Pliegue,Metric_1,Metric_2_std_RMSE,r_o_NLPD
+Equiv_Fija,RBF GP vs. Kriging Simple (Gaussiano),"C0=38.75, C1=6.25, a=250.0 km (ℓ=102.1 km)",3.55e-14,1.78e-15,1.0
+Equiv_Fija,RBF GP (media desc.) vs. Kriging Ordinario (Gaussiano),"C0=38.75, C1=6.25, a=250.0 km (ℓ=102.1 km)",9.7e-08,1.31e-08,1.0
+Equiv_Fija,Matérn ν=0.5 GP (media desc.) vs. Kriging Ordinario (Exponencial),"C0=35.82, C1=8.37, a=250.0 km (ℓ=83.3 km)",1.49e-07,1.63e-08,1.0
+Torneo_LOOCV,IDW,LOOCV,0.1415,6.5733,
+Torneo_LOOCV,SK,LOOCV,0.1426,6.5691,
+Torneo_LOOCV,OK,LOOCV,0.1504,6.5389,3.299
+Torneo_LOOCV,UK_linear,LOOCV,0.1557,6.5187,
+Torneo_LOOCV,UK_phys,LOOCV,0.1537,6.5265,3.2943
+Torneo_LOOCV,GP_rbf,LOOCV,0.1384,6.5849,3.3034
+Torneo_LOOCV,GP_matern05,LOOCV,0.1518,6.5336,3.2955
+Torneo_LOOCV,GP_matern15,LOOCV,0.1443,6.5624,3.2999
+Torneo_LOOCV,GP_matern25,LOOCV,0.1414,6.5738,3.3016
+Torneo_LOOCV,GP_ard,LOOCV,0.1552,6.5206,3.2933
+Torneo_LOOCV,GP_phys_ard,LOOCV,0.1394,6.5811,3.3032

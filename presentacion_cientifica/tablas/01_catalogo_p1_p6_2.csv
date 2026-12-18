@@ -1,0 +1,8 @@
+﻿id,short_label,label,n_points,n_tracks,is_lagrangian,primary_mark,primary_mark_label,primary_mark_unit,description
+P1,P1 · Iniciación,P1 · Iniciación convectiva,11531,11531,False,max_pp,Precipitación máxima (max_pp),mm/h,Primer paso horario observado por trayectoria (n = 11.531 realizaciones independientes).
+P2,P2 · Disipación,P2 · Disipación convectiva,11531,11531,False,max_pp,Precipitación máxima (max_pp),mm/h,Último paso horario observado por trayectoria (n = 11.531 realizaciones independientes).
+P3,P3 · Ocupación (trayectoria),P3 · Ocupación horaria completa,108484,11531,True,max_pp,Precipitación máxima (max_pp),mm/h,Serie lagrangiana completa de pasos horarios por trayectoria (N = 108.484).
+P4,P4 · Máximo max_pp,P4 · Paso de máxima precipitación (max_pp),11531,11531,False,max_pp,Precipitación máxima (max_pp),mm/h,Instante horario de máximo max_pp por trayectoria (n = 11.531; pico convectivo).
+P5,P5 · Máximo area_tb,P5 · Paso de máxima extensión nubosa (area_tb),11531,11531,False,area_tb,Área del tope frío (area_tb),km²,"Instante horario de máxima área fría por trayectoria (n = 11.531; difiere de P4 en 80,8 % de las trayectorias)."
+P6_1,P6.1 · Fase madura norm.,P6.1 · Fase madura del ciclo de vida normalizado (1/3 ≤ p < 2/3),32720,11531,True,max_pp,Precipitación máxima (max_pp),mm/h,Pasos horarios en fase madura del ciclo de vida normalizado 1/3 ≤ p < 2/3 (n = 32.720 pasos; 11.531 trayectorias).
+P6_2,P6.2 · Duración acumulada,P6.2 · Larga duración reconstruida (t_acum >= 1 h; D >= P90),21561,1212,True,duration_cumulative_h,Edad convectiva acumulada (t + 1 h),h,"Trayectorias de larga duración (>= 15 h; 1.212 sistemas, 21.561 pasos) con contador horario acumulado paso a paso desde 1 h."

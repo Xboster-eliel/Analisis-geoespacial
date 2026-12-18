@@ -1,0 +1,8 @@
+﻿Tipo,Config,Mejor,Nugget_o_VarRes,Sill_o_R2Tend,Rango_km,R2_vario
+Estimador,matheron,gaussian,38.7531,44.999,250.0,0.9283
+Estimador,cressie,spherical,23.337,30.9456,250.0,0.9851
+Estimador,dowd,spherical,18.1373,25.9639,233.38,0.9778
+Estimador,genton,gaussian,21.4762,29.0746,201.92,0.6429
+Deriva_residual,linear,gaussian,44.6081,0.1141,238.69,0.8636
+Deriva_residual,quad,gaussian,44.224,0.1217,221.89,0.8142
+Deriva_residual,phys,gaussian,44.3045,0.1201,233.74,0.8068
