@@ -1,5 +1,9 @@
 # Análisis Geoespacial de Sistemas Convectivos de Mesoescala en Colombia (2001–2020)
 
+<p align="center">
+  <img src="book/assets/portada_mcs_colombia.jpg" alt="Sistemas convectivos de mesoescala en Colombia (2001–2020): Análisis espacial combinado" width="460" />
+</p>
+
 Proyecto científico reproducible que estudia la climatología satelital horaria **ATRACKCS ampliada** (`11,531` trayectorias; `108,484` pasos horarios en `EPSG:9377`, ventana fija $W$ de $296{,}021.12\text{ km}^2$) sobre Colombia y sus cuencas marítimas vecinas en tres soportes geométricos complementarios, integrando el curso *Análisis Geoespacial* (Prof. Edier Aristizábal, Universidad Nacional de Colombia, secciones `#/10–#/24`) en un **Jupyter Book 2 / MyST** y un **dashboard operativo** en Rust + React.
 
 - **Libro interpretativo (GitHub Pages, rama `gh-pages`):** [https://xboster-eliel.github.io/Analisis-geoespacial/](https://xboster-eliel.github.io/Analisis-geoespacial/)
