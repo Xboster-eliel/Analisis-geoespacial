@@ -1,0 +1,13 @@
+---
+title: "Capítulo 4 · Análisis de Superficies Continuas (Soporte III: Geoestadística y Procesos Gaussianos)"
+---
+
+# Capítulo 4 · Análisis de Superficies Continuas (Soporte III)
+
+Mientras el **Capítulo 2** analiza dónde se localizan los centroides puntuales de los MCS (**Soporte I**) y el **Capítulo 3** modela coberturas agregadas sobre celdas y departamentos (**Soporte II**), el **Capítulo 4** da el salto al dominio espacial continuo (**Soporte III**, correspondiendo a los Capítulos `19–23` del dashboard `:3200` y a los capítulos `14_Kriging` y `15_GP` del curso guía [@aristizabal_libro_14; @aristizabal_libro_15]). En este tercer soporte, el campo objetivo es la **precipitación máxima puntual asociada a cada evento convectivo ($P_{\max}$, en $\text{mm\,h}^{-1}$)** retenida en la ubicación física exacta del píxel GPM-IMERG (`id_xmax`) donde se registró el pico de intensidad, sin asignarla artificialmente al centroide geométrico ni diluirla sobre toda la envolvente fría CCS.
+
+1. **Sección 4.1 (`#/14` · Determinismo y píxeles $P_{\max}$):** formaliza las ecuaciones climatológicas A7–A10 sobre píxeles físicos empatados y contrasta Vecino más cercano, triangulación de Delaunay, *Thin-Plate Spline* e IDW con sensibilidad $(p, k)$.
+2. **Sección 4.2 (`14_Kriging` · Variografía y anisotropía):** desarrolla la estacionariedad intrínseca, el semivariograma empírico de Matheron frente a estimadores robustos (Cressie–Hawkins, Dowd, Genton), cinco modelos teóricos WLS, anisotropía direccional y variogramas residuales con derivas offline.
+3. **Sección 4.3 (`14_Kriging` · Kriging KS, KO, KU y validación cruzada):** deduce los sistemas BLUP y la varianza $\sigma_K^2(s_0)$ para Kriging Simple, Ordinario y Universal, evalúa sensibilidad paramétrica y ejecuta un torneo completo en `LOOCV`, `10-Fold` y `Spatial Block 5-Fold` con diagnóstico `MSDR`.
+4. **Sección 4.4 (`15_GP`, `#/24` · Procesos Gaussianos y núcleos):** introduce los Procesos Gaussianos como distribuciones sobre funciones, las realizaciones por Cholesky sobre transectos reales, ocho núcleos exactos optimizados por log-verosimilitud marginal (LML y navaja de Occam), sensibilidad al ruido $\sigma_n^2$ y relevancia ARD en espacio y fisiografía.
+5. **Sección 4.5 (`15_GP`, `#/24` · Equivalencia exacta, GPC y LGCP):** demuestra algebraica y numéricamente la equivalencia GP ↔ Kriging Ordinario (error $< 1.56 \times 10^{-7}\text{ mm\,h}^{-1}$), unifica Kriging y GP con `NLPD`, clasifica excedencias extremas ($\ge P_{75}$) mediante GPC Laplace y cierra con el Modelo de Cox Log-Gaussiano (LGCP) sobre las $775$ celdas.

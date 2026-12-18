@@ -1,0 +1,654 @@
+<style type="text/css">
+#T_dade1 table {
+  border-collapse: collapse;
+  font-size: 0.82rem;
+  margin: 0.75rem 0;
+  width: 100%;
+}
+#T_dade1 th {
+  background-color: #f8fafc;
+  color: #0f172a;
+  font-weight: 600;
+  border-top: 1.5px solid #0f172a;
+  border-bottom: 1px solid #64748b;
+  padding: 6px 7px;
+  text-align: left;
+  white-space: nowrap;
+}
+#T_dade1 td {
+  border-bottom: 1px solid #e2e8f0;
+  padding: 5px 7px;
+  color: #1e293b;
+  vertical-align: top;
+}
+#T_dade1 caption {
+  caption-side: top;
+  text-align: left;
+  font-weight: 600;
+  color: #334155;
+  margin-bottom: 6px;
+}
+</style>
+<table id="T_dade1" style="display:block;overflow-x:auto;max-width:100%;">
+  <caption>Tabla 1.1. Muestra directa .head(10) de las 25 columnas reales del inventario MCS (data/climatologia_mcs_2001_2020.parquet).</caption>
+  <thead>
+    <tr>
+      <th id="T_dade1_level0_col0" class="col_heading level0 col0" >track_id</th>
+      <th id="T_dade1_level0_col1" class="col_heading level0 col1" >polygon_id</th>
+      <th id="T_dade1_level0_col2" class="col_heading level0 col2" >time_utc</th>
+      <th id="T_dade1_level0_col3" class="col_heading level0 col3" >time_local</th>
+      <th id="T_dade1_level0_col4" class="col_heading level0 col4" >lon</th>
+      <th id="T_dade1_level0_col5" class="col_heading level0 col5" >lat</th>
+      <th id="T_dade1_level0_col6" class="col_heading level0 col6" >x_km</th>
+      <th id="T_dade1_level0_col7" class="col_heading level0 col7" >y_km</th>
+      <th id="T_dade1_level0_col8" class="col_heading level0 col8" >area_tb</th>
+      <th id="T_dade1_level0_col9" class="col_heading level0 col9" >tb_overshoot</th>
+      <th id="T_dade1_level0_col10" class="col_heading level0 col10" >pp_10rate</th>
+      <th id="T_dade1_level0_col11" class="col_heading level0 col11" >volumen_mean_pp</th>
+      <th id="T_dade1_level0_col12" class="col_heading level0 col12" >volumen_max_pp</th>
+      <th id="T_dade1_level0_col13" class="col_heading level0 col13" >mean_pp</th>
+      <th id="T_dade1_level0_col14" class="col_heading level0 col14" >max_pp</th>
+      <th id="T_dade1_level0_col15" class="col_heading level0 col15" >n_xmax_pixels</th>
+      <th id="T_dade1_level0_col16" class="col_heading level0 col16" >mean_pp_above_rate</th>
+      <th id="T_dade1_level0_col17" class="col_heading level0 col17" >hvy_prec_frac</th>
+      <th id="T_dade1_level0_col18" class="col_heading level0 col18" >distance_c</th>
+      <th id="T_dade1_level0_col19" class="col_heading level0 col19" >direction</th>
+      <th id="T_dade1_level0_col20" class="col_heading level0 col20" >u</th>
+      <th id="T_dade1_level0_col21" class="col_heading level0 col21" >v</th>
+      <th id="T_dade1_level0_col22" class="col_heading level0 col22" >total_duration</th>
+      <th id="T_dade1_level0_col23" class="col_heading level0 col23" >total_distance</th>
+      <th id="T_dade1_level0_col24" class="col_heading level0 col24" >mean_velocity</th>
+      <th id="T_dade1_level0_col25" class="col_heading level0 col25" >id_xmax</th>
+      <th id="T_dade1_level0_col26" class="col_heading level0 col26" >year_source</th>
+      <th id="T_dade1_level0_col27" class="col_heading level0 col27" >source_file</th>
+      <th id="T_dade1_level0_col28" class="col_heading level0 col28" >qc_invalid_time</th>
+      <th id="T_dade1_level0_col29" class="col_heading level0 col29" >qc_duplicate_track_time</th>
+      <th id="T_dade1_level0_col30" class="col_heading level0 col30" >qc_duplicate_polygon_id</th>
+      <th id="T_dade1_level0_col31" class="col_heading level0 col31" >qc_invalid_wkt</th>
+      <th id="T_dade1_level0_col32" class="col_heading level0 col32" >qc_invalid_coords</th>
+      <th id="T_dade1_level0_col33" class="col_heading level0 col33" >qc_centroid_geom_offset_deg</th>
+      <th id="T_dade1_level0_col34" class="col_heading level0 col34" >qc_centroid_differs_from_geom</th>
+      <th id="T_dade1_level0_col35" class="col_heading level0 col35" >qc_kinematic_nan</th>
+      <th id="T_dade1_level0_col36" class="col_heading level0 col36" >qc_zero_disp</th>
+      <th id="T_dade1_level0_col37" class="col_heading level0 col37" >qc_hvy_frac_gt1</th>
+      <th id="T_dade1_level0_col38" class="col_heading level0 col38" >qc_vol_max_mismatch</th>
+      <th id="T_dade1_level0_col39" class="col_heading level0 col39" >qc_vol_mean_mismatch</th>
+      <th id="T_dade1_level0_col40" class="col_heading level0 col40" >qc_zero_precip</th>
+      <th id="T_dade1_level0_col41" class="col_heading level0 col41" >qc_tb_overshoot_false</th>
+      <th id="T_dade1_level0_col42" class="col_heading level0 col42" >qc_id_xmax_tie</th>
+      <th id="T_dade1_level0_col43" class="col_heading level0 col43" >qc_edge_contact_w</th>
+      <th id="T_dade1_level0_col44" class="col_heading level0 col44" >qc_edge_contact_s</th>
+      <th id="T_dade1_level0_col45" class="col_heading level0 col45" >qc_edge_contact_e</th>
+      <th id="T_dade1_level0_col46" class="col_heading level0 col46" >qc_edge_contact_n</th>
+      <th id="T_dade1_level0_col47" class="col_heading level0 col47" >qc_edge_contact_any</th>
+      <th id="T_dade1_level0_col48" class="col_heading level0 col48" >qc_batch_censored</th>
+      <th id="T_dade1_level0_col49" class="col_heading level0 col49" >qc_single_step</th>
+      <th id="T_dade1_level0_col50" class="col_heading level0 col50" >qc_accepted_primary</th>
+      <th id="T_dade1_level0_col51" class="col_heading level0 col51" >border_truncated</th>
+      <th id="T_dade1_level0_col52" class="col_heading level0 col52" >batch_censored</th>
+      <th id="T_dade1_level0_col53" class="col_heading level0 col53" >single_step_flag</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td id="T_dade1_row0_col0" class="data row0 col0" >0003e659-61ef</td>
+      <td id="T_dade1_row0_col1" class="data row0 col1" >4260-a2ec-4351d07f1d11</td>
+      <td id="T_dade1_row0_col2" class="data row0 col2" >2020-10-28 17:00:00+00:00</td>
+      <td id="T_dade1_row0_col3" class="data row0 col3" >2020-10-28 12:00:00</td>
+      <td id="T_dade1_row0_col4" class="data row0 col4" >-75.450000</td>
+      <td id="T_dade1_row0_col5" class="data row0 col5" >4.100000</td>
+      <td id="T_dade1_row0_col6" class="data row0 col6" >4728.095500</td>
+      <td id="T_dade1_row0_col7" class="data row0 col7" >2011.465000</td>
+      <td id="T_dade1_row0_col8" class="data row0 col8" >2236.500000</td>
+      <td id="T_dade1_row0_col9" class="data row0 col9" >True</td>
+      <td id="T_dade1_row0_col10" class="data row0 col10" >False</td>
+      <td id="T_dade1_row0_col11" class="data row0 col11" >7677904.500000</td>
+      <td id="T_dade1_row0_col12" class="data row0 col12" >16661925.000000</td>
+      <td id="T_dade1_row0_col13" class="data row0 col13" >3.433000</td>
+      <td id="T_dade1_row0_col14" class="data row0 col14" >7.450000</td>
+      <td id="T_dade1_row0_col15" class="data row0 col15" >1.000000</td>
+      <td id="T_dade1_row0_col16" class="data row0 col16" >3.433000</td>
+      <td id="T_dade1_row0_col17" class="data row0 col17" >0.000000</td>
+      <td id="T_dade1_row0_col18" class="data row0 col18" >nan</td>
+      <td id="T_dade1_row0_col19" class="data row0 col19" >nan</td>
+      <td id="T_dade1_row0_col20" class="data row0 col20" >nan</td>
+      <td id="T_dade1_row0_col21" class="data row0 col21" >nan</td>
+      <td id="T_dade1_row0_col22" class="data row0 col22" >10</td>
+      <td id="T_dade1_row0_col23" class="data row0 col23" >555.367300</td>
+      <td id="T_dade1_row0_col24" class="data row0 col24" >55.536700</td>
+      <td id="T_dade1_row0_col25" class="data row0 col25" >-75.25000,4.05000</td>
+      <td id="T_dade1_row0_col26" class="data row0 col26" >2020</td>
+      <td id="T_dade1_row0_col27" class="data row0 col27" >resume_DeepConvection_2020-10-27 0_2020-11-25 2.csv</td>
+      <td id="T_dade1_row0_col28" class="data row0 col28" >False</td>
+      <td id="T_dade1_row0_col29" class="data row0 col29" >False</td>
+      <td id="T_dade1_row0_col30" class="data row0 col30" >False</td>
+      <td id="T_dade1_row0_col31" class="data row0 col31" >False</td>
+      <td id="T_dade1_row0_col32" class="data row0 col32" >False</td>
+      <td id="T_dade1_row0_col33" class="data row0 col33" >0.081000</td>
+      <td id="T_dade1_row0_col34" class="data row0 col34" >True</td>
+      <td id="T_dade1_row0_col35" class="data row0 col35" >False</td>
+      <td id="T_dade1_row0_col36" class="data row0 col36" >False</td>
+      <td id="T_dade1_row0_col37" class="data row0 col37" >False</td>
+      <td id="T_dade1_row0_col38" class="data row0 col38" >False</td>
+      <td id="T_dade1_row0_col39" class="data row0 col39" >False</td>
+      <td id="T_dade1_row0_col40" class="data row0 col40" >False</td>
+      <td id="T_dade1_row0_col41" class="data row0 col41" >False</td>
+      <td id="T_dade1_row0_col42" class="data row0 col42" >False</td>
+      <td id="T_dade1_row0_col43" class="data row0 col43" >False</td>
+      <td id="T_dade1_row0_col44" class="data row0 col44" >True</td>
+      <td id="T_dade1_row0_col45" class="data row0 col45" >False</td>
+      <td id="T_dade1_row0_col46" class="data row0 col46" >False</td>
+      <td id="T_dade1_row0_col47" class="data row0 col47" >True</td>
+      <td id="T_dade1_row0_col48" class="data row0 col48" >False</td>
+      <td id="T_dade1_row0_col49" class="data row0 col49" >False</td>
+      <td id="T_dade1_row0_col50" class="data row0 col50" >True</td>
+      <td id="T_dade1_row0_col51" class="data row0 col51" >True</td>
+      <td id="T_dade1_row0_col52" class="data row0 col52" >False</td>
+      <td id="T_dade1_row0_col53" class="data row0 col53" >False</td>
+    </tr>
+    <tr>
+      <td id="T_dade1_row1_col0" class="data row1 col0" >0003e659-61ef</td>
+      <td id="T_dade1_row1_col1" class="data row1 col1" >42a4-8e30-6a2073244cc7</td>
+      <td id="T_dade1_row1_col2" class="data row1 col2" >2020-10-28 18:00:00+00:00</td>
+      <td id="T_dade1_row1_col3" class="data row1 col3" >2020-10-28 13:00:00</td>
+      <td id="T_dade1_row1_col4" class="data row1 col4" >-74.955000</td>
+      <td id="T_dade1_row1_col5" class="data row1 col5" >4.550000</td>
+      <td id="T_dade1_row1_col6" class="data row1 col6" >4783.183600</td>
+      <td id="T_dade1_row1_col7" class="data row1 col7" >2061.064100</td>
+      <td id="T_dade1_row1_col8" class="data row1 col8" >19270.400000</td>
+      <td id="T_dade1_row1_col9" class="data row1 col9" >True</td>
+      <td id="T_dade1_row1_col10" class="data row1 col10" >True</td>
+      <td id="T_dade1_row1_col11" class="data row1 col11" >32829053.440000</td>
+      <td id="T_dade1_row1_col12" class="data row1 col12" >260728512.000000</td>
+      <td id="T_dade1_row1_col13" class="data row1 col13" >1.703600</td>
+      <td id="T_dade1_row1_col14" class="data row1 col14" >13.530000</td>
+      <td id="T_dade1_row1_col15" class="data row1 col15" >1.000000</td>
+      <td id="T_dade1_row1_col16" class="data row1 col16" >1.703600</td>
+      <td id="T_dade1_row1_col17" class="data row1 col17" >0.012800</td>
+      <td id="T_dade1_row1_col18" class="data row1 col18" >74.131000</td>
+      <td id="T_dade1_row1_col19" class="data row1 col19" >227.700000</td>
+      <td id="T_dade1_row1_col20" class="data row1 col20" >-0.739900</td>
+      <td id="T_dade1_row1_col21" class="data row1 col21" >-0.672700</td>
+      <td id="T_dade1_row1_col22" class="data row1 col22" >10</td>
+      <td id="T_dade1_row1_col23" class="data row1 col23" >555.367300</td>
+      <td id="T_dade1_row1_col24" class="data row1 col24" >55.536700</td>
+      <td id="T_dade1_row1_col25" class="data row1 col25" >-74.35000,4.65000</td>
+      <td id="T_dade1_row1_col26" class="data row1 col26" >2020</td>
+      <td id="T_dade1_row1_col27" class="data row1 col27" >resume_DeepConvection_2020-10-27 0_2020-11-25 2.csv</td>
+      <td id="T_dade1_row1_col28" class="data row1 col28" >False</td>
+      <td id="T_dade1_row1_col29" class="data row1 col29" >False</td>
+      <td id="T_dade1_row1_col30" class="data row1 col30" >False</td>
+      <td id="T_dade1_row1_col31" class="data row1 col31" >False</td>
+      <td id="T_dade1_row1_col32" class="data row1 col32" >False</td>
+      <td id="T_dade1_row1_col33" class="data row1 col33" >0.149300</td>
+      <td id="T_dade1_row1_col34" class="data row1 col34" >True</td>
+      <td id="T_dade1_row1_col35" class="data row1 col35" >False</td>
+      <td id="T_dade1_row1_col36" class="data row1 col36" >False</td>
+      <td id="T_dade1_row1_col37" class="data row1 col37" >False</td>
+      <td id="T_dade1_row1_col38" class="data row1 col38" >False</td>
+      <td id="T_dade1_row1_col39" class="data row1 col39" >False</td>
+      <td id="T_dade1_row1_col40" class="data row1 col40" >False</td>
+      <td id="T_dade1_row1_col41" class="data row1 col41" >False</td>
+      <td id="T_dade1_row1_col42" class="data row1 col42" >False</td>
+      <td id="T_dade1_row1_col43" class="data row1 col43" >False</td>
+      <td id="T_dade1_row1_col44" class="data row1 col44" >True</td>
+      <td id="T_dade1_row1_col45" class="data row1 col45" >False</td>
+      <td id="T_dade1_row1_col46" class="data row1 col46" >False</td>
+      <td id="T_dade1_row1_col47" class="data row1 col47" >True</td>
+      <td id="T_dade1_row1_col48" class="data row1 col48" >False</td>
+      <td id="T_dade1_row1_col49" class="data row1 col49" >False</td>
+      <td id="T_dade1_row1_col50" class="data row1 col50" >True</td>
+      <td id="T_dade1_row1_col51" class="data row1 col51" >True</td>
+      <td id="T_dade1_row1_col52" class="data row1 col52" >False</td>
+      <td id="T_dade1_row1_col53" class="data row1 col53" >False</td>
+    </tr>
+    <tr>
+      <td id="T_dade1_row2_col0" class="data row2 col0" >0003e659-61ef</td>
+      <td id="T_dade1_row2_col1" class="data row2 col1" >41fe-a91e-0d9f31247863</td>
+      <td id="T_dade1_row2_col2" class="data row2 col2" >2020-10-28 19:00:00+00:00</td>
+      <td id="T_dade1_row2_col3" class="data row2 col3" >2020-10-28 14:00:00</td>
+      <td id="T_dade1_row2_col4" class="data row2 col4" >-74.658300</td>
+      <td id="T_dade1_row2_col5" class="data row2 col5" >4.750000</td>
+      <td id="T_dade1_row2_col6" class="data row2 col6" >4816.146500</td>
+      <td id="T_dade1_row2_col7" class="data row2 col7" >2083.089600</td>
+      <td id="T_dade1_row2_col8" class="data row2 col8" >30842.800000</td>
+      <td id="T_dade1_row2_col9" class="data row2 col9" >True</td>
+      <td id="T_dade1_row2_col10" class="data row2 col10" >True</td>
+      <td id="T_dade1_row2_col11" class="data row2 col11" >60636944.800000</td>
+      <td id="T_dade1_row2_col12" class="data row2 col12" >1123757418.000000</td>
+      <td id="T_dade1_row2_col13" class="data row2 col13" >1.966000</td>
+      <td id="T_dade1_row2_col14" class="data row2 col14" >36.435000</td>
+      <td id="T_dade1_row2_col15" class="data row2 col15" >1.000000</td>
+      <td id="T_dade1_row2_col16" class="data row2 col16" >1.966000</td>
+      <td id="T_dade1_row2_col17" class="data row2 col17" >0.032000</td>
+      <td id="T_dade1_row2_col18" class="data row2 col18" >39.656300</td>
+      <td id="T_dade1_row2_col19" class="data row2 col19" >236.000000</td>
+      <td id="T_dade1_row2_col20" class="data row2 col20" >-0.829200</td>
+      <td id="T_dade1_row2_col21" class="data row2 col21" >-0.559000</td>
+      <td id="T_dade1_row2_col22" class="data row2 col22" >10</td>
+      <td id="T_dade1_row2_col23" class="data row2 col23" >555.367300</td>
+      <td id="T_dade1_row2_col24" class="data row2 col24" >55.536700</td>
+      <td id="T_dade1_row2_col25" class="data row2 col25" >-73.85000,5.25000</td>
+      <td id="T_dade1_row2_col26" class="data row2 col26" >2020</td>
+      <td id="T_dade1_row2_col27" class="data row2 col27" >resume_DeepConvection_2020-10-27 0_2020-11-25 2.csv</td>
+      <td id="T_dade1_row2_col28" class="data row2 col28" >False</td>
+      <td id="T_dade1_row2_col29" class="data row2 col29" >False</td>
+      <td id="T_dade1_row2_col30" class="data row2 col30" >False</td>
+      <td id="T_dade1_row2_col31" class="data row2 col31" >False</td>
+      <td id="T_dade1_row2_col32" class="data row2 col32" >False</td>
+      <td id="T_dade1_row2_col33" class="data row2 col33" >0.111200</td>
+      <td id="T_dade1_row2_col34" class="data row2 col34" >True</td>
+      <td id="T_dade1_row2_col35" class="data row2 col35" >False</td>
+      <td id="T_dade1_row2_col36" class="data row2 col36" >False</td>
+      <td id="T_dade1_row2_col37" class="data row2 col37" >False</td>
+      <td id="T_dade1_row2_col38" class="data row2 col38" >False</td>
+      <td id="T_dade1_row2_col39" class="data row2 col39" >False</td>
+      <td id="T_dade1_row2_col40" class="data row2 col40" >False</td>
+      <td id="T_dade1_row2_col41" class="data row2 col41" >False</td>
+      <td id="T_dade1_row2_col42" class="data row2 col42" >False</td>
+      <td id="T_dade1_row2_col43" class="data row2 col43" >False</td>
+      <td id="T_dade1_row2_col44" class="data row2 col44" >True</td>
+      <td id="T_dade1_row2_col45" class="data row2 col45" >False</td>
+      <td id="T_dade1_row2_col46" class="data row2 col46" >False</td>
+      <td id="T_dade1_row2_col47" class="data row2 col47" >True</td>
+      <td id="T_dade1_row2_col48" class="data row2 col48" >False</td>
+      <td id="T_dade1_row2_col49" class="data row2 col49" >False</td>
+      <td id="T_dade1_row2_col50" class="data row2 col50" >True</td>
+      <td id="T_dade1_row2_col51" class="data row2 col51" >True</td>
+      <td id="T_dade1_row2_col52" class="data row2 col52" >False</td>
+      <td id="T_dade1_row2_col53" class="data row2 col53" >False</td>
+    </tr>
+    <tr>
+      <td id="T_dade1_row3_col0" class="data row3 col0" >0003e659-61ef</td>
+      <td id="T_dade1_row3_col1" class="data row3 col1" >406a-b9c6-215a484e7d5e</td>
+      <td id="T_dade1_row3_col2" class="data row3 col2" >2020-10-28 20:00:00+00:00</td>
+      <td id="T_dade1_row3_col3" class="data row3 col3" >2020-10-28 15:00:00</td>
+      <td id="T_dade1_row3_col4" class="data row3 col4" >-74.608300</td>
+      <td id="T_dade1_row3_col5" class="data row3 col5" >5.050000</td>
+      <td id="T_dade1_row3_col6" class="data row3 col6" >4821.771200</td>
+      <td id="T_dade1_row3_col7" class="data row3 col7" >2116.237600</td>
+      <td id="T_dade1_row3_col8" class="data row3 col8" >42233.900000</td>
+      <td id="T_dade1_row3_col9" class="data row3 col9" >True</td>
+      <td id="T_dade1_row3_col10" class="data row3 col10" >True</td>
+      <td id="T_dade1_row3_col11" class="data row3 col11" >117427135.560000</td>
+      <td id="T_dade1_row3_col12" class="data row3 col12" >772880370.000000</td>
+      <td id="T_dade1_row3_col13" class="data row3 col13" >2.780400</td>
+      <td id="T_dade1_row3_col14" class="data row3 col14" >18.300000</td>
+      <td id="T_dade1_row3_col15" class="data row3 col15" >1.000000</td>
+      <td id="T_dade1_row3_col16" class="data row3 col16" >2.780400</td>
+      <td id="T_dade1_row3_col17" class="data row3 col17" >0.040900</td>
+      <td id="T_dade1_row3_col18" class="data row3 col18" >33.635100</td>
+      <td id="T_dade1_row3_col19" class="data row3 col19" >189.500000</td>
+      <td id="T_dade1_row3_col20" class="data row3 col20" >-0.164400</td>
+      <td id="T_dade1_row3_col21" class="data row3 col21" >-0.986400</td>
+      <td id="T_dade1_row3_col22" class="data row3 col22" >10</td>
+      <td id="T_dade1_row3_col23" class="data row3 col23" >555.367300</td>
+      <td id="T_dade1_row3_col24" class="data row3 col24" >55.536700</td>
+      <td id="T_dade1_row3_col25" class="data row3 col25" >-73.85000,5.25000</td>
+      <td id="T_dade1_row3_col26" class="data row3 col26" >2020</td>
+      <td id="T_dade1_row3_col27" class="data row3 col27" >resume_DeepConvection_2020-10-27 0_2020-11-25 2.csv</td>
+      <td id="T_dade1_row3_col28" class="data row3 col28" >False</td>
+      <td id="T_dade1_row3_col29" class="data row3 col29" >False</td>
+      <td id="T_dade1_row3_col30" class="data row3 col30" >False</td>
+      <td id="T_dade1_row3_col31" class="data row3 col31" >False</td>
+      <td id="T_dade1_row3_col32" class="data row3 col32" >False</td>
+      <td id="T_dade1_row3_col33" class="data row3 col33" >0.067300</td>
+      <td id="T_dade1_row3_col34" class="data row3 col34" >True</td>
+      <td id="T_dade1_row3_col35" class="data row3 col35" >False</td>
+      <td id="T_dade1_row3_col36" class="data row3 col36" >False</td>
+      <td id="T_dade1_row3_col37" class="data row3 col37" >False</td>
+      <td id="T_dade1_row3_col38" class="data row3 col38" >False</td>
+      <td id="T_dade1_row3_col39" class="data row3 col39" >False</td>
+      <td id="T_dade1_row3_col40" class="data row3 col40" >False</td>
+      <td id="T_dade1_row3_col41" class="data row3 col41" >False</td>
+      <td id="T_dade1_row3_col42" class="data row3 col42" >False</td>
+      <td id="T_dade1_row3_col43" class="data row3 col43" >False</td>
+      <td id="T_dade1_row3_col44" class="data row3 col44" >False</td>
+      <td id="T_dade1_row3_col45" class="data row3 col45" >True</td>
+      <td id="T_dade1_row3_col46" class="data row3 col46" >False</td>
+      <td id="T_dade1_row3_col47" class="data row3 col47" >True</td>
+      <td id="T_dade1_row3_col48" class="data row3 col48" >False</td>
+      <td id="T_dade1_row3_col49" class="data row3 col49" >False</td>
+      <td id="T_dade1_row3_col50" class="data row3 col50" >True</td>
+      <td id="T_dade1_row3_col51" class="data row3 col51" >True</td>
+      <td id="T_dade1_row3_col52" class="data row3 col52" >False</td>
+      <td id="T_dade1_row3_col53" class="data row3 col53" >False</td>
+    </tr>
+    <tr>
+      <td id="T_dade1_row4_col0" class="data row4 col0" >0003e659-61ef</td>
+      <td id="T_dade1_row4_col1" class="data row4 col1" >4124-9fc2-46f3e2445d79</td>
+      <td id="T_dade1_row4_col2" class="data row4 col2" >2020-10-28 21:00:00+00:00</td>
+      <td id="T_dade1_row4_col3" class="data row4 col3" >2020-10-28 16:00:00</td>
+      <td id="T_dade1_row4_col4" class="data row4 col4" >-73.975000</td>
+      <td id="T_dade1_row4_col5" class="data row4 col5" >5.350000</td>
+      <td id="T_dade1_row4_col6" class="data row4 col6" >4892.014600</td>
+      <td id="T_dade1_row4_col7" class="data row4 col7" >2149.251500</td>
+      <td id="T_dade1_row4_col8" class="data row4 col8" >21974.900000</td>
+      <td id="T_dade1_row4_col9" class="data row4 col9" >True</td>
+      <td id="T_dade1_row4_col10" class="data row4 col10" >False</td>
+      <td id="T_dade1_row4_col11" class="data row4 col11" >39130704.430000</td>
+      <td id="T_dade1_row4_col12" class="data row4 col12" >163603130.500000</td>
+      <td id="T_dade1_row4_col13" class="data row4 col13" >1.780700</td>
+      <td id="T_dade1_row4_col14" class="data row4 col14" >7.445000</td>
+      <td id="T_dade1_row4_col15" class="data row4 col15" >1.000000</td>
+      <td id="T_dade1_row4_col16" class="data row4 col16" >1.780700</td>
+      <td id="T_dade1_row4_col17" class="data row4 col17" >0.000000</td>
+      <td id="T_dade1_row4_col18" class="data row4 col18" >77.656900</td>
+      <td id="T_dade1_row4_col19" class="data row4 col19" >244.700000</td>
+      <td id="T_dade1_row4_col20" class="data row4 col20" >-0.903700</td>
+      <td id="T_dade1_row4_col21" class="data row4 col21" >-0.428100</td>
+      <td id="T_dade1_row4_col22" class="data row4 col22" >10</td>
+      <td id="T_dade1_row4_col23" class="data row4 col23" >555.367300</td>
+      <td id="T_dade1_row4_col24" class="data row4 col24" >55.536700</td>
+      <td id="T_dade1_row4_col25" class="data row4 col25" >-73.45000,5.65000</td>
+      <td id="T_dade1_row4_col26" class="data row4 col26" >2020</td>
+      <td id="T_dade1_row4_col27" class="data row4 col27" >resume_DeepConvection_2020-10-27 0_2020-11-25 2.csv</td>
+      <td id="T_dade1_row4_col28" class="data row4 col28" >False</td>
+      <td id="T_dade1_row4_col29" class="data row4 col29" >False</td>
+      <td id="T_dade1_row4_col30" class="data row4 col30" >False</td>
+      <td id="T_dade1_row4_col31" class="data row4 col31" >False</td>
+      <td id="T_dade1_row4_col32" class="data row4 col32" >False</td>
+      <td id="T_dade1_row4_col33" class="data row4 col33" >0.192300</td>
+      <td id="T_dade1_row4_col34" class="data row4 col34" >True</td>
+      <td id="T_dade1_row4_col35" class="data row4 col35" >False</td>
+      <td id="T_dade1_row4_col36" class="data row4 col36" >False</td>
+      <td id="T_dade1_row4_col37" class="data row4 col37" >False</td>
+      <td id="T_dade1_row4_col38" class="data row4 col38" >False</td>
+      <td id="T_dade1_row4_col39" class="data row4 col39" >False</td>
+      <td id="T_dade1_row4_col40" class="data row4 col40" >False</td>
+      <td id="T_dade1_row4_col41" class="data row4 col41" >False</td>
+      <td id="T_dade1_row4_col42" class="data row4 col42" >False</td>
+      <td id="T_dade1_row4_col43" class="data row4 col43" >False</td>
+      <td id="T_dade1_row4_col44" class="data row4 col44" >False</td>
+      <td id="T_dade1_row4_col45" class="data row4 col45" >True</td>
+      <td id="T_dade1_row4_col46" class="data row4 col46" >False</td>
+      <td id="T_dade1_row4_col47" class="data row4 col47" >True</td>
+      <td id="T_dade1_row4_col48" class="data row4 col48" >False</td>
+      <td id="T_dade1_row4_col49" class="data row4 col49" >False</td>
+      <td id="T_dade1_row4_col50" class="data row4 col50" >True</td>
+      <td id="T_dade1_row4_col51" class="data row4 col51" >True</td>
+      <td id="T_dade1_row4_col52" class="data row4 col52" >False</td>
+      <td id="T_dade1_row4_col53" class="data row4 col53" >False</td>
+    </tr>
+    <tr>
+      <td id="T_dade1_row5_col0" class="data row5 col0" >0003e659-61ef</td>
+      <td id="T_dade1_row5_col1" class="data row5 col1" >491c-b37a-2c27a47cb2c9</td>
+      <td id="T_dade1_row5_col2" class="data row5 col2" >2020-10-28 22:00:00+00:00</td>
+      <td id="T_dade1_row5_col3" class="data row5 col3" >2020-10-28 17:00:00</td>
+      <td id="T_dade1_row5_col4" class="data row5 col4" >-73.500000</td>
+      <td id="T_dade1_row5_col5" class="data row5 col5" >6.350000</td>
+      <td id="T_dade1_row5_col6" class="data row5 col6" >4944.723000</td>
+      <td id="T_dade1_row5_col7" class="data row5 col7" >2259.689900</td>
+      <td id="T_dade1_row5_col8" class="data row5 col8" >11159.400000</td>
+      <td id="T_dade1_row5_col9" class="data row5 col9" >True</td>
+      <td id="T_dade1_row5_col10" class="data row5 col10" >True</td>
+      <td id="T_dade1_row5_col11" class="data row5 col11" >40629143.520000</td>
+      <td id="T_dade1_row5_col12" class="data row5 col12" >171017805.000000</td>
+      <td id="T_dade1_row5_col13" class="data row5 col13" >3.640800</td>
+      <td id="T_dade1_row5_col14" class="data row5 col14" >15.325000</td>
+      <td id="T_dade1_row5_col15" class="data row5 col15" >1.000000</td>
+      <td id="T_dade1_row5_col16" class="data row5 col16" >3.640800</td>
+      <td id="T_dade1_row5_col17" class="data row5 col17" >0.044300</td>
+      <td id="T_dade1_row5_col18" class="data row5 col18" >122.459100</td>
+      <td id="T_dade1_row5_col19" class="data row5 col19" >205.400000</td>
+      <td id="T_dade1_row5_col20" class="data row5 col20" >-0.429100</td>
+      <td id="T_dade1_row5_col21" class="data row5 col21" >-0.903300</td>
+      <td id="T_dade1_row5_col22" class="data row5 col22" >10</td>
+      <td id="T_dade1_row5_col23" class="data row5 col23" >555.367300</td>
+      <td id="T_dade1_row5_col24" class="data row5 col24" >55.536700</td>
+      <td id="T_dade1_row5_col25" class="data row5 col25" >-73.25000,7.35000</td>
+      <td id="T_dade1_row5_col26" class="data row5 col26" >2020</td>
+      <td id="T_dade1_row5_col27" class="data row5 col27" >resume_DeepConvection_2020-10-27 0_2020-11-25 2.csv</td>
+      <td id="T_dade1_row5_col28" class="data row5 col28" >False</td>
+      <td id="T_dade1_row5_col29" class="data row5 col29" >False</td>
+      <td id="T_dade1_row5_col30" class="data row5 col30" >False</td>
+      <td id="T_dade1_row5_col31" class="data row5 col31" >False</td>
+      <td id="T_dade1_row5_col32" class="data row5 col32" >False</td>
+      <td id="T_dade1_row5_col33" class="data row5 col33" >0.052000</td>
+      <td id="T_dade1_row5_col34" class="data row5 col34" >True</td>
+      <td id="T_dade1_row5_col35" class="data row5 col35" >False</td>
+      <td id="T_dade1_row5_col36" class="data row5 col36" >False</td>
+      <td id="T_dade1_row5_col37" class="data row5 col37" >False</td>
+      <td id="T_dade1_row5_col38" class="data row5 col38" >False</td>
+      <td id="T_dade1_row5_col39" class="data row5 col39" >False</td>
+      <td id="T_dade1_row5_col40" class="data row5 col40" >False</td>
+      <td id="T_dade1_row5_col41" class="data row5 col41" >False</td>
+      <td id="T_dade1_row5_col42" class="data row5 col42" >False</td>
+      <td id="T_dade1_row5_col43" class="data row5 col43" >False</td>
+      <td id="T_dade1_row5_col44" class="data row5 col44" >False</td>
+      <td id="T_dade1_row5_col45" class="data row5 col45" >True</td>
+      <td id="T_dade1_row5_col46" class="data row5 col46" >False</td>
+      <td id="T_dade1_row5_col47" class="data row5 col47" >True</td>
+      <td id="T_dade1_row5_col48" class="data row5 col48" >False</td>
+      <td id="T_dade1_row5_col49" class="data row5 col49" >False</td>
+      <td id="T_dade1_row5_col50" class="data row5 col50" >True</td>
+      <td id="T_dade1_row5_col51" class="data row5 col51" >True</td>
+      <td id="T_dade1_row5_col52" class="data row5 col52" >False</td>
+      <td id="T_dade1_row5_col53" class="data row5 col53" >False</td>
+    </tr>
+    <tr>
+      <td id="T_dade1_row6_col0" class="data row6 col0" >0003e659-61ef</td>
+      <td id="T_dade1_row6_col1" class="data row6 col1" >49e9-a5be-ebeb61447363</td>
+      <td id="T_dade1_row6_col2" class="data row6 col2" >2020-10-28 23:00:00+00:00</td>
+      <td id="T_dade1_row6_col3" class="data row6 col3" >2020-10-28 18:00:00</td>
+      <td id="T_dade1_row6_col4" class="data row6 col4" >-73.713500</td>
+      <td id="T_dade1_row6_col5" class="data row6 col5" >7.600000</td>
+      <td id="T_dade1_row6_col6" class="data row6 col6" >4921.332000</td>
+      <td id="T_dade1_row6_col7" class="data row6 col7" >2397.855800</td>
+      <td id="T_dade1_row6_col8" class="data row6 col8" >22927.700000</td>
+      <td id="T_dade1_row6_col9" class="data row6 col9" >True</td>
+      <td id="T_dade1_row6_col10" class="data row6 col10" >True</td>
+      <td id="T_dade1_row6_col11" class="data row6 col11" >35959804.680000</td>
+      <td id="T_dade1_row6_col12" class="data row6 col12" >284418118.500000</td>
+      <td id="T_dade1_row6_col13" class="data row6 col13" >1.568400</td>
+      <td id="T_dade1_row6_col14" class="data row6 col14" >12.405000</td>
+      <td id="T_dade1_row6_col15" class="data row6 col15" >1.000000</td>
+      <td id="T_dade1_row6_col16" class="data row6 col16" >1.568400</td>
+      <td id="T_dade1_row6_col17" class="data row6 col17" >0.010800</td>
+      <td id="T_dade1_row6_col18" class="data row6 col18" >140.236200</td>
+      <td id="T_dade1_row6_col19" class="data row6 col19" >170.300000</td>
+      <td id="T_dade1_row6_col20" class="data row6 col20" >0.168300</td>
+      <td id="T_dade1_row6_col21" class="data row6 col21" >-0.985700</td>
+      <td id="T_dade1_row6_col22" class="data row6 col22" >10</td>
+      <td id="T_dade1_row6_col23" class="data row6 col23" >555.367300</td>
+      <td id="T_dade1_row6_col24" class="data row6 col24" >55.536700</td>
+      <td id="T_dade1_row6_col25" class="data row6 col25" >-73.55000,6.85000</td>
+      <td id="T_dade1_row6_col26" class="data row6 col26" >2020</td>
+      <td id="T_dade1_row6_col27" class="data row6 col27" >resume_DeepConvection_2020-10-27 0_2020-11-25 2.csv</td>
+      <td id="T_dade1_row6_col28" class="data row6 col28" >False</td>
+      <td id="T_dade1_row6_col29" class="data row6 col29" >False</td>
+      <td id="T_dade1_row6_col30" class="data row6 col30" >False</td>
+      <td id="T_dade1_row6_col31" class="data row6 col31" >False</td>
+      <td id="T_dade1_row6_col32" class="data row6 col32" >False</td>
+      <td id="T_dade1_row6_col33" class="data row6 col33" >0.301500</td>
+      <td id="T_dade1_row6_col34" class="data row6 col34" >True</td>
+      <td id="T_dade1_row6_col35" class="data row6 col35" >False</td>
+      <td id="T_dade1_row6_col36" class="data row6 col36" >False</td>
+      <td id="T_dade1_row6_col37" class="data row6 col37" >False</td>
+      <td id="T_dade1_row6_col38" class="data row6 col38" >False</td>
+      <td id="T_dade1_row6_col39" class="data row6 col39" >False</td>
+      <td id="T_dade1_row6_col40" class="data row6 col40" >False</td>
+      <td id="T_dade1_row6_col41" class="data row6 col41" >False</td>
+      <td id="T_dade1_row6_col42" class="data row6 col42" >False</td>
+      <td id="T_dade1_row6_col43" class="data row6 col43" >False</td>
+      <td id="T_dade1_row6_col44" class="data row6 col44" >False</td>
+      <td id="T_dade1_row6_col45" class="data row6 col45" >True</td>
+      <td id="T_dade1_row6_col46" class="data row6 col46" >False</td>
+      <td id="T_dade1_row6_col47" class="data row6 col47" >True</td>
+      <td id="T_dade1_row6_col48" class="data row6 col48" >False</td>
+      <td id="T_dade1_row6_col49" class="data row6 col49" >False</td>
+      <td id="T_dade1_row6_col50" class="data row6 col50" >True</td>
+      <td id="T_dade1_row6_col51" class="data row6 col51" >True</td>
+      <td id="T_dade1_row6_col52" class="data row6 col52" >False</td>
+      <td id="T_dade1_row6_col53" class="data row6 col53" >False</td>
+    </tr>
+    <tr>
+      <td id="T_dade1_row7_col0" class="data row7 col0" >0003e659-61ef</td>
+      <td id="T_dade1_row7_col1" class="data row7 col1" >41c6-a014-0414cb16528c</td>
+      <td id="T_dade1_row7_col2" class="data row7 col2" >2020-10-29 00:00:00+00:00</td>
+      <td id="T_dade1_row7_col3" class="data row7 col3" >2020-10-28 19:00:00</td>
+      <td id="T_dade1_row7_col4" class="data row7 col4" >-73.550000</td>
+      <td id="T_dade1_row7_col5" class="data row7 col5" >7.800000</td>
+      <td id="T_dade1_row7_col6" class="data row7 col6" >4939.384700</td>
+      <td id="T_dade1_row7_col7" class="data row7 col7" >2419.931600</td>
+      <td id="T_dade1_row7_col8" class="data row7 col8" >13621.400000</td>
+      <td id="T_dade1_row7_col9" class="data row7 col9" >True</td>
+      <td id="T_dade1_row7_col10" class="data row7 col10" >False</td>
+      <td id="T_dade1_row7_col11" class="data row7 col11" >18725338.580000</td>
+      <td id="T_dade1_row7_col12" class="data row7 col12" >105702064.000000</td>
+      <td id="T_dade1_row7_col13" class="data row7 col13" >1.374700</td>
+      <td id="T_dade1_row7_col14" class="data row7 col14" >7.760000</td>
+      <td id="T_dade1_row7_col15" class="data row7 col15" >1.000000</td>
+      <td id="T_dade1_row7_col16" class="data row7 col16" >1.374700</td>
+      <td id="T_dade1_row7_col17" class="data row7 col17" >0.000000</td>
+      <td id="T_dade1_row7_col18" class="data row7 col18" >28.538500</td>
+      <td id="T_dade1_row7_col19" class="data row7 col19" >219.300000</td>
+      <td id="T_dade1_row7_col20" class="data row7 col20" >-0.632800</td>
+      <td id="T_dade1_row7_col21" class="data row7 col21" >-0.774300</td>
+      <td id="T_dade1_row7_col22" class="data row7 col22" >10</td>
+      <td id="T_dade1_row7_col23" class="data row7 col23" >555.367300</td>
+      <td id="T_dade1_row7_col24" class="data row7 col24" >55.536700</td>
+      <td id="T_dade1_row7_col25" class="data row7 col25" >-73.55000,7.25000</td>
+      <td id="T_dade1_row7_col26" class="data row7 col26" >2020</td>
+      <td id="T_dade1_row7_col27" class="data row7 col27" >resume_DeepConvection_2020-10-27 0_2020-11-25 2.csv</td>
+      <td id="T_dade1_row7_col28" class="data row7 col28" >False</td>
+      <td id="T_dade1_row7_col29" class="data row7 col29" >False</td>
+      <td id="T_dade1_row7_col30" class="data row7 col30" >False</td>
+      <td id="T_dade1_row7_col31" class="data row7 col31" >False</td>
+      <td id="T_dade1_row7_col32" class="data row7 col32" >False</td>
+      <td id="T_dade1_row7_col33" class="data row7 col33" >0.429800</td>
+      <td id="T_dade1_row7_col34" class="data row7 col34" >True</td>
+      <td id="T_dade1_row7_col35" class="data row7 col35" >False</td>
+      <td id="T_dade1_row7_col36" class="data row7 col36" >False</td>
+      <td id="T_dade1_row7_col37" class="data row7 col37" >False</td>
+      <td id="T_dade1_row7_col38" class="data row7 col38" >False</td>
+      <td id="T_dade1_row7_col39" class="data row7 col39" >False</td>
+      <td id="T_dade1_row7_col40" class="data row7 col40" >False</td>
+      <td id="T_dade1_row7_col41" class="data row7 col41" >False</td>
+      <td id="T_dade1_row7_col42" class="data row7 col42" >False</td>
+      <td id="T_dade1_row7_col43" class="data row7 col43" >False</td>
+      <td id="T_dade1_row7_col44" class="data row7 col44" >False</td>
+      <td id="T_dade1_row7_col45" class="data row7 col45" >True</td>
+      <td id="T_dade1_row7_col46" class="data row7 col46" >False</td>
+      <td id="T_dade1_row7_col47" class="data row7 col47" >True</td>
+      <td id="T_dade1_row7_col48" class="data row7 col48" >False</td>
+      <td id="T_dade1_row7_col49" class="data row7 col49" >False</td>
+      <td id="T_dade1_row7_col50" class="data row7 col50" >True</td>
+      <td id="T_dade1_row7_col51" class="data row7 col51" >True</td>
+      <td id="T_dade1_row7_col52" class="data row7 col52" >False</td>
+      <td id="T_dade1_row7_col53" class="data row7 col53" >False</td>
+    </tr>
+    <tr>
+      <td id="T_dade1_row8_col0" class="data row8 col0" >0003e659-61ef</td>
+      <td id="T_dade1_row8_col1" class="data row8 col1" >4da0-ae7b-90be557ecabc</td>
+      <td id="T_dade1_row8_col2" class="data row8 col2" >2020-10-29 01:00:00+00:00</td>
+      <td id="T_dade1_row8_col3" class="data row8 col3" >2020-10-28 20:00:00</td>
+      <td id="T_dade1_row8_col4" class="data row8 col4" >-73.675000</td>
+      <td id="T_dade1_row8_col5" class="data row8 col5" >7.650000</td>
+      <td id="T_dade1_row8_col6" class="data row8 col6" >4925.581700</td>
+      <td id="T_dade1_row8_col7" class="data row8 col7" >2403.374600</td>
+      <td id="T_dade1_row8_col8" class="data row8 col8" >11941.000000</td>
+      <td id="T_dade1_row8_col9" class="data row8 col9" >True</td>
+      <td id="T_dade1_row8_col10" class="data row8 col10" >False</td>
+      <td id="T_dade1_row8_col11" class="data row8 col11" >19251280.200000</td>
+      <td id="T_dade1_row8_col12" class="data row8 col12" >66630780.000000</td>
+      <td id="T_dade1_row8_col13" class="data row8 col13" >1.612200</td>
+      <td id="T_dade1_row8_col14" class="data row8 col14" >5.580000</td>
+      <td id="T_dade1_row8_col15" class="data row8 col15" >1.000000</td>
+      <td id="T_dade1_row8_col16" class="data row8 col16" >1.612200</td>
+      <td id="T_dade1_row8_col17" class="data row8 col17" >0.000000</td>
+      <td id="T_dade1_row8_col18" class="data row8 col18" >21.572000</td>
+      <td id="T_dade1_row8_col19" class="data row8 col19" >39.800000</td>
+      <td id="T_dade1_row8_col20" class="data row8 col20" >0.640200</td>
+      <td id="T_dade1_row8_col21" class="data row8 col21" >0.768200</td>
+      <td id="T_dade1_row8_col22" class="data row8 col22" >10</td>
+      <td id="T_dade1_row8_col23" class="data row8 col23" >555.367300</td>
+      <td id="T_dade1_row8_col24" class="data row8 col24" >55.536700</td>
+      <td id="T_dade1_row8_col25" class="data row8 col25" >-73.45000,7.85000</td>
+      <td id="T_dade1_row8_col26" class="data row8 col26" >2020</td>
+      <td id="T_dade1_row8_col27" class="data row8 col27" >resume_DeepConvection_2020-10-27 0_2020-11-25 2.csv</td>
+      <td id="T_dade1_row8_col28" class="data row8 col28" >False</td>
+      <td id="T_dade1_row8_col29" class="data row8 col29" >False</td>
+      <td id="T_dade1_row8_col30" class="data row8 col30" >False</td>
+      <td id="T_dade1_row8_col31" class="data row8 col31" >False</td>
+      <td id="T_dade1_row8_col32" class="data row8 col32" >False</td>
+      <td id="T_dade1_row8_col33" class="data row8 col33" >0.021200</td>
+      <td id="T_dade1_row8_col34" class="data row8 col34" >True</td>
+      <td id="T_dade1_row8_col35" class="data row8 col35" >False</td>
+      <td id="T_dade1_row8_col36" class="data row8 col36" >False</td>
+      <td id="T_dade1_row8_col37" class="data row8 col37" >False</td>
+      <td id="T_dade1_row8_col38" class="data row8 col38" >False</td>
+      <td id="T_dade1_row8_col39" class="data row8 col39" >False</td>
+      <td id="T_dade1_row8_col40" class="data row8 col40" >False</td>
+      <td id="T_dade1_row8_col41" class="data row8 col41" >False</td>
+      <td id="T_dade1_row8_col42" class="data row8 col42" >False</td>
+      <td id="T_dade1_row8_col43" class="data row8 col43" >False</td>
+      <td id="T_dade1_row8_col44" class="data row8 col44" >False</td>
+      <td id="T_dade1_row8_col45" class="data row8 col45" >True</td>
+      <td id="T_dade1_row8_col46" class="data row8 col46" >False</td>
+      <td id="T_dade1_row8_col47" class="data row8 col47" >True</td>
+      <td id="T_dade1_row8_col48" class="data row8 col48" >False</td>
+      <td id="T_dade1_row8_col49" class="data row8 col49" >False</td>
+      <td id="T_dade1_row8_col50" class="data row8 col50" >True</td>
+      <td id="T_dade1_row8_col51" class="data row8 col51" >True</td>
+      <td id="T_dade1_row8_col52" class="data row8 col52" >False</td>
+      <td id="T_dade1_row8_col53" class="data row8 col53" >False</td>
+    </tr>
+    <tr>
+      <td id="T_dade1_row9_col0" class="data row9 col0" >0003e659-61ef</td>
+      <td id="T_dade1_row9_col1" class="data row9 col1" >4461-90e8-2192e64fa92b</td>
+      <td id="T_dade1_row9_col2" class="data row9 col2" >2020-10-29 02:00:00+00:00</td>
+      <td id="T_dade1_row9_col3" class="data row9 col3" >2020-10-28 21:00:00</td>
+      <td id="T_dade1_row9_col4" class="data row9 col4" >-73.725000</td>
+      <td id="T_dade1_row9_col5" class="data row9 col5" >7.800000</td>
+      <td id="T_dade1_row9_col6" class="data row9 col6" >4920.097000</td>
+      <td id="T_dade1_row9_col7" class="data row9 col7" >2419.960700</td>
+      <td id="T_dade1_row9_col8" class="data row9 col8" >9693.500000</td>
+      <td id="T_dade1_row9_col9" class="data row9 col9" >True</td>
+      <td id="T_dade1_row9_col10" class="data row9 col10" >False</td>
+      <td id="T_dade1_row9_col11" class="data row9 col11" >18120059.550000</td>
+      <td id="T_dade1_row9_col12" class="data row9 col12" >54089730.000000</td>
+      <td id="T_dade1_row9_col13" class="data row9 col13" >1.869300</td>
+      <td id="T_dade1_row9_col14" class="data row9 col14" >5.580000</td>
+      <td id="T_dade1_row9_col15" class="data row9 col15" >1.000000</td>
+      <td id="T_dade1_row9_col16" class="data row9 col16" >1.869300</td>
+      <td id="T_dade1_row9_col17" class="data row9 col17" >0.000000</td>
+      <td id="T_dade1_row9_col18" class="data row9 col18" >17.482100</td>
+      <td id="T_dade1_row9_col19" class="data row9 col19" >161.600000</td>
+      <td id="T_dade1_row9_col20" class="data row9 col20" >0.316200</td>
+      <td id="T_dade1_row9_col21" class="data row9 col21" >-0.948700</td>
+      <td id="T_dade1_row9_col22" class="data row9 col22" >10</td>
+      <td id="T_dade1_row9_col23" class="data row9 col23" >555.367300</td>
+      <td id="T_dade1_row9_col24" class="data row9 col24" >55.536700</td>
+      <td id="T_dade1_row9_col25" class="data row9 col25" >-73.55000,7.85000</td>
+      <td id="T_dade1_row9_col26" class="data row9 col26" >2020</td>
+      <td id="T_dade1_row9_col27" class="data row9 col27" >resume_DeepConvection_2020-10-27 0_2020-11-25 2.csv</td>
+      <td id="T_dade1_row9_col28" class="data row9 col28" >False</td>
+      <td id="T_dade1_row9_col29" class="data row9 col29" >False</td>
+      <td id="T_dade1_row9_col30" class="data row9 col30" >False</td>
+      <td id="T_dade1_row9_col31" class="data row9 col31" >False</td>
+      <td id="T_dade1_row9_col32" class="data row9 col32" >False</td>
+      <td id="T_dade1_row9_col33" class="data row9 col33" >0.015600</td>
+      <td id="T_dade1_row9_col34" class="data row9 col34" >True</td>
+      <td id="T_dade1_row9_col35" class="data row9 col35" >False</td>
+      <td id="T_dade1_row9_col36" class="data row9 col36" >False</td>
+      <td id="T_dade1_row9_col37" class="data row9 col37" >False</td>
+      <td id="T_dade1_row9_col38" class="data row9 col38" >False</td>
+      <td id="T_dade1_row9_col39" class="data row9 col39" >False</td>
+      <td id="T_dade1_row9_col40" class="data row9 col40" >False</td>
+      <td id="T_dade1_row9_col41" class="data row9 col41" >False</td>
+      <td id="T_dade1_row9_col42" class="data row9 col42" >False</td>
+      <td id="T_dade1_row9_col43" class="data row9 col43" >False</td>
+      <td id="T_dade1_row9_col44" class="data row9 col44" >False</td>
+      <td id="T_dade1_row9_col45" class="data row9 col45" >True</td>
+      <td id="T_dade1_row9_col46" class="data row9 col46" >False</td>
+      <td id="T_dade1_row9_col47" class="data row9 col47" >True</td>
+      <td id="T_dade1_row9_col48" class="data row9 col48" >False</td>
+      <td id="T_dade1_row9_col49" class="data row9 col49" >False</td>
+      <td id="T_dade1_row9_col50" class="data row9 col50" >True</td>
+      <td id="T_dade1_row9_col51" class="data row9 col51" >True</td>
+      <td id="T_dade1_row9_col52" class="data row9 col52" >False</td>
+      <td id="T_dade1_row9_col53" class="data row9 col53" >False</td>
+    </tr>
+  </tbody>
+</table>

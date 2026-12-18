@@ -1,0 +1,219 @@
+{
+  "paper_id": "2026-mcs-dual-spatial-colombia-en",
+  "title": "Dual Spatial-Support Modeling of Mesoscale Convective Systems in Colombia Using Point and Areal Frameworks",
+  "author": "Eliel De Jesus Segura Perez",
+  "affiliation": "Universidad Nacional de Colombia",
+  "journal_target": "Atmospheric Research (Elsevier, Q1)",
+  "language": "en",
+  "date": "December 2026",
+  "pdf_filename": "manuscript_mcs_colombia_en.pdf",
+  "pdf_sha256": "1187611ed45f693e5ba0be9242a53e752fa71bf4ed30f145597f099456048525",
+  "pdf_size_mb": 3.84,
+  "pages": 30,
+  "manuscript_sha256": "d9c0d0a6ff57386a7b7627fab7794afd106df2432ddfe10d0896ad38529f7265",
+  "release_status": "LISTO_PARA_REVISION_HUMANA",
+  "release_ready": true,
+  "audit_gates": {
+    "deterministic_audit_fresh_and_passed": {
+      "passed": true,
+      "detail": "PASS (strict=True, SHA-256 vigente)"
+    },
+    "fact_audit_clean_and_fresh": {
+      "passed": true,
+      "detail": "PASS_ZERO_HALLUCINATIONS (blocking_findings=0, SHA-256 vigente)"
+    },
+    "editorial_review_ready_and_fresh": {
+      "passed": true,
+      "detail": "LISTO_PARA_REVISION_HUMANA (score=95/100, 0 FAIL, SHA-256 vigente)"
+    },
+    "visual_audit_verified": {
+      "passed": true,
+      "detail": "PASS (30 págs., 0 defectos)"
+    },
+    "live_claims_strict_zero_blockers": {
+      "passed": true,
+      "detail": "PASS (0 bloqueos en verify_claims --strict)"
+    }
+  },
+  "zenodo_doi": "https://doi.org/10.5281/zenodo.22899270",
+  "github_latex_url": "https://github.com/Xboster-eliel/Analisis-geoespacial/tree/main/articulo/latex",
+  "abstract": "Mesoscale convective systems (MCS) drive extreme rainfall over Colombia, yet their spatial statistics depend strongly on geometric support. Using a dual-support framework for 2001–2020 in EPSG:9377 (W = 296,021.12 km²; 775 20 20 km cells; 24 GADM 4.1 units), we compare 11,531 MCS tracks (108,484 hourly steps) across seven phases (P1–P6.2) from the Zenodo ATRACKCS catalog. Geometric centroids (Support I) are contrasted against cold cloud shield convex hulls (CCS; Support II). In Support I, complete spatial randomness is rejected in every phase (Clark–Evans R = 0.201–0.670, p ≤ 0.02), with a 39.14 km northwestward drift from initiation (P1) to dissipation (P2). In Support II, median CCS area expands nearly eightfold from 4,234.2 km² (P1) to 32,511.4 km² (P6.2; 31,953.0 km² in P5, 26,383.6 km² in mature phase P6.1), saturating 100% of cells (0.0% raw zeros). Normalized life-cycle progress (p_(j,i) ∈ [0, 1]) shows strong spatial clustering (I = 0.9651, p = 0.001) separating Andean genesis from maritime maturity. Changing support inflates Poisson dispersion from 5.97–56.34 to 41.83–680.08, elevates extreme logistic AUC-ROC (0.9476–0.9923), and necessitates threshold-based ZINB models on P90 exceedances (Vuong z = 9.52–12.74). Areal coverage exhibits extreme autocorrelation (I = 0.9327–0.9750, p = 0.001), non-stationary GWR regimes (R^2_adj = 0.9701–0.9933), and spatial spillovers governed by Spatial Durbin (ρ = 0.9984–0.9995) and ICAR/BYM (100.0% structured variance) models.",
+  "keywords": [
+    "mesoscale convective systems",
+    "spatial geometric support",
+    "cold cloud shield",
+    "normalized life cycle",
+    "point processes",
+    "generalized linear models",
+    "spatial heterogeneity",
+    "spatial autoregressive models",
+    "Colombia"
+  ],
+  "highlights": [
+    "11,531 MCS tracks compared as centroids and cloud shield convex hulls.",
+    "Median shield area grows from 4,234.2 to 32,511.4 km² (0.0% empty).",
+    "Normalized life cycle (I=0.9651) links Andes to maritime maturity.",
+    "Support change raises Poisson dispersion (41.83–680.08); ZINB fits P90.",
+    "GWR (0.9701–0.9933), SDM (ρ≥0.9984), ICAR show spillovers."
+  ],
+  "structure": [
+    {
+      "id": "1",
+      "title": "Introduction",
+      "file": "sections/01_introduction.tex"
+    },
+    {
+      "id": "2",
+      "title": "Data and methods",
+      "file": "sections/02_methods.tex"
+    },
+    {
+      "id": "3",
+      "title": "Results",
+      "file": "sections/03_results.tex"
+    },
+    {
+      "id": "4",
+      "title": "Discussion",
+      "file": "sections/04_discussion.tex"
+    },
+    {
+      "id": "5",
+      "title": "Conclusions & Editorial Declarations",
+      "file": "sections/05_conclusions.tex"
+    },
+    {
+      "id": "App. A",
+      "title": "Data protocol and dual spatial-support aggregation",
+      "file": "appendices/A_data_procedures.tex"
+    },
+    {
+      "id": "App. B",
+      "title": "Extended mathematical specification of the models",
+      "file": "appendices/B_equations_and_assumptions.tex"
+    },
+    {
+      "id": "App. C",
+      "title": "Supplementary results by macro-unit and support",
+      "file": "appendices/C_supplementary_results.tex"
+    },
+    {
+      "id": "App. D",
+      "title": "Sensitivity analysis, spatial weight matrices, and uncertainty",
+      "file": "appendices/D_sensitivity_uncertainty.tex"
+    },
+    {
+      "id": "App. E",
+      "title": "Extended visual evidence in Support I (point processes)",
+      "file": "appendices/E_point_support_evidence.tex"
+    },
+    {
+      "id": "App. F",
+      "title": "Extended visual evidence for dual-support GLMs",
+      "file": "appendices/F_dual_glm_evidence.tex"
+    },
+    {
+      "id": "App. G",
+      "title": "Extended visual evidence in Support II (areal)",
+      "file": "appendices/G_areal_support_evidence.tex"
+    }
+  ],
+  "figures": [
+    {
+      "stem": "fig_graphical_abstract",
+      "group": "Summary",
+      "label": "Graphical Abstract",
+      "title": "Dual Spatial-Support Synthesis (Colombia, 2001–2020)"
+    },
+    {
+      "stem": "fig01_dominio_mascaras_soporte",
+      "group": "Main Text",
+      "label": "Fig. 1",
+      "title": "Formal domain W (296,021 km²), 20×20 km grid, and CCS convex-hull expansion"
+    },
+    {
+      "stem": "fig02_patron_puntual_centro_ripley_dbscan",
+      "group": "Main Text",
+      "label": "Fig. 2",
+      "title": "Support I: centrography, SDE ellipses, Besag L(r)−r, Clark–Evans, and DBSCAN"
+    },
+    {
+      "stem": "fig03_glm_puntual_vs_areal_comparacion",
+      "group": "Main Text",
+      "label": "Fig. 3",
+      "title": "Dual GLM comparison: OLS R², Logit AUC, Poisson dispersion, and Vuong ZINB"
+    },
+    {
+      "stem": "fig04_coropletas_moran_lisa_fdr",
+      "group": "Main Text",
+      "label": "Fig. 4",
+      "title": "Support II: P5 choropleth, Moran's I correlogram, and FDR-adjusted LISA clusters"
+    },
+    {
+      "stem": "fig05_heterogeneidad_regimenes_gwr_mgwr",
+      "group": "Main Text",
+      "label": "Fig. 5",
+      "title": "Spatial heterogeneity: OLS vs. MGWR/GWR fit, local R², and covariate bandwidths"
+    },
+    {
+      "stem": "fig06_dependencia_sar_car_impactos",
+      "group": "Main Text",
+      "label": "Fig. 6",
+      "title": "Eight-model spatial taxonomy, LeSage–Pace SDM impacts, and CAR/ICAR/BYM"
+    },
+    {
+      "stem": "figA01_soporte1_centrografia_envolventes",
+      "group": "Appendix E",
+      "label": "Fig. A.1",
+      "title": "Support I joint/marginal distributions, temporal shifts, and extent envelopes"
+    },
+    {
+      "stem": "figA02_soporte1_densidad_kde_ppm",
+      "group": "Appendix E",
+      "label": "Fig. A.2",
+      "title": "Multiscale intensity: CSR, quadrats, GADM 4.1, Diggle KDE, NW, and Poisson PPM"
+    },
+    {
+      "stem": "figA03_soporte1_distancias_ripley_gf",
+      "group": "Appendix E",
+      "label": "Fig. A.3",
+      "title": "Distance-based second order: Clark–Evans z-test, ANN_k, G(r), and F(r)"
+    },
+    {
+      "stem": "figA04_soporte1_dbscan_clustering_marcado",
+      "group": "Appendix E",
+      "label": "Fig. A.4",
+      "title": "DBSCAN map, k-dist elbows, Ward profiles, and K-means elbow/silhouette"
+    },
+    {
+      "stem": "figA05_glm_dual_diagnosticos_completos",
+      "group": "Appendix F",
+      "label": "Fig. A.5",
+      "title": "Dual GLM diagnostics: Q–Q residuals, ROC curves, mean–variance, and ZINB fit"
+    },
+    {
+      "stem": "figA06_soporte2_coropletas_pesos_moran_lisa",
+      "group": "Appendix G",
+      "label": "Fig. A.6",
+      "title": "Choropleth classifiers, Queen W matrix, Moran permutations, and LISA bands"
+    },
+    {
+      "stem": "figA07_soporte2_regimenes_multinivel_gwr",
+      "group": "Appendix G",
+      "label": "Fig. A.7",
+      "title": "Anselin LM tests, Simpson's paradox, multilevel intercepts, and GWR AICc curve"
+    },
+    {
+      "stem": "figA08_soporte2_sar_car_campo_latente",
+      "group": "Appendix G",
+      "label": "Fig. A.8",
+      "title": "Sparse CAR vs. dense SAR matrices, Leroux profile, BYM collapse, and latent u_i"
+    },
+    {
+      "stem": "figA09_ciclo_vida_normalizado",
+      "group": "Appendix G",
+      "label": "Fig. A.9",
+      "title": "Normalized life cycle: p̄ map, annual recurrence, decoupling, and Support I vs. II"
+    }
+  ]
+}

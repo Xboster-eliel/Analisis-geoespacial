@@ -1,0 +1,255 @@
+{
+  "language": "es",
+  "crs": "EPSG:9377",
+  "dpi": 300,
+  "offline_basemap": "data/processed/basemap_nwsa.gpkg",
+  "figures": [
+    {
+      "figure_id": "fig01_dominio_ventana_w",
+      "title_es": "Dominio W y patrones P1/P4",
+      "png_path": "outputs/part_01/figures/fig01_dominio_ventana_w.png",
+      "svg_path": "outputs/part_01/figures/fig01_dominio_ventana_w.svg",
+      "pdf_path": "outputs/part_01/figures/fig01_dominio_ventana_w.pdf",
+      "dpi": 300,
+      "language": "es",
+      "crs": "EPSG:9377",
+      "units": "km; conteo",
+      "panel_group": "comparativo_dominio",
+      "panels": [
+        {
+          "panel_id": "P1",
+          "xlim_km": [
+            4448.42194134126,
+            5007.578183897061
+          ],
+          "ylim_km": [
+            1959.468559308167,
+            2640.654996474394
+          ]
+        },
+        {
+          "panel_id": "P4",
+          "xlim_km": [
+            4448.42194134126,
+            5007.578183897061
+          ],
+          "ylim_km": [
+            1959.468559308167,
+            2640.654996474394
+          ]
+        }
+      ]
+    },
+    {
+      "figure_id": "fig02_centrografia_sde",
+      "title_es": "Centrografía y SDE",
+      "png_path": "outputs/part_01/figures/fig02_centrografia_sde.png",
+      "svg_path": "outputs/part_01/figures/fig02_centrografia_sde.svg",
+      "pdf_path": "outputs/part_01/figures/fig02_centrografia_sde.pdf",
+      "dpi": 300,
+      "language": "es",
+      "crs": "EPSG:9377",
+      "units": "km",
+      "panel_group": "single",
+      "panels": []
+    },
+    {
+      "figure_id": "fig03_cuadrantes_maup",
+      "title_es": "Cuadrantes cuadrado vs hexagonal 50 km",
+      "png_path": "outputs/part_01/figures/fig03_cuadrantes_maup.png",
+      "svg_path": "outputs/part_01/figures/fig03_cuadrantes_maup.svg",
+      "pdf_path": "outputs/part_01/figures/fig03_cuadrantes_maup.pdf",
+      "dpi": 300,
+      "language": "es",
+      "crs": "EPSG:9377",
+      "units": "eventos/km2",
+      "panel_group": "comparativo_cuadrantes",
+      "panels": [
+        {
+          "panel_id": "cuadrado_50km",
+          "vmin": 0.0,
+          "vmax": 0.1270170592217171,
+          "xlim_km": [
+            4448.42194134126,
+            5007.578183897061
+          ],
+          "ylim_km": [
+            1959.468559308167,
+            2640.654996474394
+          ]
+        },
+        {
+          "panel_id": "hexagonal_50km",
+          "vmin": 0.0,
+          "vmax": 0.1270170592217171,
+          "xlim_km": [
+            4448.42194134126,
+            5007.578183897061
+          ],
+          "ylim_km": [
+            1959.468559308167,
+            2640.654996474394
+          ]
+        }
+      ]
+    },
+    {
+      "figure_id": "fig04_kde_comparativo",
+      "title_es": "KDE comparativo P1-P3",
+      "png_path": "outputs/part_01/figures/fig04_kde_comparativo.png",
+      "svg_path": "outputs/part_01/figures/fig04_kde_comparativo.svg",
+      "pdf_path": "outputs/part_01/figures/fig04_kde_comparativo.pdf",
+      "dpi": 300,
+      "language": "es",
+      "crs": "EPSG:9377",
+      "units": "eventos/km2",
+      "panel_group": "comparativo_kde",
+      "panels": [
+        {
+          "panel_id": "P1: Iniciación",
+          "vmin": 0.0,
+          "vmax": 0.1502985139239349,
+          "xlim_km": [
+            4448.42194134126,
+            5007.578183897061
+          ],
+          "ylim_km": [
+            1959.468559308167,
+            2640.654996474394
+          ]
+        },
+        {
+          "panel_id": "P2: Disipación",
+          "vmin": 0.0,
+          "vmax": 0.1502985139239349,
+          "xlim_km": [
+            4448.42194134126,
+            5007.578183897061
+          ],
+          "ylim_km": [
+            1959.468559308167,
+            2640.654996474394
+          ]
+        },
+        {
+          "panel_id": "P3: Máxima precipitación",
+          "vmin": 0.0,
+          "vmax": 0.1502985139239349,
+          "xlim_km": [
+            4448.42194134126,
+            5007.578183897061
+          ],
+          "ylim_km": [
+            1959.468559308167,
+            2640.654996474394
+          ]
+        }
+      ]
+    },
+    {
+      "figure_id": "fig05_vecino_cercano_p4",
+      "title_es": "Vecino más cercano y pseudorreplicación P4",
+      "png_path": "outputs/part_01/figures/fig05_vecino_cercano_p4.png",
+      "svg_path": "outputs/part_01/figures/fig05_vecino_cercano_p4.svg",
+      "pdf_path": "outputs/part_01/figures/fig05_vecino_cercano_p4.pdf",
+      "dpi": 300,
+      "language": "es",
+      "crs": "EPSG:9377",
+      "units": "km; adimensional",
+      "panel_group": "single",
+      "panels": []
+    },
+    {
+      "figure_id": "fig06_segundo_orden_hom_inhom",
+      "title_es": "Segundo orden homogéneo e inhomogéneo",
+      "png_path": "outputs/part_01/figures/fig06_segundo_orden_hom_inhom.png",
+      "svg_path": "outputs/part_01/figures/fig06_segundo_orden_hom_inhom.svg",
+      "pdf_path": "outputs/part_01/figures/fig06_segundo_orden_hom_inhom.pdf",
+      "dpi": 300,
+      "language": "es",
+      "crs": "EPSG:9377",
+      "units": "km",
+      "panel_group": "single",
+      "panels": []
+    },
+    {
+      "figure_id": "fig07_patrones_marcados_kcross",
+      "title_es": "Correlación de marcas y Kcross/Lcross",
+      "png_path": "outputs/part_01/figures/fig07_patrones_marcados_kcross.png",
+      "svg_path": "outputs/part_01/figures/fig07_patrones_marcados_kcross.svg",
+      "pdf_path": "outputs/part_01/figures/fig07_patrones_marcados_kcross.pdf",
+      "dpi": 300,
+      "language": "es",
+      "crs": "EPSG:9377",
+      "units": "adimensional; km",
+      "panel_group": "single",
+      "panels": []
+    },
+    {
+      "figure_id": "fig08_dbscan_estabilidad",
+      "title_es": "DBSCAN métrico P1-P3 y curva k-dist",
+      "png_path": "outputs/part_01/figures/fig08_dbscan_estabilidad.png",
+      "svg_path": "outputs/part_01/figures/fig08_dbscan_estabilidad.svg",
+      "pdf_path": "outputs/part_01/figures/fig08_dbscan_estabilidad.pdf",
+      "dpi": 300,
+      "language": "es",
+      "crs": "EPSG:9377",
+      "units": "km; cluster_id",
+      "panel_group": "comparativo_dbscan",
+      "panels": [
+        {
+          "panel_id": "P1",
+          "vmin": 0.0,
+          "vmax": 8.0,
+          "xlim_km": [
+            4448.42194134126,
+            5007.578183897061
+          ],
+          "ylim_km": [
+            1959.468559308167,
+            2640.654996474394
+          ]
+        },
+        {
+          "panel_id": "P2",
+          "vmin": 0.0,
+          "vmax": 8.0,
+          "xlim_km": [
+            4448.42194134126,
+            5007.578183897061
+          ],
+          "ylim_km": [
+            1959.468559308167,
+            2640.654996474394
+          ]
+        },
+        {
+          "panel_id": "P3",
+          "vmin": 0.0,
+          "vmax": 8.0,
+          "xlim_km": [
+            4448.42194134126,
+            5007.578183897061
+          ],
+          "ylim_km": [
+            1959.468559308167,
+            2640.654996474394
+          ]
+        }
+      ]
+    },
+    {
+      "figure_id": "fig09_estratificacion_temporal_sensibilidad",
+      "title_es": "Estratificación temporal UTC-5 y sensibilidad",
+      "png_path": "outputs/part_01/figures/fig09_estratificacion_temporal_sensibilidad.png",
+      "svg_path": "outputs/part_01/figures/fig09_estratificacion_temporal_sensibilidad.svg",
+      "pdf_path": "outputs/part_01/figures/fig09_estratificacion_temporal_sensibilidad.pdf",
+      "dpi": 300,
+      "language": "es",
+      "crs": "EPSG:9377",
+      "units": "sistemas / (km2 * h)",
+      "panel_group": "single",
+      "panels": []
+    }
+  ]
+}
