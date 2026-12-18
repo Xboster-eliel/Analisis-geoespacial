@@ -22,6 +22,8 @@ import type {
   ParametricMarkedTemporalResponse,
   QuadratGridResponse,
   ReferencesPayload,
+  ReplayCatalogResponse,
+  ReplayYearResponse,
   SecondOrderResponse,
   SensitivityResponse,
   SurfaceKrigingResponse,
@@ -63,6 +65,12 @@ export function resolveApiUrl(
   if (rawPath === "/api/references") return "./static-api/references.json";
   if (rawPath === "/api/parametric/catalog") {
     return "./static-api/parametric/catalog.json";
+  }
+  if (rawPath === "/api/replay/catalog") {
+    return "./static-api/replay/catalog.json";
+  }
+  if (rawPath.startsWith("/api/replay/year/")) {
+    return `./static-api/replay/year/${rawPath.slice("/api/replay/year/".length)}.json`;
   }
 
   if (rawPath.startsWith("/api/mentor/")) {
@@ -244,4 +252,8 @@ export const apiClient = {
     fetchJson<SurfaceGpResponse>(
       `/api/surface/gp?dataset=${encodeURIComponent(dataset)}`
     ),
+  getReplayCatalog: () =>
+    fetchJson<ReplayCatalogResponse>("/api/replay/catalog"),
+  getReplayYear: (year: number) =>
+    fetchJson<ReplayYearResponse>(`/api/replay/year/${encodeURIComponent(year)}`),
 };

@@ -78,6 +78,8 @@ pub fn build_router(state: Arc<AppState>) -> Router {
         .route("/areal/dependence", get(routes::areal_dependence))
         .route("/surface/kriging", get(routes::surface_kriging))
         .route("/surface/gp", get(routes::surface_gp))
+        .route("/replay/catalog", get(routes::replay_catalog))
+        .route("/replay/year/{year}", get(routes::replay_year))
         .route("/export/{table}", get(routes::export_csv));
 
     let cors = CorsLayer::new()
@@ -258,6 +260,22 @@ pub async fn export_static_snapshot(state: Arc<AppState>, out_dir: &Path) -> Res
         total_bytes += bytes.len() as u64;
         write_static_file(&static_api.join(rel), &bytes)?;
         count += 1;
+    }
+
+    if state.repo_root.join("dashboard/data/replay/catalog.json").is_file() {
+        let bytes = fetch_router_bytes(&app, "/api/replay/catalog").await?;
+        total_bytes += bytes.len() as u64;
+        write_static_file(&static_api.join("replay/catalog.json"), &bytes)?;
+        count += 1;
+
+        for yr in 2001u16..=2020u16 {
+            let uri = format!("/api/replay/year/{yr}");
+            let rel = format!("replay/year/{yr}.json");
+            let bytes = fetch_router_bytes(&app, &uri).await?;
+            total_bytes += bytes.len() as u64;
+            write_static_file(&static_api.join(rel), &bytes)?;
+            count += 1;
+        }
     }
 
     count += copy_dir_files(&state.repo_root.join("outputs/part_01/figures"), &out_dir.join("figures"))?;
@@ -751,11 +769,40 @@ mod tests {
             "static-api/areal/exploratory/P1.json",
             "static-api/surface/kriging/P6_2.json",
             "static-api/surface/gp/P1.json",
+            "static-api/replay/catalog.json",
+            "static-api/replay/year/2013.json",
             "static-api/export/sensitivity_matrix.csv",
             "reports/libro_patrones_puntos_mcs_parte_01.pdf",
         ] {
             assert!(out_dir.join(rel).is_file(), "missing exported artifact {rel}");
         }
         let _ = std::fs::remove_dir_all(&out_dir);
+    }
+
+    #[tokio::test]
+    async fn api_replay_catalog_and_year_routes_return_200_and_block_invalid_year() {
+        let app = build_router(test_state());
+        let cat = app
+            .clone()
+            .oneshot(Request::builder().uri("/api/replay/catalog").body(Body::empty()).unwrap())
+            .await
+            .unwrap();
+        assert_eq!(cat.status(), StatusCode::OK);
+
+        let y2013 = app
+            .clone()
+            .oneshot(Request::builder().uri("/api/replay/year/2013").body(Body::empty()).unwrap())
+            .await
+            .unwrap();
+        assert_eq!(y2013.status(), StatusCode::OK);
+
+        for bad_uri in ["/api/replay/year/1999", "/api/replay/year/..%2Fcatalog"] {
+            let bad = app
+                .clone()
+                .oneshot(Request::builder().uri(bad_uri).body(Body::empty()).unwrap())
+                .await
+                .unwrap();
+            assert_eq!(bad.status(), StatusCode::NOT_FOUND, "expected 404 on {bad_uri}");
+        }
     }
 }

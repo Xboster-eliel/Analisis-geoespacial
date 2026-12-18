@@ -25,6 +25,7 @@ import { Chapter20Variography } from "../chapters/Chapter20Variography";
 import { Chapter21KrigingValidation } from "../chapters/Chapter21KrigingValidation";
 import { Chapter22GpFoundations } from "../chapters/Chapter22GpFoundations";
 import { Chapter23GpKrigingExtensions } from "../chapters/Chapter23GpKrigingExtensions";
+import { ChapterReplayMcs } from "../chapters/ChapterReplayMcs";
 import {
   Cap1CentrographyLab,
   Cap4DbscanTheoryLab,
@@ -84,6 +85,7 @@ describe("Mentor Curriculum Parity, Scientific Interpretations & Editorial Compl
   it("defines all chapters across Tema 1, Tema 2, and Tema 3 aligned with mentor slides #/10-#/21 + 14_Kriging", () => {
     expect(CHAPTER_NAV_ITEMS.map((c) => c.id)).toEqual([
       "inicio",
+      "replay_mcs",
       "cap1",
       "cap2",
       "cap3",
@@ -1084,7 +1086,7 @@ describe("Mentor Curriculum Parity, Scientific Interpretations & Editorial Compl
   });
 
   it("groups Tema 1 (1.1 + 1.2), Tema 2 Datos Areales (Cap. 11 -> 2.0 -> Cap. 12-18), and Tema 3 (Cap. 19-21) and renders Tema 2 chapters with Interpretación detallada", async () => {
-    expect(CHAPTER_NAV_ITEMS.length).toBe(29);
+    expect(CHAPTER_NAV_ITEMS.length).toBe(30);
 
     render(<App />);
     expect(screen.getByText(/Tema 1 · 1\.1 Patrones de Puntos \(Cap\. 1–5\)/i)).toBeInTheDocument();
@@ -2092,5 +2094,120 @@ describe("Mentor Curriculum Parity, Scientific Interpretations & Editorial Compl
     const l23 = render(<Cap23EquivalenceLab />);
     expect(screen.getByText(/Laboratorio 23/i)).toBeInTheDocument();
     l23.unmount();
+  });
+
+  it("renders interactive 4D replay module (ChapterReplayMcs) with episode presets, year selector, playback and Interpretación física", async () => {
+    const replayFetch = vi.fn((url: string) => {
+      if (url.includes("/api/replay/catalog")) {
+        return Promise.resolve({
+          ok: true,
+          json: async () => ({
+            crs: "EPSG:9377",
+            units: "km",
+            n_tracks: 11531,
+            n_observations: 108484,
+            years: [2013],
+            view_bounds_km: [4430, 1940, 5025, 2660],
+            featured_episodes: [
+              {
+                id: "mam_2013",
+                title: "Abril 2013 · Multi-sistema MAM (episodio README)",
+                season: "MAM",
+                year: 2013,
+                start_utc: "2013-04-17T22:00:00Z",
+                end_utc: "2013-04-18T00:00:00Z",
+                highlight: "48 h continuas con hasta 4 sistemas simultáneos",
+                n_tracks: 2,
+                n_system_hours: 3,
+                n_active_hours: 2,
+                peak_pp_mmh: 41.9,
+                peak_area_km2: 12500,
+              },
+            ],
+            year_summaries: [
+              {
+                year: 2013,
+                n_tracks: 614,
+                n_steps: 5832,
+                n_active_hours: 4241,
+                peak_pp_mmh: 110.2,
+                max_area_km2: 240000,
+                first_utc: "2013-04-17T22:00:00Z",
+                last_utc: "2013-04-18T00:00:00Z",
+                months_active: [4],
+              },
+            ],
+          }),
+        });
+      }
+      if (url.includes("/api/replay/year/2013")) {
+        return Promise.resolve({
+          ok: true,
+          json: async () => ({
+            year: 2013,
+            n_tracks: 614,
+            n_steps: 5832,
+            hours: ["2013-04-17T22:00:00Z", "2013-04-17T23:00:00Z"],
+            tracks: {
+              "track-alpha1": {
+                id: "track-alpha1-full",
+                dur: 10,
+                pts: [
+                  [0, 4885.0, 2145.0],
+                  [1, 4870.0, 2160.0],
+                ],
+              },
+            },
+            by_hour: [
+              [
+                {
+                  t: "track-alpha1",
+                  cx: 4885.0,
+                  cy: 2145.0,
+                  pp: 41.9,
+                  mp: 4.2,
+                  a: 6200,
+                  p: 0.4,
+                  st: 4,
+                  dur: 10,
+                  bt: 0,
+                  off: 5.1,
+                  xm: [[4860.0, 2158.0]],
+                  poly: [[[4850, 2110], [4920, 2110], [4920, 2180], [4850, 2180], [4850, 2110]]],
+                },
+              ],
+              [
+                {
+                  t: "track-alpha1",
+                  cx: 4870.0,
+                  cy: 2160.0,
+                  pp: 55.1,
+                  mp: 5.4,
+                  a: 12500,
+                  p: 0.5,
+                  st: 5,
+                  dur: 10,
+                  bt: 1,
+                  off: 6.2,
+                  xm: [[4852.0, 2170.0]],
+                  poly: [[[4840, 2120], [4910, 2120], [4910, 2190], [4840, 2190], [4840, 2120]]],
+                },
+              ],
+            ],
+          }),
+        });
+      }
+      return Promise.resolve({ ok: true, json: async () => ({}) });
+    });
+    vi.stubGlobal("fetch", replayFetch);
+
+    render(<ChapterReplayMcs basemap={null} onSelectChapter={() => {}} />);
+    expect(
+      await screen.findByText(/Abril 2013 · Multi-sistema MAM/i)
+    ).toBeInTheDocument();
+    expect(await screen.findByText("track-alpha1")).toBeInTheDocument();
+    expect(screen.getByText(/Reproducir/i)).toBeInTheDocument();
+    expect(screen.getAllByText(/Interpretación física/i).length).toBeGreaterThan(0);
+    expect(document.querySelectorAll("td.interp-cell").length).toBeGreaterThan(0);
   });
 });

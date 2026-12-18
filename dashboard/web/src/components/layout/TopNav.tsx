@@ -120,7 +120,7 @@ export function TopNav({
           <p className="sidebar-section-label">Tema 1 · 1.1 Patrones de Puntos (Cap. 1–5)</p>
           <div className="sidebar-nav-list">
             {CHAPTER_NAV_ITEMS.filter((item) =>
-              ["inicio", "cap1", "cap2", "cap3", "cap4", "cap5"].includes(item.id)
+              ["inicio", "replay_mcs", "cap1", "cap2", "cap3", "cap4", "cap5"].includes(item.id)
             ).map((item) => (
               <button
                 key={item.id}

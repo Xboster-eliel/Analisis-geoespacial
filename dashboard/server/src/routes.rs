@@ -852,6 +852,45 @@ pub async fn parametric_marked_temporal(
     }))
 }
 
+pub async fn replay_catalog(State(state): State<Arc<AppState>>) -> Response {
+    let path = state.repo_root.join("dashboard/data/replay/catalog.json");
+    match fs::read(&path).await {
+        Ok(bytes) => {
+            let mut resp = Response::new(axum::body::Body::from(bytes));
+            let headers = resp.headers_mut();
+            headers.insert(header::CONTENT_TYPE, HeaderValue::from_static("application/json; charset=utf-8"));
+            headers.insert(header::CACHE_CONTROL, HeaderValue::from_static("public, max-age=86400"));
+            resp
+        }
+        Err(_) => StatusCode::NOT_FOUND.into_response(),
+    }
+}
+
+pub async fn replay_year(
+    State(state): State<Arc<AppState>>,
+    AxumPath(year): AxumPath<String>,
+) -> Response {
+    let Ok(parsed_year) = year.parse::<u16>() else {
+        return StatusCode::NOT_FOUND.into_response();
+    };
+    if !(2001..=2020).contains(&parsed_year) {
+        return StatusCode::NOT_FOUND.into_response();
+    }
+    let path = state
+        .repo_root
+        .join(format!("dashboard/data/replay/year_{parsed_year}.json"));
+    match fs::read(&path).await {
+        Ok(bytes) => {
+            let mut resp = Response::new(axum::body::Body::from(bytes));
+            let headers = resp.headers_mut();
+            headers.insert(header::CONTENT_TYPE, HeaderValue::from_static("application/json; charset=utf-8"));
+            headers.insert(header::CACHE_CONTROL, HeaderValue::from_static("public, max-age=86400"));
+            resp
+        }
+        Err(_) => StatusCode::NOT_FOUND.into_response(),
+    }
+}
+
 pub async fn export_csv(
     State(state): State<Arc<AppState>>,
     AxumPath(table): AxumPath<String>,

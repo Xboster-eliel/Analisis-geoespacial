@@ -32,6 +32,12 @@ describe("Static GitHub Pages URL resolver", () => {
     expect(resolveApiUrl("/api/surface/gp?dataset=P1", true)).toBe(
       "./static-api/surface/gp/P1.json"
     );
+    expect(resolveApiUrl("/api/replay/catalog", true)).toBe(
+      "./static-api/replay/catalog.json"
+    );
+    expect(resolveApiUrl("/api/replay/year/2013", true)).toBe(
+      "./static-api/replay/year/2013.json"
+    );
 
     expect(resolveAssetUrl("/api/maps/basemap-satellite.jpg", true)).toBe(
       "./static-api/maps/basemap-satellite.jpg"

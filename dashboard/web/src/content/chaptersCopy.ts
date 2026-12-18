@@ -11,7 +11,7 @@ export interface EquationSpec {
 }
 
 export interface ChapterCopy {
-  id: Exclude<ChapterId, "inicio">;
+  id: Exclude<ChapterId, "inicio" | "replay_mcs">;
   shortLabel: string;
   eyebrow: string;
   title: string;
@@ -106,6 +106,14 @@ export const CHAPTER_NAV_ITEMS: Array<{
     shortLabel: "Inicio",
     fullTitle: "Marco general: proceso, patrón y catálogo convectivo",
     mentorTopic: "Fundamentos, proceso vs. patrón y datos (#/10/00–06)",
+  },
+  {
+    id: "replay_mcs",
+    shortLabel: "Visor 4D · Evolución Horaria (2001–2020)",
+    fullTitle:
+      "Reproductor horario interactivo de episodios convectivos (2001–2020) en tres soportes",
+    mentorTopic:
+      "Evolución lagrangiana horaria de envolventes CCS, centroides y píxeles id_xmax (108,484 pasos)",
   },
   {
     id: "cap1",
@@ -333,7 +341,10 @@ export const CHAPTER_NAV_ITEMS: Array<{
   },
 ];
 
-export const CHAPTERS_COPY: Record<Exclude<ChapterId, "inicio">, ChapterCopy> = {
+export const CHAPTERS_COPY: Record<
+  Exclude<ChapterId, "inicio" | "replay_mcs">,
+  ChapterCopy
+> = {
   cap1: {
     id: "cap1",
     shortLabel: "Cap. 1 · Visualización y centrografía",

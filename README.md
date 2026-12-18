@@ -38,9 +38,11 @@
 <table>
   <tr>
     <td width="63%" valign="top">
-      <img src="docs/assets/mcs_colombia_evolution.gif" alt="Evolución horaria de sistemas convectivos de mesoescala en Colombia (episodio real de 48 h en abril de 2013, catálogo ATRACKCS)" width="100%" />
+      <a href="https://xboster-eliel.github.io/Analisis-geoespacial/dashboard/?cap=replay_mcs">
+        <img src="docs/assets/mcs_colombia_evolution.gif" alt="Evolución horaria de sistemas convectivos de mesoescala en Colombia (episodio real de 48 h en abril de 2013, catálogo ATRACKCS)" width="100%" />
+      </a>
       <p align="center">
-        <sub><strong>Episodio real de 48 h (17–19 de abril de 2013, UTC-5):</strong> envolventes convexas del escudo nuboso frío (<em>T<sub>b</sub></em> &le; 225 K), estelas de trayectorias lagrangianas y píxeles físicos <code>id_xmax</code> de máxima intensidad (<em>P</em><sub>max</sub> hasta 75.2 mm/h) en <code>EPSG:9377</code>.</sub>
+        <sub><strong>Episodio real de 48 h (17–19 de abril de 2013, UTC-5):</strong> envolventes convexas del escudo nuboso frío (<em>T<sub>b</sub></em> &le; 225 K), estelas de trayectorias lagrangianas y píxeles físicos <code>id_xmax</code> de máxima intensidad (<em>P</em><sub>max</sub> hasta 75.2 mm/h) en <code>EPSG:9377</code>. &rarr; <a href="https://xboster-eliel.github.io/Analisis-geoespacial/dashboard/?cap=replay_mcs"><strong>Explorar los 20 años (2001–2020) en el Visor 4D interactivo</strong></a></sub>
       </p>
     </td>
     <td width="37%" valign="top">

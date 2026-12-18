@@ -13,6 +13,7 @@ import { ReferencesDialog } from "./components/common/ReferencesDialog";
 import { FigureDialog } from "./components/common/FigureDialog";
 import { ErrorBoundary } from "./components/common/ErrorBoundary";
 import { HomeIntroView } from "./chapters/HomeIntroView";
+import { ChapterReplayMcs } from "./chapters/ChapterReplayMcs";
 import { Chapter1FirstOrder } from "./chapters/Chapter1FirstOrder";
 import { Chapter2DistanceCsr } from "./chapters/Chapter2DistanceCsr";
 import { Chapter3DensityClustering } from "./chapters/Chapter3DensityClustering";
@@ -39,6 +40,7 @@ import { Chapter23GpKrigingExtensions } from "./chapters/Chapter23GpKrigingExten
 
 const VALID_CHAPTERS: ChapterId[] = [
   "inicio",
+  "replay_mcs",
   "cap1",
   "cap2",
   "cap3",
@@ -183,6 +185,13 @@ export function App() {
               onSelectDataset={setActiveDataset}
               onSelectChapter={selectChapter}
               onOpenFigure={openFigure}
+            />
+          ) : null}
+
+          {activeChapter === "replay_mcs" ? (
+            <ChapterReplayMcs
+              basemap={basemap}
+              onSelectChapter={selectChapter}
             />
           ) : null}
 

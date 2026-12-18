@@ -1,5 +1,6 @@
 export type ChapterId =
   | "inicio"
+  | "replay_mcs"
   | "cap1"
   | "cap2"
   | "cap3"
@@ -2238,4 +2239,73 @@ export interface SurfaceGpResponse {
   all_datasets_summary: GpSummaryRow[];
   dataset: DatasetId;
   data: SurfaceGpPatternData;
+}
+
+export interface ReplayFeaturedEpisode {
+  id: string;
+  title: string;
+  season: string;
+  year: number;
+  start_utc: string;
+  end_utc: string;
+  highlight: string;
+  n_tracks: number;
+  n_system_hours: number;
+  n_active_hours: number;
+  peak_pp_mmh: number;
+  peak_area_km2: number;
+}
+
+export interface ReplayYearSummary {
+  year: number;
+  n_tracks: number;
+  n_steps: number;
+  n_active_hours: number;
+  peak_pp_mmh: number;
+  max_area_km2: number;
+  first_utc: string;
+  last_utc: string;
+  months_active: number[];
+}
+
+export interface ReplayCatalogResponse {
+  crs: string;
+  units: string;
+  n_tracks: number;
+  n_observations: number;
+  years: number[];
+  view_bounds_km: [number, number, number, number];
+  featured_episodes: ReplayFeaturedEpisode[];
+  year_summaries: ReplayYearSummary[];
+}
+
+export interface ReplayTrackMeta {
+  id: string;
+  dur: number;
+  pts: Array<[number, number, number]>;
+}
+
+export interface ReplayStepItem {
+  t: string;
+  cx: number;
+  cy: number;
+  pp: number;
+  mp: number;
+  a: number;
+  p: number;
+  st: number;
+  dur: number;
+  bt: number;
+  off: number;
+  xm: Array<[number, number]>;
+  poly: Array<Array<[number, number]>>;
+}
+
+export interface ReplayYearResponse {
+  year: number;
+  n_tracks: number;
+  n_steps: number;
+  hours: string[];
+  tracks: Record<string, ReplayTrackMeta>;
+  by_hour: ReplayStepItem[][];
 }
