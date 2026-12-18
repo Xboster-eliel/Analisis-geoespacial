@@ -1,0 +1,28 @@
+\section{Extended mathematical specification of the models}
+\label{appendix:equations}
+
+In Support~I, the Clark--Evans nearest-neighbor test applies Donnelly's analytical edge correction for $\mathbb{E}[d_1]$ inside a window of area $|W|$ and perimeter $|\partial W|$ \parencite{Baddeley2005,Baddeley2014}:
+\begin{equation}
+\label{eq:appendix_donnelly}
+\mathbb{E}[d_1]_{\text{Donnelly}} = \frac{1}{2}\sqrt{\frac{|W|}{n}} + \left(0.0514 + \frac{0.0412}{\sqrt{n}}\right)\frac{|\partial W|}{n}.
+\end{equation}
+
+For areal spatial heterogeneity on $y_i = \ln(1 + C_i)$, adaptive GWR and MGWR calibration uses bisquare spatial weights defined over the Euclidean distance $d_{ij}$ to the $k_j = bw_j$ neighbor:
+\begin{equation}
+\label{eq:appendix_bisquare}
+w_{ij}(bw_j) =
+\begin{cases}
+\left[1 - \left(\frac{d_{ij}}{d_{\max,i}(bw_j)}\right)^2\right]^2, & d_{ij} < d_{\max,i}(bw_j), \\
+0, & d_{ij} \ge d_{\max,i}(bw_j),
+\end{cases}
+\end{equation}
+selecting the optimal bandwidth by minimizing the corrected Akaike Information Criterion $\text{AIC}_c$ \parencite{Brunsdon1996,Fotheringham2017,Oshan2019}.
+
+In conditional autoregressive (CAR) Gaussian random fields, spatial random effects $\mathbf{u} \sim \mathcal{N}(\mathbf{0}, \sigma^2_u \mathbf{Q}^{-})$ are governed by precision matrices $\mathbf{Q}$ built from the diagonal degree matrix $\mathbf{D} = \mathrm{diag}(d_1,\dots,d_N)$ and the binary Queen adjacency matrix $\mathbf{W}$:
+\begin{equation}
+\label{eq:appendix_car}
+\mathbf{Q}_{\text{CAR}} = \mathbf{D} - \rho_{\text{CAR}}\mathbf{W}, \qquad
+\mathbf{Q}_{\text{ICAR}} = \mathbf{D} - \mathbf{W}, \qquad
+\mathbf{Q}_{\text{Leroux}} = (1 - \lambda_{\text{L}})\mathbf{I} + \lambda_{\text{L}}(\mathbf{D} - \mathbf{W}),
+\end{equation}
+where ICAR enforces the sum-to-zero constraint $\sum_{i=1}^N u_i = 0$ and BYM decomposes the total random effect as $\boldsymbol{\eta} = \mathbf{u} + \mathbf{v}$ with $\mathbf{v} \sim \mathcal{N}(\mathbf{0}, \sigma^2_v \mathbf{I})$ \parencite{Riebler2016}.

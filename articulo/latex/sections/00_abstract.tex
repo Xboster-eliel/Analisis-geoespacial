@@ -1,0 +1,17 @@
+\begin{abstract}
+% @para:P-RES-01
+Mesoscale convective systems (MCS) drive extreme rainfall over Colombia, yet their spatial statistics depend strongly on geometric support. Using a dual-support framework for 2001--2020 in EPSG:9377 ($W = \SI{296021.12}{\kilo\meter\squared}$; \num{775} $20 \times 20~\text{km}$ cells; \num{24} GADM~4.1 units), we compare \num{11531} MCS tracks (\num{108484} hourly steps) across seven phases (P1--P6.2) from the Zenodo ATRACKCS catalog. Geometric centroids (Support~I) are contrasted against cold cloud shield convex hulls (CCS; Support~II). In Support~I, complete spatial randomness is rejected in every phase (Clark--Evans $R = \num{0.201}\text{--}\num{0.670}$, $p \le \num{0.02}$), with a \SI{39.14}{\kilo\meter} northwestward drift from initiation (P1) to dissipation (P2). In Support~II, median CCS area expands nearly eightfold from \SI{4234.2}{\kilo\meter\squared} (P1) to \SI{32511.4}{\kilo\meter\squared} (P6.2; \SI{31953.0}{\kilo\meter\squared} in P5, \SI{26383.6}{\kilo\meter\squared} in mature phase P6.1), saturating \SI{100}{\percent} of cells (\SI{0.0}{\percent} raw zeros). Normalized life-cycle progress ($p_{j,i}\in[0,1]$) shows strong spatial clustering ($I = \num{0.9651}$, $p = \num{0.001}$) separating Andean genesis from maritime maturity. Changing support inflates Poisson dispersion from \num{5.97}--\num{56.34} to \num{41.83}--\num{680.08}, elevates extreme logistic AUC-ROC (\num{0.9476}--\num{0.9923}), and necessitates threshold-based ZINB models on P90 exceedances (Vuong $z = \num{9.52}\text{--}\num{12.74}$). Areal coverage exhibits extreme autocorrelation ($I = \num{0.9327}\text{--}\num{0.9750}$, $p = \num{0.001}$), non-stationary GWR regimes ($R^2_{\text{adj}} = \num{0.9701}\text{--}\num{0.9933}$), and spatial spillovers governed by Spatial Durbin ($\rho = \num{0.9984}\text{--}\num{0.9995}$) and ICAR/BYM (\SI{100.0}{\percent} structured variance) models.
+\end{abstract}
+
+% @para:P-RES-02
+\noindent\textbf{Keywords:} mesoscale convective systems; spatial geometric support; cold cloud shield; normalized life cycle; point processes; generalized linear models; spatial heterogeneity; spatial autoregressive models; Colombia.
+
+% @para:P-RES-02b
+\noindent\textbf{Highlights:}
+\begin{itemize}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}\setlength{\parsep}{0pt}
+\item \num{11531} MCS tracks compared as centroids and cloud shield convex hulls.
+\item Median shield area grows from \num{4234.2} to \num{32511.4}~km$^2$ (\SI{0.0}{\percent} empty).
+\item Normalized life cycle ($I=\num{0.9651}$) links Andes to maritime maturity.
+\item Support change raises Poisson dispersion (\num{41.83}--\num{680.08}); ZINB fits P90.
+\item GWR (\num{0.9701}--\num{0.9933}), SDM ($\rho\ge\num{0.9984}$), ICAR show spillovers.
+\end{itemize}

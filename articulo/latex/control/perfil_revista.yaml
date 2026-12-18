@@ -1,0 +1,40 @@
+# Verified editorial profile for Atmospheric Research (Elsevier, Q1)
+revista_objetivo: "Atmospheric Research (Elsevier, Q1 - Atmospheric Science)"
+editorial: "Elsevier"
+sjr_q_atmospheric_science: Q1
+idioma: en
+modalidad: articulo_original
+estructura: IMRaD
+titulo_12_15_palabras: true
+latex_class: article
+options: ["11pt", "a4paper"]
+motor_latex: pdflatex
+sistema_bibliografico: biblatex
+estilo_citas: apa7
+guia_reporte_equator: "Not applicable (empirical geophysical-statistical observational study; strict adherence to data and code reproducibility)"
+abstract_max_words: 250
+target_words_min: 5500
+target_words_max: 9500
+politica_ia: "In accordance with Elsevier policy on generative AI in scientific writing, automated assistance was restricted to deterministic extraction of verified statistics, LaTeX structuring, numerical consistency checks, and English language editing; no generative image tools were used to produce figures or the Graphical Abstract, and the human author retains full scientific responsibility."
+politica_suplementario: apendice_en_pdf_y_material_suplementario_en_envio_final
+limite_palabras: "No rigid word limit for original research articles in Atmospheric Research (recommended target 5500-9500 words; abstract <= 250 words; 3-5 Highlights <= 85 characters each including spaces)"
+limite_figuras_tablas: "Recommended 6-8 main figures at >= 300 dpi (Graphical Abstract minimum 1328 x 531 px at 300 dpi) and extended diagnostics in appendices"
+mandatory_submission_components:
+  - component: highlights
+    requirement: "3-5 concise bullet points, maximum 85 characters each including spaces"
+  - component: graphical_abstract
+    requirement: "Standalone landscape image >= 1328 x 531 px at 300 dpi produced without generative AI image tools"
+  - component: credit_authorship
+    requirement: "CRediT authorship contribution statement (Eliel De Jesus Segura Perez)"
+  - component: competing_interests
+    requirement: "Declaration of competing interests"
+  - component: data_availability
+    requirement: "Data and reproducible code availability statement (Zenodo DOI + GitHub repository)"
+  - component: generative_ai_disclosure
+    requirement: "Explicit declaration of generative AI and AI-assisted technologies before References"
+estado_autoria: ASIGNADA_HUMANA
+autor: "Eliel De Jesus Segura Perez"
+afiliacion: "Universidad Nacional de Colombia"
+fuente_url_normas: "https://www.sciencedirect.com/journal/atmospheric-research/publish/guide-for-authors"
+fecha_verificacion: 2026-12-18
+redalic_version: "2.3"

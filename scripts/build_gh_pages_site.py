@@ -102,6 +102,20 @@ def main() -> None:
     # 5. Materializar todos los endpoints JSON, mapas base, CSVs, figuras y PDF desde el servidor Rust
     _run([str(SERVER_EXE), "--export-static", str(dash_dir)], cwd=REPO_ROOT)
 
+    # 5b. Preparar lector web del Artículo Q1 en inglés en /articulo/
+    art_src = REPO_ROOT / "articulo"
+    art_dst = SITE_DIR / "articulo"
+    if not (art_src / "web" / "index.html").is_file():
+        raise RuntimeError(f"Falta {art_src / 'web' / 'index.html'}")
+    if not (art_src / "manuscript_mcs_colombia_en.pdf").is_file():
+        raise RuntimeError("Falta articulo/manuscript_mcs_colombia_en.pdf; ejecuta scripts/sync_article_snapshot.py")
+    art_dst.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(art_src / "web" / "index.html", art_dst / "index.html")
+    shutil.copy2(art_src / "manuscript_mcs_colombia_en.pdf", art_dst / "manuscript_mcs_colombia_en.pdf")
+    shutil.copy2(art_src / "metadata.json", art_dst / "metadata.json")
+    if (art_src / "figures").is_dir():
+        shutil.copytree(art_src / "figures", art_dst / "figures")
+
     # 6. Desactivar Jekyll en GitHub Pages
     (SITE_DIR / ".nojekyll").write_text("", encoding="utf-8")
 
@@ -118,6 +132,10 @@ def main() -> None:
         dash_dir / "static-api" / "surface" / "kriging" / "P1.json",
         dash_dir / "static-api" / "surface" / "gp" / "P1.json",
         dash_dir / "static-api" / "export" / "sensitivity_matrix.csv",
+        art_dst / "index.html",
+        art_dst / "manuscript_mcs_colombia_en.pdf",
+        art_dst / "metadata.json",
+        art_dst / "figures" / "fig_graphical_abstract.png",
     ]
     missing = [str(p.relative_to(SITE_DIR)) for p in required if not p.is_file()]
     if missing:

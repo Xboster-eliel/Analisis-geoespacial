@@ -1,0 +1,26 @@
+\section{Data protocol and dual spatial-support aggregation}
+\label{appendix:data}
+
+This appendix documents the geometric traceability and aggregation criteria behind the point and areal supports inside formal window $W$ (\SI{296021.12}{\kilo\meter\squared}; perimeter $|\partial W| = \SI{2189.80}{\kilo\meter}$) projected in MAGNA-SIRGAS Origen Nacional (EPSG:9377). The quality-controlled 2001--2020 catalog comprises exactly \num{11531} tracks and \num{108484} hourly steps archived on Zenodo \parencite{Segura2026}, derived from ATRACKCS (\url{https://github.com/ATRACKCS/ATRACKCS}; \cite{Robledo2024}) with post-processing on IMERG rainfall fields, whereby each convective system is simultaneously represented by its geometric centroid and the convex hull of its cold cloud shield (CCS).
+
+\begin{table}[H]
+\centering
+\caption{Operational definition and sample size of the seven convective life-cycle phases and aggregations.}
+\label{tab:appendix_realizations}
+\small
+\begin{tabular}{@{}lp{0.46\textwidth}rr@{}}
+\toprule
+Phase & Lagrangian selection criterion & $n$ events & $n$ tracks \\
+\midrule
+P1 & First observed hourly step per track (initiation) & \num{11531} & \num{11531} \\
+P2 & Last observed hourly step per track (dissipation) & \num{11531} & \num{11531} \\
+P3 & Complete set of hourly Lagrangian steps (occupancy) & \num{108484} & \num{11531} \\
+P4 & Step of peak instantaneous rainfall (\texttt{max\_pp}) & \num{11531} & \num{11531} \\
+P5 & Step of maximum cold cloud shield area (\texttt{area\_tb}) & \num{11531} & \num{11531} \\
+P6.1 & Normalized mature life-cycle phase ($1/3 \le p < 2/3$) & \num{32720} & \num{11531} \\
+P6.2 & Long-lived tracks ($D \ge P_{90} = \SI{15}{\hour}$; $t_{\text{cum}} \ge \SI{1}{\hour}$) & \num{21561} & \num{1212} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For areal Support~II, every CCS convex hull was reprojected to EPSG:9377 and intersected with the \num{775} regular $20 \times 20~\text{km}$ cells and the \num{24} GADM~4.1 administrative and maritime units. Within each areal unit $g_i$, we recorded the count of incident hulls $N_i$, cumulative intersected area $\sum_k A(M_k \cap g_i)$, dimensionless equivalent coverage $C_i = \sum_k A(M_k \cap g_i)/A(g_i)$, and mean maximum precipitation of incident systems. This formulation preserves the full CCS convex hull produced by ATRACKCS without collapsing it into a centroid point or an equivalent circle.

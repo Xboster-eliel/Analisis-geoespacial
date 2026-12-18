@@ -1,0 +1,38 @@
+\section{Extended visual evidence in Support~I (point processes)}
+\label{appendix:point_evidence}
+
+This appendix presents the full battery of first- and second-order diagnostics estimated on geometric centroids in Support~I (\cref{fig:a01,fig:a02,fig:a03,fig:a04}). First-order characterization (\cref{fig:a01}) combines joint distributions with marginal histograms and extent envelopes, highlighting longitudinal and latitudinal concentration along the Choc\'o--Pacific--Urab\'a corridor as well as systematic mean-center shifts across seasonal (DJF--SON), diurnal, decadal, and mark-weighted regimes.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\textwidth]{figA01_soporte1_centrografia_envolventes.pdf}
+\caption{First-order evidence in Support~I (P1): joint distribution with marginal X/Y histograms (\textbf{a}); seasonal, diurnal, decadal, and mark-weighted centrographic shifts (\textbf{b}); and geometric comparison of convex hull, alpha shape, and minimum rotated rectangle over $P_{90}$ extremes (\textbf{c}).}
+\label{fig:a01}
+\end{figure}
+
+Spatial intensity estimation across $W$ (\cref{fig:a02}) confirms convergence between nonparametric and parametric estimators: regular $50 \times 50~\text{km}$ quadrats, densities over the \num{24} GADM~4.1 macro-units, Diggle's edge-corrected KDE ($h = \SI{25}{\kilo\meter}$), and the log-linear Poisson point-process model consistently delimit hotspots across southwestern Pacific Colombia and the Gulf of Urab\'a, while Nadaraya--Watson conditional smoothing emphasizes peak local rainfall intensity along the western slope and southern domain.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\textwidth]{figA02_soporte1_densidad_kde_ppm.pdf}
+\caption{Multiscale spatial intensity estimation in Support~I (P1): observed pattern vs. uniform CSR simulation on $W$ (\textbf{a}); regular $50 \times 50~\text{km}$ quadrat density (\textbf{b}); irregular density across \num{24} GADM~4.1 macro-units (\textbf{c}); Diggle KDE surface at $h = \SI{25}{\kilo\meter}$ (\textbf{d}); Nadaraya--Watson conditional maximum rainfall surface (\textbf{e}); and predicted log-linear Poisson PPM intensity (\textbf{f}).}
+\label{fig:a02}
+\end{figure}
+
+In distance-based second-order analysis (\cref{fig:a03}), the Clark--Evans normal $z$-test rejects homogeneous CSR across all seven phases, the multi-order $\text{ANN}_k$ curve ($k = 1\text{--}20$) stays strictly below the CSR theoretical profile, and empirical nearest-neighbor $G(r)$ and empty-space $F(r)$ curves lie above and below the Monte Carlo envelopes respectively, confirming multiscale clustering.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\textwidth]{figA03_soporte1_distancias_ripley_gf.pdf}
+\caption{Distance-based second-order analysis in Support~I: observed statistics against the Clark--Evans standard normal null (\textbf{a}); multi-order nearest-neighbor curve $\text{ANN}_k$ for $k = 1\text{--}20$ (\textbf{b}); nearest-neighbor function $G(r)$ vs. Monte Carlo CSR envelopes (\textbf{c}); and empty-space function $F(r)$ (\textbf{d}).}
+\label{fig:a03}
+\end{figure}
+
+Finally, density-based segmentation and marked multivariate clustering (\cref{fig:a04}) identify stable DBSCAN cores around the $\varepsilon \approx \num{11.4}$--\SI{12.4}{\kilo\meter} elbow, distinguish convective regimes in Ward clustering ($k=4$, separating a higher-rainfall cluster from a longer-duration cluster), and show smooth transitions in $K$-means inertia and silhouette scores without abrupt discrete boundaries.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\textwidth]{figA04_soporte1_dbscan_clustering_marcado.pdf}
+\caption{Density clustering and marked regionalization in Support~I (P1): spatial map of DBSCAN cores and noise at reference parameters ($\varepsilon = \SI{20}{\kilo\meter}$, $\text{minPts} = 15$; \num{2} clusters and \SI{0.1}{\percent} noise across $n = \num{11531}$ centroids in $W$) (\textbf{a}); $k$-dist curves and $\varepsilon$ elbows across key phases (\textbf{b}); multivariate mean rainfall and duration profiles in Ward clustering ($k=4$) (\textbf{c}); and $K$-means selection via inertia and silhouette (\textbf{d}).}
+\label{fig:a04}
+\end{figure}

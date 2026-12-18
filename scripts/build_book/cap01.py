@@ -31,7 +31,7 @@ def build_home_and_cap01() -> list[str]:
         ::::
 
         :::{tip} Suite interactiva en vivo
-        Explora los **28 módulos analíticos interactivos**, mapas satelitales, selectores `P1`–`P6.2`, tablas exportables en CSV y el **[Visor 4D interactivo hora a hora (2001–2020)](https://xboster-eliel.github.io/Analisis-geoespacial/dashboard/?cap=replay_mcs)** directamente en el navegador: **[Abrir Dashboard Interactivo en Vivo](https://xboster-eliel.github.io/Analisis-geoespacial/dashboard/)**.
+        Explora los **28 módulos analíticos interactivos**, mapas satelitales, selectores `P1`–`P6.2`, tablas exportables en CSV, el **[Visor 4D interactivo hora a hora (2001–2020)](https://xboster-eliel.github.io/Analisis-geoespacial/dashboard/?cap=replay_mcs)** y el **[Artículo científico Q1 en inglés (*Atmospheric Research*)](https://xboster-eliel.github.io/Analisis-geoespacial/articulo/)** directamente en el navegador: **[Abrir Dashboard Interactivo en Vivo](https://xboster-eliel.github.io/Analisis-geoespacial/dashboard/)**.
         :::
 
         ## Acerca de esta obra

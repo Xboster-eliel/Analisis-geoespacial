@@ -1,0 +1,190 @@
+\section{Results}
+\label{sec:results}
+
+\subsection{Geometric expansion of the cold cloud shield across phases}
+
+% @para:P-RESU-01
+Contrasting geometric centroids with the convex hull of the cold cloud shield (CCS) reveals a first-order geometric transformation along the convective life cycle (\cref{fig01_dominio,tab:catalog_support}). At initiation (P1), CCS area exhibits a median of \SI{4234.2}{\kilo\meter\squared} (interquartile range, IQR: \num{2886.2}--\SI{6887.7}{\kilo\meter\squared}), intersecting on average \num{24.67} grid cells ($20 \times 20~\text{km}$) and \num{2.76} territorial units per system. As systems evolve toward peak rainfall (P4) and maximum cloud-shield extent (P5), median area climbs to \SI{19837.0}{\kilo\meter\squared} and \SI{31953.0}{\kilo\meter\squared}, reaching a median of \SI{26383.6}{\kilo\meter\squared} in the normalized mature phase (P6.1, equivalent to \num{123.47} cells and \num{6.11} units per system across \num{32720} hourly steps) and a median of \SI{32511.4}{\kilo\meter\squared} in long-lived systems (P6.2, $D \ge \SI{15}{\hour}$). Because of this nearly eightfold expansion relative to P1 ($\sim 7.7\times$), all \num{775} cells in domain $W$ (\SI{100}{\percent}) receive polygonal intersections across all seven phases and aggregations (\SI{0.0}{\percent} raw zeros), in stark contrast to \SI{7.2}{\percent} (P3) through \SI{15.9}{\percent} (P5) empty cells under geometric centroid counts.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\textwidth]{fig01_dominio_mascaras_soporte.pdf}
+\caption{Formal domain $W$ in EPSG:9377 (\SI{296021.12}{\kilo\meter\squared}), regular grid of \num{775} cells ($20 \times 20~\text{km}$), and representative CCS convex hulls in P1 and P5 from modified ATRACKCS (\textbf{a}); expansion of median CCS area with interquartile range (IQR) and mean cell coverage across the seven life-cycle phases (\textbf{b}).}
+\label{fig01_dominio}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Summary of the observational catalog (2001--2020) and CCS convex-hull geometry within formal domain $W$ (\SI{296021.12}{\kilo\meter\squared}; \num{775} active $20 \times 20~\text{km}$ cells).}
+\label{tab:catalog_support}
+\footnotesize
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Phase & $n$ ev. & $P_{90}$ (\si{\milli\meter\per\hour}) & Med. (\si{\kilo\meter\squared}) & Area IQR (\si{\kilo\meter\squared}) & Cells/CCS & Units/CCS & GADF \\
+\midrule
+P1 $\cdot$ Initiation & \num{11531} & \num{24.68} & \num{4234.2} & \num{2886.2}--\num{6887.7} & \num{24.67} & \num{2.76} & \num{0.7490} \\
+P2 $\cdot$ Dissipation & \num{11531} & \num{18.56} & \num{6145.7} & \num{3608.8}--\num{12228.8} & \num{43.66} & \num{3.50} & \num{0.7700} \\
+P3 $\cdot$ Occupancy & \num{108484} & \num{33.12} & \num{16709.0} & \num{7644.3}--\num{38147.3} & \num{92.23} & \num{5.10} & \num{0.8010} \\
+P4 $\cdot$ Max. precip. & \num{11531} & \num{52.45} & \num{19837.0} & \num{9749.4}--\num{44653.0} & \num{106.46} & \num{5.60} & \num{0.8022} \\
+P5 $\cdot$ Max. area & \num{11531} & \num{36.95} & \num{31953.0} & \num{17381.7}--\num{68928.1} & \num{149.52} & \num{6.97} & \num{0.8023} \\
+P6.1 $\cdot$ Mature phase & \num{32720} & \num{36.95} & \num{26383.6} & \num{13742.4}--\num{55000.3} & \num{123.47} & \num{6.11} & \num{0.8000} \\
+P6.2 $\cdot$ Long dur. & \num{21561} & \num{39.21} & \num{32511.4} & \num{14019.3}--\num{69019.2} & \num{141.72} & \num{6.50} & \num{0.7968} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% @para:P-RESU-01b
+Discretizing the normalized life cycle \eqref{eq:normalized_lifecycle} across all \num{11531} tracks (\num{108484} hourly steps) quantifies physical decoupling between extensive and intensive metrics as well as spatial differentiation of evolutionary stage (\cref{fig:a09}). Globally, the initial ($0 \le p < 1/3$, \num{37181} steps, \SI{34.27}{\percent}), mature ($1/3 \le p < 2/3$, P6.1, \num{32720} steps, \SI{30.16}{\percent}), and final ($2/3 \le p \le 1$, \num{38583} steps, \SI{35.57}{\percent}) stages show that cold cloud shield area $A_{T_b}$ (catalog attribute median: \num{12306.9} to \num{26897.1} to \SI{14492.0}{\kilo\meter\squared}, compared with the projected/clipped convex-hull median of \SI{26383.6}{\kilo\meter\squared} in \cref{tab:catalog_support} for P6.1), maximum volumetric rainfall (\num{1.63e8} to \num{4.24e8} to \SI{1.27e8}{\cubic\meter\per\hour}), and peak rainfall intensity $P_{\max}$ (\num{13.52}, \num{15.88}, and \SI{8.96}{\milli\meter\per\hour}) peak during the mature stage, whereas mean rainfall rate $P_{\text{mean}}$ peaks at initiation and declines monotonically (\num{2.58}, \num{2.37}, and \SI{1.84}{\milli\meter\per\hour}). Spatially, Support~II mean progress $\bar{p}$ across the \num{775} cells spans \num{0.4291} to \num{0.6292} (median \num{0.4873}; Moran's $I = \num{0.9651}$, $p = \num{0.001}$), exposing a coherent hydroclimatological zonation: the Eastern Andes ($\bar{p} = \num{0.4775}$; mean annual recurrence \num{340.91}~$\text{yr}^{-1}$) and Western Andes ($\bar{p} = \num{0.4782}$; \num{763.38}~$\text{yr}^{-1}$) host early and mature orographic initiation stages, Pacific--Choc\'o (\num{761.75}~$\text{yr}^{-1}$, $\bar{p} = \num{0.4914}$) and Caribbean--Lower Magdalena (\num{743.29}~$\text{yr}^{-1}$, $\bar{p} = \num{0.5062}$) balance convective transit, and the Maritime Sector concentrates advanced stages ($\bar{p} = \num{0.5502}$ in Support~II and \num{0.6024} in Support~I; \num{695.93}~$\text{yr}^{-1}$ with dominant final-stage occupancy).
+
+\subsection{Support I: centrography, multiscale clustering, and density partitions}
+
+% @para:P-RESU-02
+First-order analysis of geometric centroids in Support~I shows marked directional stability aligned with the Andean--Pacific axis (\cref{fig02_puntual}a, \cref{tab:point_pattern}, and \cref{fig:a01,fig:a02}). In P1, the mean center lies at $(4707.42,\,2304.33)~\text{km}$ with a standard distance of \SI{228.93}{\kilo\meter} and an SDE ellipse of semi-axes $257.31 \times \SI{196.50}{\kilo\meter}$ oriented at \ang{61.87} (anisotropy \num{0.236}). In P2, the mean center shifts to $(4676.17,\,2327.89)~\text{km}$ ($\theta = \ang{65.44}$), yielding a net initiation--dissipation drift vector of \SI{39.14}{\kilo\meter} toward the northwest. Across phases, spatial dispersion contracts progressively from $R_s = \SI{228.93}{\kilo\meter}$ in P1 to \SI{193.48}{\kilo\meter} in P5 and \SI{192.33}{\kilo\meter} in long-lived systems P6.2, where anisotropy reaches its maximum (\num{0.318}).
+
+% @para:P-RESU-03
+Second-order tests unanimously reject complete spatial randomness (CSR) across all seven phases (\cref{fig02_puntual}b--d and \cref{fig:a03,fig:a04}). The Clark--Evans nearest-neighbor ratio ranges from $R = \num{0.201}$ in hourly occupancy P3 ($z = \num{-495.40}$, $p_{\text{MC}} = \num{0.020}$) to $R = \num{0.670}$ at peak rainfall P4 ($z = \num{-66.41}$, $p_{\text{MC}} = \num{0.005}$), taking values of \num{0.640} at initiation P1, \num{0.389} in normalized mature phase P6.1 ($z = \num{-207.79}$, $p_{\text{MC}} = \num{0.005}$), and \num{0.478} in long-lived tracks P6.2 ($p_{\text{MC}} = \num{0.005}$). Inside formal domain $W$, empirical Besag curves $\hat{L}(r) - r$ remain above the upper Monte Carlo CSR envelope (99 simulations) from short radii up to at least \SI{80}{\kilo\meter} in P1 and beyond \SI{120}{\kilo\meter} in P4 and P5. Consistently, the DBSCAN $k$-distance elbow stabilizes within a narrow band of $\varepsilon = \num{11.43}$--\SI{12.42}{\kilo\meter}; at $\varepsilon = \SI{10.0}{\kilo\meter}$ and $\text{minPts} = 5$, DBSCAN extracts between \num{13} (P5) and \num{28} (P2) dense cores with only \SI{1.1}{\percent}--\SI{2.0}{\percent} noise (\num{22} clusters and \SI{1.1}{\percent} noise in P1; \num{25} clusters and \SI{1.2}{\percent} in P6.1). In marked multivariate clustering, peak silhouettes fall between \num{0.1469} and \num{0.2479} for Ward ($k=2$) and \num{0.1997}--\num{0.2287} for $K$-means ($k=2$--$5$), indicating continuous gradients rather than abrupt boundaries among convective regimes.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\textwidth]{fig02_patron_puntual_centro_ripley_dbscan.pdf}
+\caption{Spatial diagnostics in Support~I (geometric centroids): centrography, $1\sigma$ SDE ellipses, and net P1$\to$P2 drift (\textbf{a}); Besag $\hat{L}(r)-r$ against the Monte Carlo CSR envelope on $W$ (\textbf{b}); Clark--Evans ratio $R$ alongside the DBSCAN $k$-dist elbow $\varepsilon$ (\textbf{c}); and P1 sensitivity of cluster count vs. noise (\%) across $(\varepsilon, \text{minPts})$ (\textbf{d}).}
+\label{fig02_puntual}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{First-order, nearest-neighbor, and DBSCAN density metrics for geometric centroids (Support~I) in EPSG:9377.}
+\label{tab:point_pattern}
+\small
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Phase & $R_s$ (\si{\kilo\meter}) & SDE ($a \times b$, \si{\kilo\meter}) & Anis. & Hull (\si{\kilo\meter\squared}) & $R$ (C--E) & $p_{\text{MC}}$ & $\varepsilon_{\text{elbow}}$ (\si{\kilo\meter}) & Ward sil. \\
+\midrule
+P1 & \num{228.93} & $257.31 \times 196.50$ & \num{0.236} & \num{271186.3} & \num{0.640} & \num{0.005} & \num{12.42} & \num{0.2324} \\
+P2 & \num{228.71} & $257.86 \times 195.25$ & \num{0.243} & \num{270651.1} & \num{0.653} & \num{0.005} & \num{12.41} & \num{0.2479} \\
+P3 & \num{211.21} & $240.45 \times 177.22$ & \num{0.263} & \num{271656.7} & \num{0.201} & \num{0.020} & \num{11.43} & \num{0.1469} \\
+P4 & \num{207.72} & $235.84 \times 175.15$ & \num{0.257} & \num{268387.1} & \num{0.670} & \num{0.005} & \num{12.41} & \num{0.1846} \\
+P5 & \num{193.48} & $220.47 \times 162.07$ & \num{0.265} & \num{255836.2} & \num{0.632} & \num{0.005} & \num{11.43} & \num{0.1827} \\
+P6.1 & \num{201.25} & $231.22 \times 165.96$ & \num{0.282} & \num{268872.8} & \num{0.389} & \num{0.005} & \num{11.43} & \num{0.2466} \\
+P6.2 & \num{192.33} & $224.71 \times 153.24$ & \num{0.318} & \num{270233.9} & \num{0.478} & \num{0.005} & \num{12.40} & \num{0.2460} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{GLM comparison between point and cold cloud shield areal supports}
+
+% @para:P-RESU-04
+Parallel calibration of generalized linear models on the \num{775} cells yields systematic gains in linear fit and binary discrimination when replacing geometric centroids with CCS convex hulls (\cref{fig03_glm}a--b, \cref{tab:glm_comparative}, and \cref{fig:a05}). In Gaussian OLS regression on $\ln(C_i + 1)$, $R^2$ under CCS convex hulls exceeds point support in six of seven phases, rising from \num{0.5448}--\num{0.8125} (centroid) to \num{0.4991}--\num{0.8672} (CCS hull), with notable gains in P5 (\num{0.5448} to \num{0.8476}), P6.1 (\num{0.6161} to \num{0.8242}), and P6.2 (\num{0.6948} to \num{0.8672}). In binary logistic regression, discrimination for high recurrence ($\ge$ median) rises from $\text{AUC-ROC} = \num{0.8147}$--\num{0.9253} under centroids to \num{0.8420}--\num{0.9694} under CCS hulls; for extreme presence (events $\ge P_{90}$ in centroids vs. upper quartile $Q_{75}$ of extreme $P_{90}$ coverage in hulls), areal discrimination achieves AUC-ROC values from \num{0.9476} to \num{0.9923}, compared with \num{0.7323}--\num{0.9640} for centroids, while object-level classification ($\text{max\_pp} \ge \SI{10}{\milli\meter\per\hour}$) remains virtually identical across supports ($\text{AUC-ROC} = \num{0.6695}$--\num{0.8334} for hulls vs. \num{0.6625}--\num{0.8338} for centroids).
+
+% @para:P-RESU-05
+The most pronounced consequence of changing support emerges in the count mean--variance structure (\cref{fig03_glm}c--d and \cref{fig:a05}c--d). While Poisson Pearson dispersion on centroid counts spans $\hat{\phi} = \num{5.97}$ (P2) to \num{56.34} (P3), CCS convex-hull intersection counts jump by an order of magnitude to $\hat{\phi} = \num{41.83}$ (P1) and \num{680.08} (P3), reaching \num{274.35} in P6.1 and \num{194.09} in P6.2 (variance-to-mean ratio, VMR, from \num{73.14} to \num{2094.34}). Consequently, negative binomial regression (NB2) delivers massive AIC reductions over Poisson in Support~II ($\Delta\text{AIC}$ from \num{-27771.3} in P1 to \num{-498621.2} in P3; $\alpha = \num{0.0553}$--\num{0.1280} vs. \num{0.3934}--\num{0.8646} for centroids). Regarding zero inflation, the complete absence of empty cells (\SI{0.0}{\percent}) in raw hull counts renders unthresholded zero-inflated models invalid; however, when reformulated on discrete $P_{90}$ exceedances (\SI{50.1}{\percent}--\SI{51.4}{\percent} zeros) and $Q_{25}$ coverage exceedances (\SI{25.0}{\percent}--\SI{25.7}{\percent} zeros), ZINB unanimously achieves the lowest AIC (\num{3654.6}--\num{6433.6}) and highly significant positive Vuong statistics ($z = \num{9.52}$--\num{12.74}, compared with \num{-2.88}--\num{6.52} on extreme point counts).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\textwidth]{fig03_glm_puntual_vs_areal_comparacion.pdf}
+\caption{GLM comparison between Support~I (geometric centroids) and Support~II (CCS convex hull) across the \num{775} cells: Gaussian OLS $R^2$ (\textbf{a}); logistic AUC-ROC discrimination for median and $P_{90}$ targets (\textbf{b}); Poisson dispersion $\hat{\phi}$ on a log scale (\textbf{c}); and Vuong $z$-statistic comparing ZINB against NB (\textbf{d}).}
+\label{fig03_glm}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Comparative performance of five GLM families between Support~I (geometric centroid, Cen.) and Support~II (CCS convex hull, Hull) across \num{775} cells ($20 \times 20~\text{km}$).}
+\label{tab:glm_comparative}
+\scriptsize
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{OLS $R^2$} & \multicolumn{2}{c}{Logit AUC ($P_{90}$)} & \multicolumn{2}{c}{Poisson $\hat{\phi}$} & \multicolumn{2}{c}{NB2 $\alpha$} & \multicolumn{2}{c}{Vuong $z$ (ZINB vs. NB)} \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-5} \cmidrule(lr){6-7} \cmidrule(lr){8-9} \cmidrule(l){10-11}
+Phase & Cen. & Hull & Cen. & Hull & Cen. & Hull & Cen. & Hull & Cen. ($P_{90}$) & Hull ($P_{90}$ exc.) \\
+\midrule
+P1 & \num{0.6084} & \num{0.4991} & \num{0.7323} & \num{0.9606} & \num{6.44} & \num{41.83} & \num{0.4871} & \num{0.1280} & \num{-2.88} & \num{12.14} \\
+P2 & \num{0.6865} & \num{0.7831} & \num{0.8358} & \num{0.9476} & \num{5.97} & \num{44.40} & \num{0.3934} & \num{0.0775} & \num{0.31} & \num{12.74} \\
+P3 & \num{0.8125} & \num{0.8180} & \num{0.9640} & \num{0.9698} & \num{56.34} & \num{680.08} & \num{0.7573} & \num{0.0713} & \num{2.66} & \num{11.12} \\
+P4 & \num{0.5726} & \num{0.7992} & \num{0.8830} & \num{0.9883} & \num{7.47} & \num{78.60} & \num{0.5341} & \num{0.0661} & \num{1.09} & \num{11.17} \\
+P5 & \num{0.5448} & \num{0.8476} & \num{0.8841} & \num{0.9923} & \num{9.15} & \num{86.76} & \num{0.7858} & \num{0.0553} & \num{0.42} & \num{9.52} \\
+P6.1 & \num{0.6161} & \num{0.8242} & \num{0.9180} & \num{0.9693} & \num{24.81} & \num{274.35} & \num{0.8646} & \num{0.0721} & \num{2.16} & \num{12.17} \\
+P6.2 & \num{0.6948} & \num{0.8672} & \num{0.9043} & \num{0.9913} & \num{13.65} & \num{194.09} & \num{0.6049} & \num{0.0841} & \num{6.52} & \num{10.14} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Support II: areal autocorrelation, local heterogeneity, and spatial dependence}
+
+% @para:P-RESU-06
+In exploratory analysis of equivalent CCS coverage $C_i$, Fisher--Jenks choropleths achieve high variance fit ($\text{GADF} = \num{0.7490}$ in P1 up to \num{0.8023} in P5; \cref{fig04_exploratorio}a, \cref{tab:areal_heterogeneity}, and \cref{fig:a06}). Global spatial autocorrelation quantified via Moran's $I$ (Queen contiguity over \num{775} cells) exceeds \num{0.93} in every phase, climbing from $I = \num{0.9327}$ in P1 to \num{0.9678} in P6.1 and \num{0.9750} in long-lived systems P6.2 (permutation $p = \num{0.001}$). Distance-band correlograms (\SI{50}{\kilo\meter} steps) show strong positive autocorrelation out to lags of \num{200}--\SI{250}{\kilo\meter} and negative inversion at continental scale (\num{350}--\SI{450}{\kilo\meter}; \cref{fig04_exploratorio}b). After Benjamini--Hochberg FDR control, LISA maps delineate between \num{170} (P1) and \num{288} (P5) High--High (HH) hotspot cells across Pacific--Choc\'o, Antioquia, and the Caribbean coast, plus \num{111}--\num{137} Low--Low (LL) cells over the southeastern Amazon and Orinoco margins, with zero significant HL/LH spatial outliers (\cref{fig04_exploratorio}c).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\textwidth]{fig04_coropletas_moran_lisa_fdr.pdf}
+\caption{Exploratory spatial analysis in Support~II (CCS convex hull): choropleth of equivalent coverage $C_i$ in P5 (\textbf{a}); Moran's $I$ spatial correlogram in \SI{50}{\kilo\meter} distance bands (\textbf{b}); and local LISA clusters in P5 after Benjamini--Hochberg FDR correction (\textbf{c}).}
+\label{fig04_exploratorio}
+\end{figure}
+
+% @para:P-RESU-07
+Under global OLS regression on $\text{log\_cov}_i$, explained variance remains moderate ($R^2 = \num{0.3815}$ in P1 to \num{0.6496} in P6.1) while residuals retain extreme autocorrelation ($I_{\text{OLS}} = \num{0.8746}$--\num{0.9563}; \cref{tab:areal_heterogeneity} and \cref{fig:a07}). Robust Anselin Lagrange multiplier tests reject the static specification across all seven phases, routing toward combined dependence (\texttt{BOTH\_RLM} in P1, P5, and P6.1), spatial lag (\texttt{RLM\_LAG} in P2, P3, and P4), and spatial error (\texttt{RLM\_ERR} in P6.2). In parallel, the spatial Chow test confirms highly significant parameter shifts across macro-regions (statistics from \num{1708.08} in P1 to \num{6948.74} in P6.2; \num{2903.74} in P6.1), lowering residual $I$ only to \num{0.6256}--\num{0.7354}. Hierarchical multilevel decomposition by territorial unit shows that between \SI{69.86}{\percent} ($\text{ICC}_0 = \num{0.6986}$ in P1) and \SI{85.97}{\percent} ($\num{0.8597}$ in P6.2) of total variance resides between macro-units, with conditional covariates retaining $\text{ICC}_{\text{cond}} = \num{0.6321}$--\num{0.8032}.
+
+% @para:P-RESU-08
+Locally weighted calibration absorbs most of the non-stationary spatial heterogeneity (\cref{fig05_heterogeneidad,fig:a07}d). Adaptive GWR ($k = \num{36}$--\num{38} neighbors) lifts adjusted $R^2$ from \num{0.3815}--\num{0.6496} (OLS) to \num{0.9701} in P1 and \num{0.9933} in P6.2 (\num{0.9897} in P6.1), accompanied by large $\text{AIC}_c$ reductions (\num{-1318.68} to \num{-1930.78}) and lower residual autocorrelation ($I = \num{0.2544}$--\num{0.3777}; \cref{fig05_heterogeneidad}a--b). Local $R^2$ exceeds \num{0.90} across nearly the entire Pacific and Andean valley corridors, dipping along coastal--mountain transition belts (\cref{fig05_heterogeneidad}c). Multiscale MGWR ($R^2_{\text{adj}} = \num{0.8585}$--\num{0.9609}) identifies strongly local optimal bandwidths ($k = 46$--$47$ of \num{775} cells, roughly \SI{6}{\percent} of the domain) for the intercept, coastal distance, convective duration, and CCS area (\cref{fig05_heterogeneidad}d), while retaining higher residual $I$ (\num{0.5167}--\num{0.7698}) than uniform bisquare GWR.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\textwidth]{fig05_heterogeneidad_regimenes_gwr_mgwr.pdf}
+\caption{Areal spatial heterogeneity on $\text{log\_cov}$: gain in $R^2 / R^2_{\text{adj}}$ across OLS, MGWR, and GWR (\textbf{a}); residual Moran's $I$ reduction (\textbf{b}); local $R^2$ surface of adaptive GWR in P5 (\textbf{c}); and optimal adaptive MGWR bandwidths ($k$ neighbors) per covariate (\textbf{d}).}
+\label{fig05_heterogeneidad}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Global Moran's $I$, LISA (Benjamini--Hochberg FDR), spatial regimes, and GWR/MGWR performance in Support~II across \num{775} cells.}
+\label{tab:areal_heterogeneity}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+Phase & $I_{\text{Queen}}$ & HH & LL & OLS $R^2$ & $I_{\text{OLS}}$ & Chow & $\text{ICC}_0$ & GWR $R^2_{\text{adj}}$ & $I_{\text{GWR}}$ & MGWR $R^2_{\text{adj}}$ \\
+\midrule
+P1 & \num{0.9327} & \num{170} & \num{119} & \num{0.3815} & \num{0.8918} & \num{1708.08} & \num{0.6986} & \num{0.9701} & \num{0.3384} & \num{0.9574} \\
+P2 & \num{0.9652} & \num{230} & \num{137} & \num{0.6042} & \num{0.9280} & \num{4005.00} & \num{0.8191} & \num{0.9840} & \num{0.2722} & \num{0.9609} \\
+P3 & \num{0.9675} & \num{264} & \num{127} & \num{0.6053} & \num{0.9127} & \num{2273.08} & \num{0.8133} & \num{0.9888} & \num{0.3777} & \num{0.8766} \\
+P4 & \num{0.9602} & \num{284} & \num{124} & \num{0.6011} & \num{0.8746} & \num{2442.87} & \num{0.7728} & \num{0.9831} & \num{0.2928} & \num{0.8867} \\
+P5 & \num{0.9593} & \num{288} & \num{123} & \num{0.6092} & \num{0.8812} & \num{3075.91} & \num{0.7734} & \num{0.9887} & \num{0.2544} & \num{0.9534} \\
+P6.1 & \num{0.9678} & \num{269} & \num{124} & \num{0.6496} & \num{0.8846} & \num{2903.74} & \num{0.8075} & \num{0.9897} & \num{0.3733} & \num{0.8818} \\
+P6.2 & \num{0.9750} & \num{270} & \num{111} & \num{0.5860} & \num{0.9563} & \num{6948.74} & \num{0.8597} & \num{0.9933} & \num{0.3563} & \num{0.8585} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% @para:P-RESU-09
+Within the eight-model spatial autoregressive taxonomy (\cref{fig06_dependencia}a--b, \cref{tab:dependence_sar_car}, and \cref{fig:a08}), adding the endogenous spatial lag ($\rho\mathbf{W}\mathbf{y}$) transforms fit relative to OLS and SLX. Whereas OLS posts positive AIC values between \num{603.82} (P4) and \num{1107.24} (P6.2), SAR attains $\rho = \num{0.9982}$--\num{0.9994} with AIC reductions exceeding \num{2400} units (\num{-1571.51} to \num{-2253.70}). Adding spatially lagged exogenous covariates ($\mathbf{W}\mathbf{X}\boldsymbol{\theta}$), the Spatial Durbin Model (SDM) sustains $\rho = \num{0.9984}$--\num{0.9995}, reaches AIC values from \num{-1907.34} (P1) to \num{-2462.71} (P3; \num{-2393.23} in P6.1), and lowers residual autocorrelation to $I_{\text{SDM}} = \num{0.2695}$--\num{0.3269}. Although GNS posts the lowest raw numerical AIC (\num{-2197.55} to \num{-2731.32}), collinearity across $\mathbf{W}\mathbf{y}$, $\mathbf{W}\mathbf{X}$, and $\mathbf{W}\mathbf{u}$ weakens parameter identification, establishing SDM as the identified spatial reference. \textcite{LeSage2014} impact decomposition of SDM shows that indirect (spillover) effects dominate direct local effects: for instance, the maritime indicator exhibits a direct effect of \num{-0.0763} versus an indirect effect of \num{-4.8594} in P1 (\num{-0.0798} direct vs. \num{-6.8529} indirect in P5), whereas CCS area (\texttt{log\_area\_tb}) in P1 displays a direct effect of \num{-0.3033} offset by a positive spillover of \num{1.5762} (total impact \num{1.2730}).
+
+% @para:P-RESU-10
+Finally, conditional autoregressive (CAR) specifications corroborate that residual areal variance exhibits a nearly deterministic spatial structure (\cref{fig06_dependencia}c--d and \cref{fig:a08}a--d). Compared with the Gaussian IID baseline ($\text{AIC} = \num{605.82}$--\num{1109.24}), proper CAR lowers AIC to \num{-921.37}--\num{-1298.63} while hitting its upper numerical bound $\rho_{\text{CAR}} = \num{0.980}$ in all seven phases. In turn, the Leroux model converges to $\lambda_{\text{L}} = \num{0.9970}$--\num{1.0000} ($\text{AIC} = \num{-1138.85}$ to \num{-1558.52}), and BYM attributes \SI{100.0}{\percent} of latent variance to the structured spatial component ($\sigma^2_v \approx \num{0.0}$), placing intrinsic ICAR as the best identified AIC model in this family (\num{-1176.78} in P1 to \num{-1598.17} in P2 and \num{-1480.02} in P6.1; residual $I_{\text{ICAR}} = \num{0.1503}$--\num{0.3108}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\textwidth]{fig06_dependencia_sar_car_impactos.pdf}
+\caption{Spatial dependence in Support~II: eight-model autoregressive taxonomy OLS$\to$SDM$\to$GNS (\textbf{a}); LeSage--Pace direct and indirect SDM impacts for P1 and P5 (\textbf{b}); AIC comparison across IID, proper CAR, Leroux, and ICAR random fields (\textbf{c}); and reduction in residual Moran's $I$ (\textbf{d}).}
+\label{fig06_dependencia}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Comparison of spatial autoregressive (SAR, SDM, and GNS) and conditional autoregressive (proper CAR, ICAR, Leroux, and BYM) models on \texttt{log\_cov} across \num{775} cells.}
+\label{tab:dependence_sar_car}
+\scriptsize
+\setlength{\tabcolsep}{2.8pt}
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+Phase & $\text{AIC}_{\text{OLS}}$ & $\text{AIC}_{\text{SAR}}$ & $\rho_{\text{SDM}}$ & $\text{AIC}_{\text{SDM}}$ & $I_{\text{SDM}}$ & $\text{AIC}_{\text{GNS}}$ & $\text{AIC}_{\text{CAR}}$ & $\text{AIC}_{\text{ICAR}}$ & $\lambda_{\text{Ler}}$ & BYM (\%) \\
+\midrule
+P1 & \num{840.31} & \num{-1571.51} & \num{0.9988} & \num{-1907.34} & \num{0.3269} & \num{-2197.55} & \num{-921.37} & \num{-1176.78} & \num{1.0000} & \num{100.0} \\
+P2 & \num{690.24} & \num{-2044.00} & \num{0.9984} & \num{-2203.77} & \num{0.2695} & \num{-2478.19} & \num{-1298.63} & \num{-1598.17} & \num{1.0000} & \num{100.0} \\
+P3 & \num{723.61} & \num{-2221.95} & \num{0.9991} & \num{-2462.71} & \num{0.3061} & \num{-2731.32} & \num{-1216.71} & \num{-1546.08} & \num{1.0000} & \num{100.0} \\
+P4 & \num{603.82} & \num{-2134.43} & \num{0.9988} & \num{-2264.88} & \num{0.3216} & \num{-2568.05} & \num{-1193.85} & \num{-1485.88} & \num{0.9998} & \num{100.0} \\
+P5 & \num{638.20} & \num{-2069.32} & \num{0.9987} & \num{-2143.57} & \num{0.2880} & \num{-2382.24} & \num{-1183.56} & \num{-1451.47} & \num{0.9970} & \num{100.0} \\
+P6.1 & \num{671.83} & \num{-2238.17} & \num{0.9992} & \num{-2393.23} & \num{0.3196} & \num{-2662.79} & \num{-1168.93} & \num{-1480.02} & \num{1.0000} & \num{100.0} \\
+P6.2 & \num{1107.24} & \num{-2253.70} & \num{0.9995} & \num{-2451.58} & \num{0.2854} & \num{-2690.96} & \num{-1144.69} & \num{-1557.08} & \num{1.0000} & \num{100.0} \\
+\bottomrule
+\end{tabular}
+\end{table}

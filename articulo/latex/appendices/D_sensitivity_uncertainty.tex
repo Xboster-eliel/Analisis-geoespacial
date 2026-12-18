@@ -1,0 +1,26 @@
+\section{Sensitivity analysis, spatial weight matrices, and uncertainty}
+\label{appendix:sensitivity}
+
+To verify that spatial autocorrelation in Support~II is not an artifact of the neighborhood specification, \cref{tab:appendix_weights} compares global Moran's $I$ across six row-standardized $\mathbf{W}$ matrices over the \num{775} cells in three representative convective phases. Every scheme achieves extreme significance ($p = \num{0.001}$ over \num{999} permutations), ranging from $I = \num{0.8339}$ (fixed distance band in P1) to $I = \num{0.9855}$ (Rook and triangular kernel in P6.2). Similarly, the \textcite{Benjamini1995} false discovery rate (FDR) correction prunes between \SI{7.4}{\percent} (P5, \num{311} down to \num{288} cells) and \SI{19.0}{\percent} (P2, \num{284} down to \num{230} cells) of marginal High--High cells relative to unadjusted tests (\num{200} to \num{170} in P1; \num{304} to \num{270} in P6.2).
+
+\begin{table}[H]
+\centering
+\caption{Sensitivity of global Moran's $I$ in Support~II across six spatial weight matrix $\mathbf{W}$ specifications over \num{775} cells ($p = \num{0.001}$ in all cases).}
+\label{tab:appendix_weights}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Spatial weights scheme $\mathbf{W}$ & P1 (Init.) & P5 (Max. area) & P6.2 (Long dur.) \\
+\midrule
+Queen contiguity (edges + vertices) & \num{0.9327} & \num{0.9593} & \num{0.9750} \\
+Rook contiguity (shared edges) & \num{0.9540} & \num{0.9767} & \num{0.9855} \\
+$k$-NN neighbors ($k = 4$) & \num{0.9491} & \num{0.9661} & \num{0.9796} \\
+$k$-NN neighbors ($k = 8$) & \num{0.9285} & \num{0.9474} & \num{0.9689} \\
+Fixed distance band & \num{0.8339} & \num{0.8945} & \num{0.9310} \\
+Triangular kernel ($k = 8$) & \num{0.9697} & \num{0.9758} & \num{0.9855} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+From a parameter-stability standpoint, two numerical behaviors merit explicit documentation. First, in the eight-model SAR taxonomy (\cref{tab:dependence_sar_car}), AIC improvements of spatial-lag and spatial-error specifications (SDM, SDEM, SAC, and GNS) over OLS exceed \num{2400} units across all seven phases; however, because the triple neighborhood operator in GNS exhibits collinearity and weak identification, spillover interpretation relies strictly on SDM. Second, within Gaussian Markov random fields, proper CAR saturates at its upper numerical bound ($\rho_{\text{CAR}} = \num{0.980}$) across all seven phases while the Leroux mixing parameter approaches $\lambda_{\text{L}} = \num{0.9970}$--\num{1.0000}, validating intrinsic ICAR and BYM as consistent formulations.

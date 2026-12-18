@@ -1,0 +1,38 @@
+\section{Extended visual evidence in Support~II (exploration, heterogeneity, and areal dependence)}
+\label{appendix:areal_evidence}
+
+\Cref{fig:a06,fig:a07,fig:a08} document the complete analytical pipeline on equivalent CCS convex-hull coverage (Support~II). In the exploratory stage (\cref{fig:a06}), benchmarking seven choropleth classifiers validates Fisher--Jenks breaks, the Queen weights matrix $\mathbf{W}$ encodes adjacency among the \num{24} macro-units, \num{999} Monte Carlo permutations cleanly separate observed Moran's $I$ ($I \ge \num{0.9327}$) from the null distribution under $H_0$, and FDR-adjusted LISA counts exhibit growing hotspot stability across $25$--\SI{150}{\kilo\meter} distance bands.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\textwidth]{figA06_soporte2_coropletas_pesos_moran_lisa.pdf}
+\caption{Extended exploratory evidence in Support~II: goodness of variance fit (GADF) across choropleth classifiers (\textbf{a}); Queen spatial weights matrix $\mathbf{W}$ across the \num{24} GADM~4.1 macro-units (\textbf{b}); Monte Carlo permutation test for Moran's $I$ in P1 and P6.2 (\textbf{c}); and sensitivity of FDR-adjusted LISA HH/LL counts to distance band (\textbf{d}).}
+\label{fig:a06}
+\end{figure}
+
+Regarding non-stationary spatial heterogeneity (\cref{fig:a07}), Anselin diagnostics rule out global specifications; the stratified scatter reveals Simpson's paradox between the negative global slope on coastal distance and positive regional slopes across Caribbean--Lower Magdalena; multilevel random intercepts order units coherently from Cesar, Bol\'ivar, Choc\'o, and Pacific Ocean to the Eastern Andes; and adaptive GWR $\text{AIC}_c$ optimization identifies a stable minimum at $k = 36$ neighbors.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\textwidth]{figA07_soporte2_regimenes_multinivel_gwr.pdf}
+\caption{Spatial heterogeneity diagnostics in Support~II (P1, P5, and P6.2): Anselin LM and robust RLM statistics (\textbf{a}); Simpson's paradox and physiographic Chow regimes on $\text{log\_cov}$ (\textbf{b}); multilevel random intercepts across GADM~4.1 macro-units (\textbf{c}); and adaptive GWR bandwidth optimization curve $\text{AIC}_c(k)$ (\textbf{d}).}
+\label{fig:a07}
+\end{figure}
+
+Within the autoregressive family (\cref{fig:a08}), matrix inspection contrasts the sparse local precision structure of CAR (\SI{20.8}{\percent} nonzero entries) against the dense SAR multiplier (\SI{100.0}{\percent}); Leroux profile log-likelihood curves confirm convergence toward the intrinsic boundary $\lambda_{\text{L}} \to 1$; residual boxplots demonstrate the collapse of inter-regional spread when incorporating the structured BYM component ($\varphi_{\text{struct}} = \SI{100.0}{\percent}$); and the latent field $u_i$ vividly reproduces the Pacific--Choc\'o--Caribbean corridor against southeastern lowlands.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\textwidth]{figA08_soporte2_sar_car_campo_latente.pdf}
+\caption{Structural autoregressive and conditional evidence in Support~II: sparse CAR precision matrix vs. dense SAR multiplier (\textbf{a}); Leroux CAR log-likelihood profile converging to intrinsic ICAR (\textbf{b}); collapse of residual range by macro-region between IID and BYM (\textbf{c}); and spatial map of the structured BYM/ICAR latent field $u_i$ in P5 (\textbf{d}).}
+\label{fig:a08}
+\end{figure}
+
+Finally, \cref{fig:a09} synthesizes spatial and physical diagnostics of the normalized life cycle ($p_{j,i} \in [0, 1]$) across all \num{11531} tracks (\num{108484} hourly steps). The map of mean progress $\bar{p}$ in Support~II displays strong global autocorrelation ($I = \num{0.9651}$, $p = \num{0.001}$), separating early stages over Andean foothills from advanced stages toward the Caribbean coast and maritime sector; grouped bars confirm dominant mature-stage ($1/3 \le p < 2/3$; P6.1) intersections on land and higher final-stage shares over the ocean; normalized median trajectories document physical decoupling between extensive metrics (peaking in maturity) and mean rainfall rate (peaking at initiation); and Support~I vs. Support~II comparison shows that geometric centroids overstate progression toward terminal stages over the ocean relative to full CCS convex hulls.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\textwidth]{figA09_ciclo_vida_normalizado.pdf}
+\caption{Normalized life cycle ($p_{j,i} \in [0, 1]$) under dual spatial support (2001--2020): mean progress $\bar{p}$ across the \num{775} cells in Support~II (\textbf{a}); mean annual CCS intersection recurrence by phase and macro-region (\textbf{b}); physical decoupling between extensive ($A_{T_b}$, max. volume) and intensive ($P_{\max}$, $P_{\text{mean}}$) metrics normalized to the initial phase (\textbf{c}); and comparison of $\bar{p}$ between Support~I (geometric centroids) and Support~II (CCS convex hulls) by macro-region (\textbf{d}).}
+\label{fig:a09}
+\end{figure}

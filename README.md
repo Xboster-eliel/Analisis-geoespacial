@@ -9,6 +9,9 @@
   <a href="https://xboster-eliel.github.io/Analisis-geoespacial/">
     <img src="https://img.shields.io/badge/Libro_Jupyter_Book-33_P%C3%A1ginas-1E3A8A?style=for-the-badge&logo=jupyter&logoColor=white" alt="Libro Interpretativo en GitHub Pages" />
   </a>
+  <a href="https://xboster-eliel.github.io/Analisis-geoespacial/articulo/">
+    <img src="https://img.shields.io/badge/Article_(EN)-Read_Online-DC2626?style=for-the-badge&logo=latex&logoColor=white" alt="Article (EN) — Read Online" />
+  </a>
   <a href="presentacion_cientifica/Presentacion_Cientifica_MCS_Colombia_2001_2020.pdf">
     <img src="https://img.shields.io/badge/Presentaci%C3%B3n_PDF-55_L%C3%A1minas-0F766E?style=for-the-badge&logo=adobeacrobatreader&logoColor=white" alt="Presentación Científica en PDF" />
   </a>
@@ -22,14 +25,15 @@
 
 # Análisis geoespacial de sistemas convectivos de mesoescala en Colombia (2001–2020)
 
-- **Título del artículo base en curso:** *Evaluación comparativa de sistemas convectivos de mesoescala en Colombia (2001–2020) bajo soportes espaciales combinados* ([ficha y alcance editorial](book/programa_editorial/01_articulo_base_actual.md), estructurado para *Atmospheric Research*).
-- **Autor:** Eliel de Jesús Segura Pérez — M.Sc. (c), Universidad Nacional de Colombia.
+- **Título del artículo base (EN, Q1):** *Dual Spatial-Support Modeling of Mesoscale Convective Systems in Colombia Using Point and Areal Frameworks* — **Eliel De Jesus Segura Perez** (*Universidad Nacional de Colombia*), preparado para *Atmospheric Research* (Elsevier). **[Leer en línea (`/articulo/`)](https://xboster-eliel.github.io/Analisis-geoespacial/articulo/)** · [Ficha editorial](book/programa_editorial/01_articulo_base_actual.md).
+- **Autor:** Eliel De Jesus Segura Perez — M.Sc. (c), Universidad Nacional de Colombia.
 - **Curso:** Análisis Geoespacial (`#/10–#/24`).
 - **Profesor:** Edier Vicente Aristizábal Giraldo.
 - **Institución:** Universidad Nacional de Colombia.
 - **Publicación en línea (GitHub Pages, rama `gh-pages`):**
   - **Libro interpretativo (Jupyter Book 2 / MyST):** [https://xboster-eliel.github.io/Analisis-geoespacial/](https://xboster-eliel.github.io/Analisis-geoespacial/)
   - **Dashboard operativo interactivo (28 módulos):** [https://xboster-eliel.github.io/Analisis-geoespacial/dashboard/](https://xboster-eliel.github.io/Analisis-geoespacial/dashboard/)
+  - **Artículo científico en inglés (lector PDF + Highlights + galería):** [https://xboster-eliel.github.io/Analisis-geoespacial/articulo/](https://xboster-eliel.github.io/Analisis-geoespacial/articulo/)
 
 ---
 
@@ -64,6 +68,14 @@
   </a>
   <br />
   <sub><em>Vista operativa del <a href="https://xboster-eliel.github.io/Analisis-geoespacial/dashboard/">Dashboard en vivo</a>: diagrama conjunto, elipses SDE sobre imagen satelital en <code>EPSG:9377</code>, selectores paramétricos <code>P1</code>–<code>P6.2</code> y tablas con interpretación por fila.</em></sub>
+</p>
+
+<p align="center">
+  <a href="https://xboster-eliel.github.io/Analisis-geoespacial/articulo/">
+    <img src="docs/assets/articulo_preview.png" alt="Vista previa del artículo científico Q1 en inglés (Atmospheric Research, Elsevier)" width="96%" />
+  </a>
+  <br />
+  <sub><em>Manuscrito científico en inglés (<a href="https://xboster-eliel.github.io/Analisis-geoespacial/articulo/"><strong>Abrir lector web</strong></a> · <a href="articulo/manuscript_mcs_colombia_en.pdf">Descargar PDF</a> · <a href="articulo/latex/">Fuente LaTeX</a>): <strong>Eliel De Jesus Segura Perez</strong> (Universidad Nacional de Colombia), estructurado para <em>Atmospheric Research</em> (Elsevier, Q1) con 16 figuras a 300 dpi, Highlights y 7 anexos.</em></sub>
 </p>
 
 ---
@@ -133,6 +145,7 @@ Al cierre de la etapa analítica, la evidencia del proyecto se encuentra verific
 
 | Ruta | Contenido |
 | :--- | :--- |
+| [articulo/](articulo/) | Manuscrito Q1 en inglés (`manuscript_mcs_colombia_en.pdf`), fuente LaTeX limpia (`latex/`), 16 figuras (`figures/`), `metadata.json` y lector web (`web/index.html` publicado en `/articulo/`). |
 | [book/](book/) | Libro **Jupyter Book 2 / MyST** (`33` documentos, `22` notebooks ejecutados en `cap01`–`cap04`, programa editorial y bibliografía `references_book.bib`). |
 | [dashboard/](dashboard/) | Backend en **Rust / Axum** (`server/`, modo vivo `:3200` y exportador `--export-static`), frontend **React + TypeScript** (`web/`), pipelines Python (`scripts/`) y JSON verificados (`data/`). |
 | [presentacion_cientifica/](presentacion_cientifica/) | Paquete completo de sustentación: [PPTX editable (55 láminas)](presentacion_cientifica/Presentacion_Cientifica_MCS_Colombia_2001_2020.pptx), [PDF nativo](presentacion_cientifica/Presentacion_Cientifica_MCS_Colombia_2001_2020.pdf), [Guion completo](presentacion_cientifica/Guion_Completo_Exposicion.md), `38` figuras PNG+PDF (`figuras/`), `20` CSV + Excel (`tablas/`), `bibliografia/` APA 7, [Matriz de trazabilidad](presentacion_cientifica/Matriz_Trazabilidad_Dashboard_PPTX.xlsx) e [Informe de auditoría](presentacion_cientifica/Informe_Auditoria_Tecnica_Cientifica.md). |
@@ -177,9 +190,10 @@ cargo build --release
 .\target\release\mcs-dashboard-server.exe
 ```
 
-5. Compilar el sitio unificado para GitHub Pages (Libro MyST + Dashboard estático en `_build/gh-pages-site/`):
+5. Sincronizar el artículo Q1 en inglés desde Redalic y compilar el sitio unificado para GitHub Pages (Libro MyST + Dashboard estático + `/articulo/` en `_build/gh-pages-site/`):
 
 ```powershell
+python scripts\sync_article_snapshot.py
 python scripts\build_gh_pages_site.py
 python scripts\build_gh_pages_site.py --serve 8765
 ```

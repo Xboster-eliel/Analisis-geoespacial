@@ -1,0 +1,38 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{mcs_dual_en}
+\usepackage[backend=biber,style=apa,sorting=nyt]{biblatex}
+\graphicspath{{figures/}}
+\addbibresource{references.bib}
+
+\begin{document}
+% @para:FM-01
+\title{Dual Spatial-Support Modeling of Mesoscale Convective Systems in Colombia Using Point and Areal Frameworks}
+
+% @para:FM-02
+\author{Eliel De Jesus Segura Perez \\
+\small\textit{Universidad Nacional de Colombia} \\
+\small\textit{Manuscript prepared for Atmospheric Research (Elsevier)}}
+\date{December 2026}
+\maketitle
+
+\input{sections/00_abstract}
+\input{sections/01_introduction}
+\input{sections/02_methods}
+\input{sections/03_results}
+\input{sections/04_discussion}
+\input{sections/05_conclusions}
+
+\printbibliography[title={References}]
+
+\clearpage
+\appendix
+\renewcommand{\thesection}{Appendix~\Alph{section}}
+\input{appendices/A_data_procedures}
+\input{appendices/B_equations_and_assumptions}
+\input{appendices/C_supplementary_results}
+\input{appendices/D_sensitivity_uncertainty}
+\input{appendices/E_point_support_evidence}
+\input{appendices/F_dual_glm_evidence}
+\input{appendices/G_areal_support_evidence}
+
+\end{document}

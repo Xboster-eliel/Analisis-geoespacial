@@ -1,0 +1,11 @@
+\section{Extended visual evidence for dual-support GLMs}
+\label{appendix:glm_evidence}
+
+\Cref{fig:a05} consolidates detailed diagnostics for all five GLM families calibrated in parallel on the \num{775} $20 \times 20~\text{km}$ cells comparing geometric centroids (Support~I) against CCS convex hulls (Support~II). The quantile--quantile (Q--Q) plot verifies approximate stability of Gaussian residuals under log transformation; ROC curves illustrate the jump in extreme-event discrimination ($P_{90}$/$Q_{75}$); mean--variance deciles expose the breakdown of Poisson equidispersion against quadratic negative binomial (NB2) scaling; and exceedance frequency bars confirm the superiority of ZINB over NB2 and Poisson in reproducing both structural zeros and the extreme tail.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\textwidth]{figA05_glm_dual_diagnosticos_completos.pdf}
+\caption{Detailed diagnostics of the five GLM families under dual spatial support (P1 and P5): Gaussian OLS residual Q--Q plot (\textbf{a}); binary classification ROC curves for extreme presence (\textbf{b}); empirical mean--variance scaling vs. Poisson and NB2 on a log scale (\textbf{c}); and discrete $P_{90}$ exceedance frequency fit under CCS convex hulls (\textbf{d}).}
+\label{fig:a05}
+\end{figure}

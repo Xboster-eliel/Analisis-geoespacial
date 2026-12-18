@@ -3,6 +3,7 @@ import {
   BookMarked,
   BookOpen,
   FileDown,
+  FileText,
   Menu,
   Monitor,
   Moon,
@@ -309,6 +310,21 @@ export function TopNav({
           >
             <BookMarked size={15} aria-hidden="true" />
             <span>Libro</span>
+          </a>
+
+          <a
+            className="btn"
+            href={
+              IS_STATIC_MODE
+                ? "../articulo/"
+                : "https://xboster-eliel.github.io/Analisis-geoespacial/articulo/"
+            }
+            target={IS_STATIC_MODE ? "_self" : "_blank"}
+            rel={IS_STATIC_MODE ? undefined : "noopener noreferrer"}
+            title="Leer el artículo científico Q1 en inglés (Atmospheric Research)"
+          >
+            <FileText size={15} aria-hidden="true" />
+            <span>Artículo</span>
           </a>
 
           <a
