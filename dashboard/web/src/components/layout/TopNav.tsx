@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import {
+  BookMarked,
   BookOpen,
   FileDown,
   Menu,
@@ -8,6 +9,7 @@ import {
   Sun,
   X,
 } from "lucide-react";
+import { IS_STATIC_MODE, resolveAssetUrl } from "../../api/client";
 import { CHAPTER_NAV_ITEMS, DATASET_OPTIONS } from "../../content/chaptersCopy";
 import type { ChapterId, DatasetId } from "../../types/api";
 
@@ -300,7 +302,18 @@ export function TopNav({
 
           <a
             className="btn"
-            href="/reports/libro_patrones_puntos_mcs_parte_01.pdf"
+            href={IS_STATIC_MODE ? "../" : "https://xboster-eliel.github.io/Analisis-geoespacial/"}
+            target={IS_STATIC_MODE ? "_self" : "_blank"}
+            rel={IS_STATIC_MODE ? undefined : "noopener noreferrer"}
+            title="Ir al Libro interpretativo en Jupyter Book"
+          >
+            <BookMarked size={15} aria-hidden="true" />
+            <span>Libro</span>
+          </a>
+
+          <a
+            className="btn"
+            href={resolveAssetUrl("/reports/libro_patrones_puntos_mcs_parte_01.pdf")}
             target="_blank"
             rel="noopener noreferrer"
           >

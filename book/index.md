@@ -17,9 +17,13 @@ site:
 ```
 ::::
 
+:::{tip} Suite interactiva en vivo
+Explora los **28 módulos analíticos interactivos**, mapas satelitales, selectores `P1`–`P6.2`, tablas exportables en CSV y simuladores metodológicos directamente en el navegador: **[Abrir Dashboard Interactivo en Vivo](https://xboster-eliel.github.io/Analisis-geoespacial/dashboard/)**.
+:::
+
 ## Acerca de esta obra
 
-Esta obra reúne el **análisis interpretativo completo** del análisis espacial combinado por soportes espaciales aplicado a los sistemas convectivos de mesoescala (*Mesoscale Convective Systems*, MCS) registrados sobre Colombia y sus cuencas marítimas vecinas durante 2001–2020. A diferencia del tablero operativo (`http://127.0.0.1:3200`), concebido para inspección modular interactiva, este libro organiza la materia en **cuatro capítulos metodológicos** acompañados de un **programa editorial independiente**. En cada subsección de resultados se articulan la intuición física y estadística, las ecuaciones numeradas con sus términos definidos paso a paso, ejemplos numéricos verificados sobre celdas concretas del dominio y todas las tablas, mapas y gráficos ejecutados con código Python oculto por defecto.
+Esta obra reúne el **análisis interpretativo completo** del análisis espacial combinado por soportes espaciales aplicado a los sistemas convectivos de mesoescala (*Mesoscale Convective Systems*, MCS) registrados sobre Colombia y sus cuencas marítimas vecinas durante 2001–2020. A diferencia del [tablero operativo interactivo](https://xboster-eliel.github.io/Analisis-geoespacial/dashboard/) (disponible localmente en `http://127.0.0.1:3200` durante el desarrollo), concebido para inspección modular interactiva, este libro organiza la materia en **cuatro capítulos metodológicos** acompañados de un **programa editorial independiente**. En cada subsección de resultados se articulan la intuición física y estadística, las ecuaciones numeradas con sus términos definidos paso a paso, ejemplos numéricos verificados sobre celdas concretas del dominio y todas las tablas, mapas y gráficos ejecutados con código Python oculto por defecto.
 
 La base empírica proviene de la climatología satelital horaria generada con ATRACKCS [@Robledo2024; @atrackcs_software; @Segura2026]: **11,531 trayectorias independientes** y **108,484 pasos horarios** proyectados en el sistema métrico oficial colombiano MAGNA-SIRGAS Origen Nacional (`EPSG:9377`), dentro de una ventana de estudio fija $W$ de $296{,}021.12\text{ km}^2$.
 

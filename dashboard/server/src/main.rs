@@ -5,19 +5,22 @@ mod models;
 mod routes;
 
 use std::net::SocketAddr;
+use std::path::Path;
 use std::sync::Arc;
 
 use axum::Router;
+use axum::body::Body;
 use axum::extract::Request;
-use axum::http::{HeaderValue, header};
+use axum::http::{HeaderValue, StatusCode, header};
 use axum::middleware::{self, Next};
 use axum::response::Response;
 use axum::routing::get;
+use tower::ServiceExt;
 use tower_http::compression::CompressionLayer;
 use tower_http::cors::{Any, CorsLayer};
 use tower_http::services::{ServeDir, ServeFile};
 
-use crate::loader::{AppState, resolve_repo_root};
+use crate::loader::{ALLOWED_EXPORT_TABLES, AppState, resolve_repo_root};
 
 async fn no_cache_html(req: Request, next: Next) -> Response {
     let mut res = next.run(req).await;
@@ -101,13 +104,200 @@ pub fn build_router(state: Arc<AppState>) -> Router {
     app
 }
 
+const EXPORT_DATASETS: &[&str] = &["P1", "P2", "P3", "P4", "P5", "P6_1", "P6_2"];
+const EXPORT_LEGACY_PATTERNS: &[&str] = &["P1", "P2", "P3", "P4"];
+
+async fn fetch_router_bytes(app: &Router, uri: &str) -> Result<Vec<u8>, String> {
+    let req = Request::builder()
+        .uri(uri)
+        .body(Body::empty())
+        .map_err(|e| format!("Invalid request URI {uri}: {e}"))?;
+    let res = app
+        .clone()
+        .oneshot(req)
+        .await
+        .map_err(|e| format!("Router error on {uri}: {e}"))?;
+    if res.status() != StatusCode::OK {
+        return Err(format!("Expected 200 OK on {uri}, got {}", res.status()));
+    }
+    let bytes = axum::body::to_bytes(res.into_body(), usize::MAX)
+        .await
+        .map_err(|e| format!("Body read error on {uri}: {e}"))?;
+    Ok(bytes.to_vec())
+}
+
+fn write_static_file(dest: &Path, bytes: &[u8]) -> Result<(), String> {
+    if let Some(parent) = dest.parent() {
+        std::fs::create_dir_all(parent)
+            .map_err(|e| format!("Failed to create dir {}: {e}", parent.display()))?;
+    }
+    std::fs::write(dest, bytes)
+        .map_err(|e| format!("Failed to write {}: {e}", dest.display()))
+}
+
+fn copy_dir_files(src_dir: &Path, dst_dir: &Path) -> Result<usize, String> {
+    if !src_dir.is_dir() {
+        return Ok(0);
+    }
+    std::fs::create_dir_all(dst_dir)
+        .map_err(|e| format!("Failed to create {}: {e}", dst_dir.display()))?;
+    let mut copied = 0usize;
+    for entry in std::fs::read_dir(src_dir)
+        .map_err(|e| format!("Failed to read {}: {e}", src_dir.display()))?
+    {
+        let entry = entry.map_err(|e| e.to_string())?;
+        let p = entry.path();
+        if p.is_file() {
+            let target = dst_dir.join(entry.file_name());
+            std::fs::copy(&p, &target)
+                .map_err(|e| format!("Failed to copy {} -> {}: {e}", p.display(), target.display()))?;
+            copied += 1;
+        }
+    }
+    Ok(copied)
+}
+
+pub async fn export_static_snapshot(state: Arc<AppState>, out_dir: &Path) -> Result<(usize, u64), String> {
+    let app = build_router(state.clone());
+    let static_api = out_dir.join("static-api");
+    let mut count = 0usize;
+    let mut total_bytes = 0u64;
+
+    let singleton_routes = [
+        ("/api/overview", "overview.json"),
+        ("/api/methodology", "methodology.json"),
+        ("/api/first-order", "first-order.json"),
+        ("/api/temporal", "temporal.json"),
+        ("/api/sensitivity?axis=all", "sensitivity/all.json"),
+        ("/api/maps/basemap", "maps/basemap.json"),
+        ("/api/maps/basemap-satellite.jpg", "maps/basemap-satellite.jpg"),
+        ("/api/maps/basemap-labels.png", "maps/basemap-labels.png"),
+        ("/api/maps/quadrats/square_50km", "maps/quadrats/square_50km.json"),
+        ("/api/maps/quadrats/hex_50km", "maps/quadrats/hex_50km.json"),
+        ("/api/references", "references.json"),
+        ("/api/mentor/visual", "mentor/visual.json"),
+        ("/api/mentor/extents", "mentor/extents.json"),
+        ("/api/mentor/distance", "mentor/distance.json"),
+        ("/api/mentor/hdbscan", "mentor/hdbscan.json"),
+        ("/api/mentor/regionalization", "mentor/regionalization.json"),
+        ("/api/parametric/catalog", "parametric/catalog.json"),
+    ];
+
+    for (uri, rel) in singleton_routes {
+        let bytes = fetch_router_bytes(&app, uri).await?;
+        total_bytes += bytes.len() as u64;
+        write_static_file(&static_api.join(rel), &bytes)?;
+        count += 1;
+    }
+
+    if let Some(layers) = state.kde_grids.get("layers").and_then(|v| v.as_object()) {
+        for layer in layers.keys() {
+            let uri = format!("/api/maps/kde/{layer}");
+            let rel = format!("maps/kde/{layer}.json");
+            let bytes = fetch_router_bytes(&app, &uri).await?;
+            total_bytes += bytes.len() as u64;
+            write_static_file(&static_api.join(rel), &bytes)?;
+            count += 1;
+        }
+    }
+
+    for ds in EXPORT_DATASETS {
+        for (uri, rel) in [
+            (format!("/api/parametric/first-order?dataset={ds}"), format!("parametric/first-order/{ds}.json")),
+            (format!("/api/parametric/clustering?dataset={ds}"), format!("parametric/clustering/{ds}.json")),
+            (format!("/api/parametric/marked-temporal?dataset={ds}"), format!("parametric/marked-temporal/{ds}.json")),
+            (format!("/api/glm/models?dataset={ds}"), format!("glm/models/{ds}.json")),
+            (format!("/api/areal/glm?dataset={ds}"), format!("areal/glm/{ds}.json")),
+            (format!("/api/areal/exploratory?dataset={ds}"), format!("areal/exploratory/{ds}.json")),
+            (format!("/api/areal/heterogeneity?dataset={ds}"), format!("areal/heterogeneity/{ds}.json")),
+            (format!("/api/areal/dependence?dataset={ds}"), format!("areal/dependence/{ds}.json")),
+            (format!("/api/surface/kriging?dataset={ds}"), format!("surface/kriging/{ds}.json")),
+            (format!("/api/surface/gp?dataset={ds}"), format!("surface/gp/{ds}.json")),
+        ] {
+            let bytes = fetch_router_bytes(&app, &uri).await?;
+            total_bytes += bytes.len() as u64;
+            write_static_file(&static_api.join(rel), &bytes)?;
+            count += 1;
+        }
+        for func in ["K", "L", "pcf"] {
+            let uri = format!("/api/parametric/second-order?dataset={ds}&fn={func}");
+            let rel = format!("parametric/second-order/{ds}_{func}.json");
+            let bytes = fetch_router_bytes(&app, &uri).await?;
+            total_bytes += bytes.len() as u64;
+            write_static_file(&static_api.join(rel), &bytes)?;
+            count += 1;
+        }
+    }
+
+    for pat in EXPORT_LEGACY_PATTERNS {
+        for (uri, rel) in [
+            (format!("/api/marked?pattern={pat}"), format!("marked/{pat}.json")),
+            (format!("/api/clustering?pattern={pat}"), format!("clustering/{pat}.json")),
+        ] {
+            let bytes = fetch_router_bytes(&app, &uri).await?;
+            total_bytes += bytes.len() as u64;
+            write_static_file(&static_api.join(rel), &bytes)?;
+            count += 1;
+        }
+    }
+    for pat in ["P1", "P2", "P3"] {
+        for func in ["K", "L", "g", "G", "F", "Linhom"] {
+            let uri = format!("/api/second-order?pattern={pat}&fn={func}");
+            let rel = format!("second-order/{pat}_{func}.json");
+            let bytes = fetch_router_bytes(&app, &uri).await?;
+            total_bytes += bytes.len() as u64;
+            write_static_file(&static_api.join(rel), &bytes)?;
+            count += 1;
+        }
+    }
+
+    for table in ALLOWED_EXPORT_TABLES {
+        let uri = format!("/api/export/{table}");
+        let rel = format!("export/{table}");
+        let bytes = fetch_router_bytes(&app, &uri).await?;
+        total_bytes += bytes.len() as u64;
+        write_static_file(&static_api.join(rel), &bytes)?;
+        count += 1;
+    }
+
+    count += copy_dir_files(&state.repo_root.join("outputs/part_01/figures"), &out_dir.join("figures"))?;
+    let report_src = state.repo_root.join("outputs/part_01/reports/libro_patrones_puntos_mcs_parte_01.pdf");
+    if report_src.is_file() {
+        let bytes = std::fs::read(&report_src).map_err(|e| e.to_string())?;
+        total_bytes += bytes.len() as u64;
+        write_static_file(&out_dir.join("reports/libro_patrones_puntos_mcs_parte_01.pdf"), &bytes)?;
+        count += 1;
+    }
+
+    Ok((count, total_bytes))
+}
+
 #[tokio::main]
 async fn main() {
+    let args: Vec<String> = std::env::args().collect();
+    let export_dir = args
+        .windows(2)
+        .find(|w| w[0] == "--export-static")
+        .map(|w| w[1].clone());
+
     let repo_root = resolve_repo_root().expect("Failed to locate repository root");
     let state = Arc::new(
         AppState::load_from_repo(repo_root.clone())
             .expect("Failed to load Part 1 verified artifacts"),
     );
+
+    if let Some(dir) = export_dir {
+        let out = Path::new(&dir);
+        let (count, api_bytes) = export_static_snapshot(state, out)
+            .await
+            .expect("Static dashboard export failed");
+        println!(
+            "STATIC EXPORT COMPLETE: files={count}, api_mb={:.2}, out={}",
+            (api_bytes as f64) / 1_048_576.0,
+            out.display()
+        );
+        return;
+    }
 
     let port: u16 = std::env::var("PORT")
         .ok()
@@ -540,5 +730,32 @@ mod tests {
             assert!(json["data"]["equivalence_and_extensions"]["gpc"]["cv_comparison"].is_array());
             assert!(json["data"]["equivalence_and_extensions"]["lgcp"]["comparison"].is_array());
         }
+    }
+
+    #[tokio::test]
+    async fn export_static_snapshot_writes_complete_api_bundle() {
+        let state = test_state();
+        let out_dir = std::env::temp_dir().join(format!("mcs_static_test_{}", std::process::id()));
+        if out_dir.exists() {
+            let _ = std::fs::remove_dir_all(&out_dir);
+        }
+        let (count, bytes) = export_static_snapshot(state, &out_dir)
+            .await
+            .expect("static export should succeed");
+        assert!(count >= 120, "expected >= 120 exported files, got {count}");
+        assert!(bytes > 1_000_000, "expected >1 MB exported data");
+        for rel in [
+            "static-api/overview.json",
+            "static-api/maps/basemap-satellite.jpg",
+            "static-api/parametric/first-order/P1.json",
+            "static-api/areal/exploratory/P1.json",
+            "static-api/surface/kriging/P6_2.json",
+            "static-api/surface/gp/P1.json",
+            "static-api/export/sensitivity_matrix.csv",
+            "reports/libro_patrones_puntos_mcs_parte_01.pdf",
+        ] {
+            assert!(out_dir.join(rel).is_file(), "missing exported artifact {rel}");
+        }
+        let _ = std::fs::remove_dir_all(&out_dir);
     }
 }

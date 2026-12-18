@@ -6,6 +6,7 @@ import {
   interpolateViridis,
 } from "d3-scale-chromatic";
 import { Globe, Layers, Maximize2, Tag } from "lucide-react";
+import { resolveAssetUrl } from "../../api/client";
 import type {
   ArealSampleMask,
   BasemapData,
@@ -834,7 +835,7 @@ export function SpatialMapCanvas({
 
         {isSat ? (
           <img
-            src="/api/maps/basemap-satellite.jpg"
+            src={resolveAssetUrl("/api/maps/basemap-satellite.jpg")}
             alt=""
             style={{
               position: "absolute",
@@ -864,7 +865,7 @@ export function SpatialMapCanvas({
 
         {isSat && showLabels ? (
           <img
-            src="/api/maps/basemap-labels.png"
+            src={resolveAssetUrl("/api/maps/basemap-labels.png")}
             alt=""
             style={{
               position: "absolute",

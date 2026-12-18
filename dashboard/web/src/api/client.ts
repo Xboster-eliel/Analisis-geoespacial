@@ -29,25 +29,107 @@ import type {
   TemporalResponse,
 } from "../types/api";
 
+export const IS_STATIC_MODE =
+  import.meta.env.MODE === "pages" ||
+  import.meta.env.VITE_STATIC_MODE === "true";
+
+export function resolveAssetUrl(
+  path: string,
+  staticMode: boolean = IS_STATIC_MODE
+): string {
+  if (!staticMode) return path;
+  const clean = path.replace(/^\/+/, "");
+  if (clean.startsWith("api/")) {
+    return `./static-api/${clean.slice(4)}`;
+  }
+  return `./${clean}`;
+}
+
+export function resolveApiUrl(
+  apiUrl: string,
+  staticMode: boolean = IS_STATIC_MODE
+): string {
+  if (!staticMode) return apiUrl;
+
+  const [rawPath, rawSearch = ""] = apiUrl.split("?");
+  const qs = new URLSearchParams(rawSearch);
+
+  if (rawPath === "/api/overview") return "./static-api/overview.json";
+  if (rawPath === "/api/methodology") return "./static-api/methodology.json";
+  if (rawPath === "/api/first-order") return "./static-api/first-order.json";
+  if (rawPath === "/api/temporal") return "./static-api/temporal.json";
+  if (rawPath === "/api/sensitivity") return "./static-api/sensitivity/all.json";
+  if (rawPath === "/api/maps/basemap") return "./static-api/maps/basemap.json";
+  if (rawPath === "/api/references") return "./static-api/references.json";
+  if (rawPath === "/api/parametric/catalog") {
+    return "./static-api/parametric/catalog.json";
+  }
+
+  if (rawPath.startsWith("/api/mentor/")) {
+    return `./static-api/mentor/${rawPath.slice("/api/mentor/".length)}.json`;
+  }
+  if (rawPath.startsWith("/api/maps/kde/")) {
+    return `./static-api/maps/kde/${rawPath.slice("/api/maps/kde/".length)}.json`;
+  }
+  if (rawPath.startsWith("/api/maps/quadrats/")) {
+    return `./static-api/maps/quadrats/${rawPath.slice("/api/maps/quadrats/".length)}.json`;
+  }
+
+  const ds = qs.get("dataset") ?? "P1";
+  const pat = qs.get("pattern") ?? "P1";
+  const fn = qs.get("fn") ?? "L";
+
+  if (rawPath === "/api/second-order") {
+    return `./static-api/second-order/${encodeURIComponent(pat)}_${encodeURIComponent(fn)}.json`;
+  }
+  if (rawPath === "/api/marked") {
+    return `./static-api/marked/${encodeURIComponent(pat)}.json`;
+  }
+  if (rawPath === "/api/clustering") {
+    return `./static-api/clustering/${encodeURIComponent(pat)}.json`;
+  }
+  if (rawPath === "/api/parametric/second-order") {
+    return `./static-api/parametric/second-order/${encodeURIComponent(ds)}_${encodeURIComponent(fn)}.json`;
+  }
+  if (
+    rawPath === "/api/parametric/first-order" ||
+    rawPath === "/api/parametric/clustering" ||
+    rawPath === "/api/parametric/marked-temporal" ||
+    rawPath === "/api/glm/models" ||
+    rawPath === "/api/areal/glm" ||
+    rawPath === "/api/areal/exploratory" ||
+    rawPath === "/api/areal/heterogeneity" ||
+    rawPath === "/api/areal/dependence" ||
+    rawPath === "/api/surface/kriging" ||
+    rawPath === "/api/surface/gp"
+  ) {
+    const sub = rawPath.slice("/api/".length);
+    return `./static-api/${sub}/${encodeURIComponent(ds)}.json`;
+  }
+
+  return resolveAssetUrl(apiUrl, true);
+}
+
 const cache = new Map<string, Promise<unknown>>();
 
 function fetchJson<T>(url: string): Promise<T> {
-  const cached = cache.get(url);
+  const effectiveUrl = resolveApiUrl(url);
+  const cached = cache.get(effectiveUrl);
   if (cached) {
     return cached as Promise<T>;
   }
-  const promise = fetch(url)
+  const promise = fetch(effectiveUrl)
     .then(async (res) => {
       if (!res.ok) {
-        throw new Error(`Error HTTP ${res.status} al consultar ${url}`);
+        throw new Error(`Error HTTP ${res.status} al consultar ${effectiveUrl}`);
       }
       return (await res.json()) as T;
     })
     .catch((err) => {
-      cache.delete(url);
+      cache.delete(effectiveUrl);
       throw err;
     });
-  cache.set(url, promise);
+  cache.set(effectiveUrl, promise);
   return promise;
 }
 
@@ -76,10 +158,19 @@ export const apiClient = {
       `/api/clustering?pattern=${encodeURIComponent(pattern)}`
     ),
   getTemporal: () => fetchJson<TemporalResponse>("/api/temporal"),
-  getSensitivity: (axis = "all") =>
-    fetchJson<SensitivityResponse>(
+  getSensitivity: async (axis = "all") => {
+    const res = await fetchJson<SensitivityResponse>(
       `/api/sensitivity?axis=${encodeURIComponent(axis)}`
-    ),
+    );
+    if (IS_STATIC_MODE && axis !== "all") {
+      return {
+        ...res,
+        axis,
+        rows: res.rows.filter((r) => r.axis_name === axis),
+      };
+    }
+    return res;
+  },
   getBasemap: () => fetchJson<BasemapData>("/api/maps/basemap"),
   getKdeLayer: (layer: string) =>
     fetchJson<KdeGridData>(`/api/maps/kde/${encodeURIComponent(layer)}`),

@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import { ArrowDownUp, Download } from "lucide-react";
+import { resolveAssetUrl } from "../../api/client";
 
 export interface ColumnDef<T> {
   key: string;
@@ -67,7 +68,7 @@ export function DataTable<T>({
       {exportTable ? (
         <div className="table-header-bar">
           <span className="kpi-note">{rows.length} registros</span>
-          <a className="btn" href={`/api/export/${encodeURIComponent(exportTable)}`}>
+          <a className="btn" href={resolveAssetUrl(`/api/export/${encodeURIComponent(exportTable)}`)}>
             <Download size={14} aria-hidden="true" />
             <span>{exportLabel}</span>
           </a>

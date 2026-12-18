@@ -1,7 +1,8 @@
 import { defineConfig } from "vitest/config";
 import react from "@vitejs/plugin-react";
 
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
+  base: mode === "pages" ? "./" : "/",
   plugins: [react()],
   build: {
     target: "esnext",
@@ -21,4 +22,4 @@ export default defineConfig({
     globals: true,
     setupFiles: "./src/tests/setup.ts",
   },
-});
+}));

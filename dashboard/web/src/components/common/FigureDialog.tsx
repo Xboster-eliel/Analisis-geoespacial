@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { Download, X } from "lucide-react";
 import type { FigureMetaItem } from "../../types/api";
+import { resolveAssetUrl } from "../../api/client";
 
 interface FigureDialogProps {
   figure: FigureMetaItem | null;
@@ -87,7 +88,7 @@ export function FigureDialog({ figure, onClose }: FigureDialogProps) {
           <div className="dialog-body">
             <figure style={{ margin: 0 }}>
               <img
-                src={`/figures/${fileName}`}
+                src={resolveAssetUrl(`/figures/${fileName}`)}
                 alt={figure.title_es}
                 style={{
                   display: "block",
@@ -111,7 +112,7 @@ export function FigureDialog({ figure, onClose }: FigureDialogProps) {
             >
               <a
                 className="btn"
-                href={`/figures/${svgName}`}
+                href={resolveAssetUrl(`/figures/${svgName}`)}
                 download={svgName}
               >
                 <Download size={14} aria-hidden="true" />
@@ -119,7 +120,7 @@ export function FigureDialog({ figure, onClose }: FigureDialogProps) {
               </a>
               <a
                 className="btn"
-                href={`/figures/${pdfName}`}
+                href={resolveAssetUrl(`/figures/${pdfName}`)}
                 download={pdfName}
               >
                 <Download size={14} aria-hidden="true" />
@@ -127,7 +128,7 @@ export function FigureDialog({ figure, onClose }: FigureDialogProps) {
               </a>
               <a
                 className="btn"
-                href={`/figures/${fileName}`}
+                href={resolveAssetUrl(`/figures/${fileName}`)}
                 download={fileName}
               >
                 <Download size={14} aria-hidden="true" />
