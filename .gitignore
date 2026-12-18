@@ -54,3 +54,35 @@ Thumbs.db
 *.geotiff
 *.las
 *.laz
+
+# Jupyter Book 2 / MyST build artifacts
+_build/
+.myst/
+
+# Test & lint caches
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# R session artifacts
+.Rhistory
+.RData
+.Rproj.user/
+
+# Regenerable derived Parquet intermediates/processed caches (keeps raw data/climatologia_mcs_2001_2020.parquet tracked)
+data/interim/*.parquet
+data/processed/*.parquet
+
+# Dashboard build artifacts and dependencies
+dashboard/web/node_modules/
+dashboard/web/dist/
+dashboard/server/target/
+
+# Heavy regenerable outputs, legacy course folders, and internal workflow state
+outputs/
+Tema 1 (patrones de puntos)/
+Tema 2 (Modelos)/
+book/_legacy_part01/
+odd/
+.pytest_cache/
