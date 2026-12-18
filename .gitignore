@@ -44,6 +44,7 @@ venv.bak/
 # OS generated files
 .DS_Store
 Thumbs.db
+~$*
 
 # Large geospatial data files (keep raw large rasters/datasets out of git)
 *.tif
